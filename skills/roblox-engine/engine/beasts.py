@@ -86,10 +86,11 @@ def make_wolf(name, color='#8A8F98', belly='#D9D9D9', scale=1.0):
 def make_snake(name, color='#4FA13A', belly='#E8D36A', scale=1.0, n=11):
     """Snake: head at the origin, n segments trailing behind (+Y), each its own pivot (the wave bends them)."""
     root, body = _root(name, scale); mc, mb = _mat(name + ' scales', color), _mat(name + ' belly', belly)
-    _box(name + ' head', (0, -0.6, 0.75), (1.9, 2.2, 1.4), mc, body)
-    _box(name + ' jaw', (0, -0.8, 0.2), (1.7, 1.9, 0.4), mb, body)
-    _eyes(name, 0.5, -1.72, 1.1, 0.45, 0.4, body)
-    _box(name + ' tongue', (0, -2.1, 0.3), (0.25, 0.9, 0.08), _mat(name + ' red', '#D23B2E'), body)
+    neck = _pivot(name + ' neck', (0, 0.2, 0), body)   # the head turns to look; the body wave starts behind it
+    _box(name + ' head', (0, -0.8, 0.75), (1.9, 2.2, 1.4), mc, neck)
+    _box(name + ' jaw', (0, -1.0, 0.2), (1.7, 1.9, 0.4), mb, neck)
+    _eyes(name, 0.5, -1.92, 1.1, 0.45, 0.4, neck)
+    _box(name + ' tongue', (0, -2.3, 0.3), (0.25, 0.9, 0.08), _mat(name + ' red', '#D23B2E'), neck)
     par, L = body, 1.6
     for i in range(n):
         p = _pivot(f'{name} seg {i}', (0, L if i else 0.4, 0), par); p['seg'] = i
@@ -106,8 +107,9 @@ def make_spider(name, color='#3A3340', belly='#C0392B', scale=1.0):
     _box(name + ' abdomen', (0, 2.0, 2.9), (3.4, 3.8, 2.8), mc, body)
     _box(name + ' mark', (0, 2.0, 4.32), (1.4, 1.8, 0.08), mb, body)
     _box(name + ' thorax', (0, -0.4, 2.3), (2.6, 2.6, 1.8), mc, body)
-    _box(name + ' head', (0, -2.1, 2.3), (1.9, 1.3, 1.5), mc, body)
-    _eyes(name, 0.45, -2.78, 2.6, 0.45, 0.45, body, white='#E84040', black='#2A0A0A')
+    neck = _pivot(name + ' neck', (0, -1.5, 2.3), body)
+    _box(name + ' head', (0, -0.6, 0), (1.9, 1.3, 1.5), mc, neck)
+    _eyes(name, 0.45, -1.28, 0.3, 0.45, 0.45, neck, white='#E84040', black='#2A0A0A')
     for sx, side in ((-1, 'L'), (1, 'R')):
         for k, ly in enumerate((-1.3, -0.6, 0.1, 0.8)):
             grp = (k + (sx > 0)) % 2   # L1 R2 L3 R4 step together, then R1 L2 R3 L4
@@ -152,9 +154,10 @@ def track(root, f0, f1):
     out, dist, prev = [], 0.0, None
     for f in range(f0, f1 + 1):
         x, y = ev(loc, 0, f, root.location.x) / S, ev(loc, 1, f, root.location.y) / S
-        step = math.hypot(x - prev[0], y - prev[1]) if prev else 0.0
-        dist += step; prev = (x, y)
-        out.append((f, x, y, ev(rot, 2, f, root.rotation_euler.z), dist, step))
+        yaw = ev(rot, 2, f, root.rotation_euler.z)
+        step = math.hypot(x - prev[0], y - prev[1]) + abs(yaw - prev[2]) * root.get('turn_r', 2.0) if prev else 0.0   # a turn on the spot steps
+        dist += step; prev = (x, y, yaw)
+        out.append((f, x, y, yaw, dist, step))
     return out
 
 
@@ -201,8 +204,9 @@ def gait(root, tr, fps, footfalls=None, skip=()):
                 o.keyframe_insert('scale', frame=f, index=0)
             if footfalls is not None and moving and o.name in prev_u and prev_u[o.name] > 0.75 and u < 0.25: footfalls.append(f)
             prev_u[o.name] = u
+        br = math.sin(2 * math.pi * f / (fps * root.get('breath_s', 2.4)))   # idle life: breathing, never frozen
         for o in arms:
-            o.rotation_euler.x = -math.radians(14) * _norm((U + o['arm']) % 1.0)[0] * k
+            o.rotation_euler.x = -math.radians(14) * _norm((U + o['arm']) % 1.0)[0] * k + math.radians(4) * br * (1 - k)
             o.keyframe_insert('rotation_euler', frame=f, index=0)
         if legs[0]['axis'] == 'x':
             body.location.z = -drop * S; body.keyframe_insert('location', frame=f, index=2)
@@ -247,10 +251,11 @@ def pounce(root, f0, fps, dist=8.0):
     return (f0, f0 + c + l + 7)
 
 
-def slither(root, tr, fps, amp=32, wave=11.0):
+def slither(root, tr, fps, amp=32, wave=11.0, skip=()):
     """Body wave: segment i follows the path the head took (phase = distance - its place along the body), a slow creep when idle."""
     segs = sorted((o for o in root.children_recursive if 'seg' in o), key=lambda o: o['seg'])
     for f, x, y, yaw, d, step in tr:
+        if any(a <= f <= b for a, b in skip): continue
         q = d + 0.6 * f / fps
         a = math.radians(amp) * (1.0 if step > 0.004 else 0.6)
         prev = 0.0
@@ -260,19 +265,20 @@ def slither(root, tr, fps, amp=32, wave=11.0):
             o.keyframe_insert('rotation_euler', frame=f, index=2)
 
 
-def float_about(root, tr, fps, body=None):
+def float_about(root, tr, fps, body=None, skip=()):
     """Floater: bob 0.5 studs every 2 s, sway, lean into the travel, squash on arrival, arms wave."""
     body = body or _find(root, root.name + ' body')
     arms = [o for o in root.children_recursive if 'arm' in o]
     was = False
     for f, x, y, yaw, d, step in tr:
+        if any(a <= f <= b for a, b in skip): was = False; continue
         t = f / fps
-        body.location.z = 0.5 * S * math.sin(2 * math.pi * t / 2.0); body.keyframe_insert('location', frame=f, index=2)
+        body.location.z = 0.9 * S * math.sin(2 * math.pi * t / 2.0); body.keyframe_insert('location', frame=f, index=2)
         body.rotation_euler.y = math.radians(4) * math.sin(2 * math.pi * t / 3.1)
         body.rotation_euler.x = math.radians(min(18, 60 * step))
         body.keyframe_insert('rotation_euler', frame=f, index=1); body.keyframe_insert('rotation_euler', frame=f, index=0)
         for o in arms:
-            o.rotation_euler.y = (1 if 'L' in o.name[-1] else -1) * math.radians(18) * math.sin(2 * math.pi * t / 1.4)
+            o.rotation_euler.y = (1 if 'L' in o.name[-1] else -1) * math.radians(30) * math.sin(2 * math.pi * t / 1.4)
             o.keyframe_insert('rotation_euler', frame=f, index=1)
         moving = step > 0.004
         if was and not moving:   # arrival squash
@@ -298,3 +304,29 @@ def whole_model(root, body, moves, tr, fps, footfalls=None):
             nxt = tr[min(i + 3, len(tr) - 1)][3]; prv = tr[max(i - 3, 0)][3]
             body.rotation_euler.y = max(-0.5, min(0.5, -(nxt - prv) * 1.5))   # bank into the turn
         body.keyframe_insert('location', frame=f, index=2); body.keyframe_insert('rotation_euler', frame=f)
+
+
+def idle_life(root, kind, tr, fps, busy=()):
+    """Secondary motion that never stops (R0: idle frames were identical): tails sway, the dragon's wings breathe outside its
+    flaps, the snake flicks its tongue, the spider's head twitches. busy = [(f0, f1)] frames another animation owns."""
+    free = lambda f: not any(a <= f <= b for a, b in busy)
+    n = root.name
+    chest = next((o for o in root.children_recursive if o.name in (n + ' torso', n + ' abdomen', n + ' sheet')), None)
+    for f, x, y, yaw, d, step in tr[::2]:
+        if not free(f): continue   # an action or a flap owns these frames (and a dead creature stops breathing)
+        t = f / fps; moving = step > 0.004
+        if chest is not None and kind != 'snake':   # breathing: the chest swells, the feet stay put
+            br = math.sin(2 * math.pi * t / 2.4) * (0.5 if moving else 1.0)
+            chest.scale = (1 + 0.035 * br, 1 + 0.02 * br, 1 + 0.045 * br); chest.keyframe_insert('scale', frame=f)
+        if kind in ('wolf', 'dragon'):
+            tail = _find(root, n + ' tail')
+            tail.rotation_euler.z = math.radians(20 if kind == 'wolf' else 8) * math.sin(2 * math.pi * t / (0.55 if kind == 'wolf' and moving else 1.6 if kind == 'wolf' else 3.0))
+            tail.keyframe_insert('rotation_euler', frame=f, index=2)
+        if kind == 'dragon':
+            for o, s in ((_find(root, n + ' wing L'), 1), (_find(root, n + ' wing R'), -1)):
+                o.rotation_euler.y = s * math.radians(6) * math.sin(2 * math.pi * t / 2.6); o.keyframe_insert('rotation_euler', frame=f, index=1)
+        if kind == 'snake':
+            tg = _find(root, n + ' tongue'); tg.scale.y = 1.0 if (f // 2) % 18 in (0, 1, 2) else 0.05; tg.keyframe_insert('scale', frame=f, index=1)
+    if kind == 'snake':   # the flick snaps out and in
+        for fc in _curves(_find(root, n + ' tongue'), 'scale').values():
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'

@@ -3,6 +3,34 @@
 Every fix to the NoCodeHack Roblox Engine, newest first: what you saw, why it happened, what changed, and how it was tested.
 Found a problem? Open an issue or comment on the video, it lands here.
 
+## 1.16.0 · 2026-11-19
+
+<img src="docs/img/changelog/1.16.0_creature_life.jpg" width="800">
+
+### Added
+- Creatures come alive when idle: they breathe, wolf and dragon tails sway, dragon wings settle, the snake flicks its tongue.
+- Creatures notice people: the head turns to whoever talks or moves nearby, or to the character named in the story.
+- Creatures can attack, flinch from a hit, jump back in fright and die. A creature that dies stays down.
+- Walking to a creature stops in front of it; creature footprints block walks and knockback landings.
+
+### Fixed
+- Many story values that crashed the build are now reported as clear errors: gunshots, walk speed, knockback and
+  animation speed values, a damaged creature save file and a scene with no cast.
+- Effect durations written as true or false work again, as they did before 1.14.0.
+- Sound effects and voices stay in sync when the engine moves an action later; captions show braces and backslashes as text.
+- The top-down landing shot keeps the whole crater in frame. A hovering imported model follows its flight height.
+- A shooter who is walking stops and aims instead of fighting the walk.
+
+### Changed
+- The story check accepts documented scene switches and shorthands it used to reject, and catches more mistakes before a build.
+
+### Testing
+- The fight test grew to 67 checks, all passing. All 166 internal stories give the same story-check results, except one
+  broken story that now also reports its missing cast.
+- Creature and gun test stories pass every check. New tests: every creature action returns to rest, and a dead creature stays still.
+
+Thanks to @Aztech-1729 for the third audit of the engine.
+
 ## 1.15.0 · 2026-11-17
 
 <img src="docs/img/changelog/1.15.0_creature_moves.jpg" width="800">

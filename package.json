@@ -19,9 +19,12 @@
     "render:final": "remotion render studio/src/index.ts LobbyFinal studio/out/lobby-final.mp4 --crf=16 --image-format=png --color-space=bt709",
     "media:check": "node studio/tools/check-media.ts",
     "assets:models": "blender -b -t 2 --python-exit-code 1 --python studio/tools/export_assets.py",
-    "assets:audio": "node studio/tools/prepare-audio.ts"
+    "assets:audio": "node studio/tools/prepare-audio.ts",
+    "elevenlabs": "node --env-file-if-exists=.env studio/tools/elevenlabs.ts",
+    "test:integrations": "node --test studio/tools/elevenlabs/integration.test.ts"
   },
   "dependencies": {
+    "@elevenlabs/elevenlabs-js": "2.80.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@remotion/media": "4.0.547",

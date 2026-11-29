@@ -1,0 +1,7 @@
+[mcp_servers.elevenlabs]
+url = "https://api.elevenlabs.io/v1/mcp"
+
+[mcp_servers.studio_blender]
+enabled = false
+command = "uvx"
+args = ["--from", "mcp-for-blender==2.4.0", "mcp-for-blender", "--host", "127.0.0.1", "--port", "9876"]

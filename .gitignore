@@ -6,3 +6,6 @@ nocodehack-engine/
 node_modules/
 .cache/
 studio/out/
+
+.env.*
+studio/public/generated/

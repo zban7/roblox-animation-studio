@@ -17,3 +17,7 @@ A Fase 03 estabelece a fundação TypeScript e a composição de referência. A 
 A engine TypeScript vive em `studio/`. Use `npm ci`, `npm run typecheck`, `npm test` e `npm run dev`. A skill em `.agents/skills/nocodehack-roblox/` orienta a migração a partir dos guias originais.
 
 Para produzir em 30 FPS, use os perfis `LobbyPreview` (540 × 960) e `LobbyFinal` (1080 × 1920). `LobbyProof` continua em 24 FPS para comparação. Confira os comandos, o fallback por software e a validação de mídia na [configuração de render](knowledge/RENDER_CONFIGURATION.md). Antes de trocar versões, consulte o [relatório da toolchain](knowledge/TOOLCHAIN_REPORT.md) e a [compatibilidade de dependências](knowledge/DEPENDENCY_COMPATIBILITY.md).
+
+Para áudio, use o CLI ElevenLabs no Node e faça estimativa e aprovação antes de uma operação paga. Entregue apenas WAVs e alinhamentos já preparados ao Remotion. Mantenha as credenciais em secrets ou no ambiente local ignorado pelo Git. Consulte a [integração ElevenLabs](knowledge/ELEVENLABS_INTEGRATION.md) e o [relatório de integrações](knowledge/INTEGRATIONS_REPORT.md).
+
+O [Blender MCP](knowledge/BLENDER_MCP_INTEGRATION.md) é opcional para autoria. Use o addon oficial em loopback e preserve `npm run assets:models` para a produção automatizada.

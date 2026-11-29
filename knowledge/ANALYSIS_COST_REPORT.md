@@ -20,3 +20,5 @@ A sessão de validação operacional realizou 0 uploads e 0 gerações, com 0 to
 ## Primeira tentativa real no projeto Free
 
 O operador confirmou o vínculo da chave com o projeto Free e as cotas exibidas de 5 RPM, 250.000 TPM e 20 RPD para Hydrogen. O manifesto aplicou tetos locais menores para o lote de dois jobs. A Files API aceitou o clipe e o WAV. As duas chamadas de geração falharam sem `usage` e sem latência registrada. O consumo real é **desconhecido**, inclusive para a tentativa diagnóstica só com texto que retornou 503 em 32,344 s. Confira a utilização no AI Studio antes de decidir por outra submissão. Os valores estimados acima continuam sendo projeções. O faturamento não foi alterado.
+
+O painel informou 1.864 tokens de entrada, zero de saída, 21 solicitações e seis HTTP 503 em agregado. Esses números foram registrados no cache privado sem atribuição aos dois pedidos do VIDEO_06. Os testes textuais posteriores reportaram 191 tokens totais nas seis respostas com uso disponível. [Matriz por endpoint e modelo](PHASE_04.1.1_RESILIENCE.md#testes-de-texto-sem-mídia)

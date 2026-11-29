@@ -103,3 +103,22 @@ Depois de conferir a utilização do projeto Free e resolver os checkpoints pend
 ```bat
 "%PY%" -m references.multimodal run "%BENCH%\video06-authorized.json" --cache "%BENCH%\cache" --send --device cpu --max-jobs 2 --max-runtime 300
 ```
+
+## Fila e reconciliação
+
+Use o mesmo cache privado para preservar a deduplicação. O estado `submitted` representa um envio incerto e bloqueia também novas configurações da mesma mídia, janela e passagem. Um resultado completo será reutilizado.
+
+```bat
+"%PY%" -m references.multimodal queue --cache "%BENCH%\cache"
+"%PY%" -m references.multimodal reconcile "%BENCH%\reconciliation.json" --cache "%BENCH%\cache"
+```
+
+O relatório agregado usa `kind: "aggregate"`, `evidence`, `input_tokens`, `output_tokens`, `requests` e `http_503`. Para uma tentativa individual definitivamente não processada, o relatório usa `kind: "confirmed_unprocessed"`, `key` completa da fila, `input_tokens` medidos e `evidence` identificando o registro individual. Depois, `resume` com o mesmo manifesto, `--send` e `--retry-rejected` permite uma nova submissão. As tentativas anteriores permanecem no histórico. Ausência de registro no painel agregado não equivale a uma conclusão individual.
+
+O diagnóstico `probe` usa o manifesto como política, aceita só modelos Free confirmados e não envia mídia. Use um ID novo somente para uma nova medição intencional. Um ID repetido reaproveita o resultado ou estado já registrado. O limite configurado de RPD é local e não substitui a cota individual do painel.
+
+```bat
+"%PY%" -m references.multimodal probe "%BENCH%\video06-authorized.json" --cache "%BENCH%\cache" --model gemini-3.8-flash --endpoint generateContent --run-id rodada-01
+```
+
+Para seleção entre modelos, `model_candidates` é uma lista ordenada de IDs. O manifesto privado deve confirmar `model_limits[modelo].rpd` para mídia alternativa, conter evidência por modalidade em `model_validation[modelo][fase]` com `score` entre 8 e 10 e autorizar a mídia para aquele modelo. Uma prova de capacidade para fins de validação usa modelo explícito, `--validate-model` e documentação por modalidade em `model_trials[modelo][fase]`. A prova ainda exige autorização de mídia específica. O diagnóstico de texto jamais promove um modelo automaticamente.

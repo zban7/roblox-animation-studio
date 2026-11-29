@@ -12,6 +12,13 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "gemini-4-hydrogen"
+FREE_MODELS = {
+    MODEL: 5,
+    "gemini-3.8-flash": 5,
+    "gemini-3.6-flash": 5,
+    "gemini-3.5-flash-lite": 15,
+    "gemini-3.1-flash-lite": 15,
+}
 VERSION = 1
 PROMPTS = {
     "global": "Map hook, setup, development, payoff, twist (if present), scenes, sound cues and priority windows for follow-up. Identify visual/audio context and why the windows matter.",
@@ -134,9 +141,20 @@ def validate_response(value, duration):
     return value
 
 
-def authorize(policy, spec):
+def authorize(policy, spec, trial=False):
     if policy.get("project_tier") != "free" or not policy.get("project_scope"):
         raise ValueError("Confirme no AI Studio um projeto Free e registre seu identificador em project_scope.")
+    model, phase = spec["model"], spec["phase"]
+    if model not in FREE_MODELS:
+        raise ValueError("Modelo fora da lista Free confirmada.")
+    if model != MODEL:
+        assessment = policy.get("model_validation", {}).get(model, {}).get(phase, {})
+        verified = assessment.get("evidence") and 8 <= number(assessment.get("score", 0)) <= 10
+        documented = trial and policy.get("model_trials", {}).get(model, {}).get(phase)
+        if not (verified or documented):
+            raise ValueError("Modelo alternativo exige validação da modalidade e evidência de qualidade.")
+        if type(policy.get("model_limits", {}).get(model, {}).get("rpd")) is not int:
+            raise ValueError("Confirme RPD do modelo alternativo antes de enviar mídia.")
     duration = spec["end_s"] - spec["start_s"]
     permitted = any(
         entry["sha256"] == spec["source_sha256"]
@@ -178,6 +196,13 @@ def database(cache):
             key TEXT PRIMARY KEY, scope TEXT NOT NULL, started REAL NOT NULL,
             input_tokens INTEGER NOT NULL, state TEXT NOT NULL, payload TEXT
         )""")
+        db.execute("""CREATE TABLE IF NOT EXISTS request_models (
+            key TEXT PRIMARY KEY, model TEXT NOT NULL
+        )""")
+        db.execute("""CREATE TABLE IF NOT EXISTS circuits (
+            scope TEXT NOT NULL, model TEXT NOT NULL, failures INTEGER NOT NULL,
+            open_until REAL NOT NULL, lease TEXT, PRIMARY KEY (scope, model)
+        )""")
         yield db
 
 
@@ -187,7 +212,7 @@ def checkpoint(cache, key):
     return (row[0], json.loads(row[1]) if row[1] else None) if row else (None, None)
 
 
-def reserve(cache, key, policy, tokens, deadline, retry):
+def reserve(cache, key, policy, tokens, deadline, retry, model=None):
     now = time.time()
     if now >= deadline:
         raise ValueError("Tempo limite da execução atingido.")
@@ -204,8 +229,18 @@ def reserve(cache, key, policy, tokens, deadline, retry):
         if row:
             if row[0] == "complete":
                 return False
-            if row[0] != "rejected" or not retry:
+            if row[0] not in {"rejected", "reconciled_unprocessed"} or not retry:
                 raise ValueError(f"Checkpoint {row[0]}. Revise o consumo antes de decidir nova execução.")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='media_queue'").fetchone():
+            competing = db.execute("""SELECT 1 FROM media_queue proposed
+                JOIN media_queue prior ON prior.scope=proposed.scope AND prior.phase=proposed.phase
+                JOIN requests r ON r.key=prior.request_key
+                WHERE proposed.request_key=? AND prior.request_key<>? AND r.state='submitted'
+                AND json_extract(prior.spec,'$.source_sha256')=json_extract(proposed.spec,'$.source_sha256')
+                AND json_extract(prior.spec,'$.start_s')=json_extract(proposed.spec,'$.start_s')
+                AND json_extract(prior.spec,'$.end_s')=json_extract(proposed.spec,'$.end_s') LIMIT 1""", (key, key)).fetchone()
+            if competing:
+                raise ValueError("Há geração incerta para a mesma mídia, janela e passagem.")
         rpm, tpm = db.execute(
             "SELECT COUNT(*), COALESCE(SUM(input_tokens), 0) FROM requests WHERE scope=? AND started>?",
             (scope, now - 60),
@@ -213,8 +248,35 @@ def reserve(cache, key, policy, tokens, deadline, retry):
         rpd = db.execute("SELECT COUNT(*) FROM requests WHERE scope=? AND started>=?", (scope, midnight)).fetchone()[0]
         if rpm + 1 > policy["rpm"] or tpm + tokens > policy["tpm"] or rpd + 1 > policy["rpd"]:
             raise ValueError("Teto local de RPM, TPM ou RPD atingido (TPM estimada).")
+        if model:
+            limits = policy.get("model_limits", {}).get(model, {})
+            rpm_model = min(FREE_MODELS[model], limits.get("rpm", FREE_MODELS[model]))
+            tpm_model = min(250000, limits.get("tpm", 250000))
+            rpd_model = limits.get("rpd", policy["rpd"])
+            if any(type(value) is not int or value <= 0 for value in (rpm_model, tpm_model, rpd_model)):
+                raise ValueError("Cotas do modelo inválidas.")
+            base = "FROM requests r LEFT JOIN request_models m USING(key) WHERE r.scope=? AND (m.model=? OR m.model IS NULL)"
+            count, total = db.execute(
+                "SELECT COUNT(*), COALESCE(SUM(r.input_tokens),0) " + base + " AND r.started>?",
+                (scope, model, now - 60),
+            ).fetchone()
+            daily = db.execute("SELECT COUNT(*) " + base + " AND r.started>=?", (scope, model, midnight)).fetchone()[0]
+            if count >= rpm_model or total + tokens > tpm_model or daily >= rpd_model:
+                raise ValueError("Teto local do modelo atingido.")
+            circuit = db.execute(
+                "SELECT failures, open_until FROM circuits WHERE scope=? AND model=?", (scope, model)
+            ).fetchone()
+            if circuit and circuit[0] >= 2:
+                if circuit[1] > now:
+                    raise ValueError("Circuito aberto temporariamente para o modelo.")
+                db.execute("UPDATE circuits SET lease=?, open_until=? WHERE scope=? AND model=?",
+                           (key, deadline + 10, scope, model))
         if row:
-            db.execute("UPDATE requests SET key=? WHERE key=?", (f"{key}:{now}", key))
+            archived = f"{key}:{now}"
+            db.execute("UPDATE requests SET key=? WHERE key=?", (archived, key))
+            db.execute("UPDATE request_models SET key=? WHERE key=?", (archived, key))
+        if model:
+            db.execute("INSERT INTO request_models VALUES (?, ?)", (key, model))
         db.execute("INSERT INTO requests VALUES (?, ?, ?, ?, 'submitted', NULL)", (key, scope, now, tokens))
     return True
 
@@ -225,3 +287,19 @@ def finish(cache, key, state, value, actual_input=None):
             "UPDATE requests SET state=?, payload=?, input_tokens=COALESCE(?, input_tokens) WHERE key=?",
             (state, json.dumps(value, ensure_ascii=False, allow_nan=False), actual_input, key),
         )
+
+
+def circuit_result(cache, scope, model, key, transient):
+    with database(cache) as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute(
+            "SELECT failures, lease FROM circuits WHERE scope=? AND model=?", (scope, model)
+        ).fetchone()
+        if row and row[1] not in (None, key):
+            return
+        if transient:
+            failures = (row[0] if row else 0) + 1
+            db.execute("INSERT OR REPLACE INTO circuits VALUES (?, ?, ?, ?, NULL)",
+                       (scope, model, failures, time.time() + 120 if failures >= 2 else 0))
+        else:
+            db.execute("DELETE FROM circuits WHERE scope=? AND model=?", (scope, model))

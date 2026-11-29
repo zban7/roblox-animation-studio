@@ -7,9 +7,9 @@ from datetime import timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from . import gemini
+from . import gemini, queue
 from .core import (
-    CATEGORIES, MODEL, authorize, build_spec, checkpoint, digest, estimate, finish,
+    CATEGORIES, MODEL, authorize, build_spec, checkpoint, circuit_result, digest, estimate, finish,
     reserve, save, validate_response,
 )
 from .review import consolidate
@@ -94,6 +94,79 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(failure.code, 503)
         self.assertTrue(failure.generation_started)
         self.assertNotIn("sensitive response body", str(failure))
+
+    def test_interactions_issues_one_http_request_on_503(self):
+        import httpx
+
+        seen = []
+        def unavailable(request):
+            seen.append(request.method)
+            return httpx.Response(503, json={"error": {"message": "Temporary outage"}})
+
+        with patch.object(gemini, "credentials", return_value="fake-key"), gemini.client() as api:
+            with httpx.Client(transport=httpx.MockTransport(unavailable)) as transport:
+                api.interactions.sdk_configuration.client = transport
+                with self.assertRaises(Exception) as caught:
+                    api.interactions.create(model=MODEL, input="OK", store=False)
+                self.assertEqual(gemini.http_status(caught.exception), 503)
+        self.assertEqual(seen, ["POST"])
+
+    @patch("references.multimodal.gemini.time.sleep")
+    def test_read_retry_is_bounded(self, sleep):
+        error = RuntimeError()
+        error.status_code = 503
+        operation = Mock(side_effect=[error, error, error])
+        with self.assertRaises(RuntimeError):
+            gemini.retry_read(operation, time.time() + 10)
+        self.assertEqual(operation.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_queue_keeps_identity_and_aggregate_never_releases(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            key = queue.register(cache, "old", self.spec, Path("private.mp4"), "test")
+            self.assertEqual(queue.register(cache, "new-sdk", self.spec, Path("other.mp4"), "test"), key)
+            self.assertTrue(reserve(cache, key, self.policy, 100, time.time() + 20, False, MODEL))
+            summary = {"kind": "aggregate", "evidence": "dashboard", "input_tokens": 1864,
+                       "output_tokens": 0, "requests": 21, "http_503": 6}
+            self.assertTrue(queue.reconcile(cache, summary)["recorded"])
+            self.assertFalse(queue.reconcile(cache, summary)["recorded"])
+            self.assertEqual(checkpoint(cache, key)[0], "submitted")
+            with self.assertRaises(ValueError):
+                reserve(cache, key, self.policy, 100, time.time() + 20, True, MODEL)
+            self.assertEqual(queue.status(cache)["jobs"][0]["state"], "submitted")
+            other = {**self.spec, "model": "gemini-3.8-flash"}
+            queue.register(cache, "other-model", other, Path("private.mp4"), "test")
+            with self.assertRaisesRegex(ValueError, "mesma mídia"):
+                reserve(cache, "other-model", self.policy, 100, time.time() + 20, False, other["model"])
+            individual = {"kind": "confirmed_unprocessed", "evidence": "individual provider record",
+                          "key": key, "input_tokens": 0}
+            queue.reconcile(cache, individual)
+            self.assertEqual(checkpoint(cache, key)[0], "reconciled_unprocessed")
+            policy = {**self.policy, "rpm": 2}
+            self.assertTrue(reserve(cache, key, policy, 100, time.time() + 20, True, MODEL))
+            self.assertEqual(len(queue.status(cache)["requests"]), 2)
+
+    def test_circuit_and_model_limits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            deadline = time.time() + 30
+            policy = {**self.policy, "rpm": 10, "rpd": 10, "model_limits": {MODEL: {"rpm": 1}}}
+            reserve(cache, "first", policy, 100, deadline, False, MODEL)
+            with self.assertRaisesRegex(ValueError, "modelo"):
+                reserve(cache, "second", policy, 100, deadline, False, MODEL)
+            alternate = "gemini-3.8-flash"
+            circuit_result(cache, "test", alternate, "first", True)
+            circuit_result(cache, "test", alternate, "second", True)
+            with self.assertRaisesRegex(ValueError, "Circuito aberto"):
+                reserve(cache, "third", policy, 100, deadline, False, alternate)
+
+    def test_text_health_cannot_qualify_a_media_fallback(self):
+        qualified = {**self.spec, "model": "gemini-3.5-flash-lite"}
+        with self.assertRaisesRegex(ValueError, "qualidade"):
+            authorize(self.policy, qualified)
+        with self.assertRaisesRegex(ValueError, "Free"):
+            authorize(self.policy, {**self.spec, "model": "gemini-4-carbon"})
 
     def test_review_preserves_unverified_model_observations(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -6,9 +6,9 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import gemini, media
+from . import gemini, media, probe, queue
 from .core import (
-    MODEL, authorize, build_spec, checkpoint, digest, estimate, file_digest,
+    FREE_MODELS, MODEL, authorize, build_spec, checkpoint, circuit_result, digest, estimate, file_digest,
     finish, number, paid_equivalent, private_path, read, reserve, save,
 )
 from .review import consolidate
@@ -22,7 +22,7 @@ def limits(policy):
     for name in ("rpm", "tpm", "rpd", "max_input_tokens", "max_seconds"):
         if type(policy.get(name)) is not int or policy[name] <= 0:
             raise ValueError(f"Teto positivo obrigatório: {name}.")
-    if not isinstance(policy.get("project_scope"), str):
+    if not isinstance(policy.get("project_scope"), str) or not policy["project_scope"].strip():
         raise ValueError("Identificador do projeto inválido.")
 
 
@@ -69,6 +69,8 @@ def adaptive_fps(path):
 
 def remote(source, cache, spec, meta, tools, policy, args, deadline):
     key = digest([spec, tools, media.package_versions(("google-genai",))])
+    authorize(policy, spec, args.validate_model)
+    key = queue.register(cache, key, spec, source, policy["project_scope"])
     result_path = cache / f"gemini-{key}.json"
     state, envelope = checkpoint(cache, key)
     if state == "complete":
@@ -76,7 +78,10 @@ def remote(source, cache, spec, meta, tools, policy, args, deadline):
             save(result_path, envelope)
         return {"status": "cached", "result": result_path.name}
     if state != "received":
-        authorize(policy, spec)
+        if state == "submitted":
+            raise ValueError("Checkpoint submetido com resultado incerto. Reconcilie antes de reenviar.")
+        if state in {"rejected", "reconciled_unprocessed"} and not args.retry_rejected:
+            raise ValueError("Checkpoint retido. Revise a tentativa antes de usar --retry-rejected.")
         tokens = estimate(spec)
         if tokens > policy["max_input_tokens"]:
             raise ValueError("Estimativa excede o teto de entrada autorizado.")
@@ -85,7 +90,7 @@ def remote(source, cache, spec, meta, tools, policy, args, deadline):
             raise ValueError("Tempo limite da execução atingido.")
         with TemporaryDirectory(dir=cache) as temp:
             upload = media.extract(source, Path(temp), spec, meta, spec["phase"], timeout=min(left, media.TIMEOUT))
-            if not reserve(cache, key, policy, tokens, deadline, args.retry_rejected):
+            if not reserve(cache, key, policy, tokens, deadline, args.retry_rejected, spec["model"]):
                 return {"status": "cached", "result": result_path.name}
             try:
                 envelope = gemini.run(
@@ -93,9 +98,12 @@ def remote(source, cache, spec, meta, tools, policy, args, deadline):
                     lambda state, data, usage: finish(cache, key, state, data, usage),
                 )
             except gemini.ProviderError as error:
-                if not error.generation_started or error.code in (400, 401, 403, 404, 429):
-                    finish(cache, key, "rejected", {"error": str(error)})
+                rejected = not error.generation_started or error.code in (400, 401, 403, 404, 429)
+                finish(cache, key, "rejected" if rejected else "submitted",
+                       {"error": str(error), "http": error.code, "latency_s": error.elapsed})
+                circuit_result(cache, policy["project_scope"], spec["model"], key, error.transient)
                 raise
+            circuit_result(cache, policy["project_scope"], spec["model"], key, False)
     result = gemini.decode(envelope, spec["end_s"] - spec["start_s"])
     record = {key: value for key, value in envelope.items() if key != "output_text"}
     record["analysis"] = result
@@ -116,6 +124,8 @@ def run(args):
     policy = document.get("policy", {})
     if args.send:
         limits(policy)
+    if args.validate_model and (not args.send or any("model_candidates" in job for job in jobs)):
+        raise ValueError("--validate-model exige envio com modelo explícito e sem seleção alternativa.")
     tools = media.versions()
     cache.mkdir(parents=True, exist_ok=True)
     deadline = time.time() + args.max_runtime
@@ -136,6 +146,18 @@ def run(args):
             if adaptive and (job["phase"] != "visual" or job.get("mode", "static") != "static"):
                 raise ValueError("FPS adaptativo exige passagem visual estática.")
             spec = build_spec(options, source_hash, meta["duration_s"])
+            if args.send and "model_candidates" in job:
+                for model in job["model_candidates"]:
+                    candidate = {**spec, "model": model}
+                    try:
+                        authorize(policy, candidate)
+                    except ValueError:
+                        continue
+                    spec = candidate
+                    options["model"] = model
+                    break
+                else:
+                    raise ValueError("Nenhum modelo candidato gratuito com capacidade, qualidade e autorização suficientes.")
             evidence = local_metrics(source, cache, spec, meta, tools, args) if args.local or adaptive else None
             if adaptive:
                 spec = build_spec({**options, "fps": adaptive_fps(evidence)}, source_hash, meta["duration_s"])
@@ -184,7 +206,7 @@ def main():
     test = sub.add_parser("doctor", help="Dependências e descoberta opcional sem mídia")
     test.add_argument("--online", action="store_true")
     test.add_argument("--model", default=MODEL)
-    batch = sub.add_parser("run", help="Planejar ou executar um lote sequencial")
+    batch = sub.add_parser("run", aliases=["resume"], help="Planejar ou executar um lote sequencial")
     batch.add_argument("manifest")
     batch.add_argument("--cache", required=True)
     batch.add_argument("--send", action="store_true", help="Enviar somente com política Free autorizada")
@@ -192,17 +214,41 @@ def main():
     batch.add_argument("--max-jobs", type=positive, default=2)
     batch.add_argument("--max-runtime", type=positive, default=300)
     batch.add_argument("--retry-rejected", action="store_true")
+    batch.add_argument("--validate-model", action="store_true", help="Prova autorizada de capacidade de um modelo explícito")
     batch.add_argument("--whisper-model", help="Pasta local do modelo CTranslate2")
     batch.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     review = sub.add_parser("review", help="Consolidar evidência e comparação revisada")
     review.add_argument("manifest")
     review.add_argument("--output", required=True)
+    pending = sub.add_parser("queue", help="Mostrar fila e checkpoints sem revelar caminhos de mídia")
+    pending.add_argument("--cache", required=True)
+    reconcile = sub.add_parser("reconcile", help="Registrar evidência privada de utilização")
+    reconcile.add_argument("report")
+    reconcile.add_argument("--cache", required=True)
+    health = sub.add_parser("probe", help="Executar diagnóstico mínimo de geração sem mídia")
+    health.add_argument("manifest")
+    health.add_argument("--cache", required=True)
+    health.add_argument("--model", required=True, choices=FREE_MODELS)
+    health.add_argument("--endpoint", required=True, choices=probe.ENDPOINTS)
+    health.add_argument("--run-id", required=True)
     args = parser.parse_args()
     try:
         if args.command == "doctor":
             return doctor(args)
-        if args.command == "run":
+        if args.command in {"run", "resume"}:
             return run(args)
+        if args.command == "probe":
+            policy = read(private_path(args.manifest))["policy"]
+            limits(policy)
+            result = probe.run(private_path(args.cache), policy, args.model, args.endpoint, args.run_id)
+            emit(result)
+            return 0 if result["state"] == "complete" else 1
+        if args.command == "queue":
+            emit(queue.status(private_path(args.cache)))
+            return 0
+        if args.command == "reconcile":
+            emit(queue.reconcile(private_path(args.cache), read(private_path(args.report))))
+            return 0
         save(private_path(args.output), consolidate(read(private_path(args.manifest))))
         return 0
     except (ValueError, OSError, ImportError, KeyError, TypeError) as error:

@@ -1,0 +1,14 @@
+OK   Blender (Blender 4.3.2)
+OK   ffmpeg
+OK   ffprobe
+OK   Python 3.12.14
+OK   python package numpy
+OK   python package pillow
+WARN GPU (no NVIDIA GPU found)  -> renders fall back to CPU (slow); AMD/Apple GPUs also work in Blender
+WARN R6 body parts (tools/extract_r6_parts.py) (assets/r6_parts.blend)  -> optional: authentic head mesh, see tools/fetch_library.py status
+MISSING hair library (assets/hair)  -> run python tools/fetch_library.py status, then public + the Roblox Studio jobs
+MISSING face library (assets/faces)  -> run python tools/fetch_library.py status, then public + the Roblox Studio jobs
+MISSING clothes library (assets/outfits)  -> run python tools/fetch_library.py status, then public + the Roblox Studio jobs
+WARN animation library (assets/anims)  -> optional: Roblox refused it on some accounts; stories degrade gracefully, see tools/fetch_library.py status
+WARN Roblox sets (assets/rbxsets)  -> optional: Roblox refused it on some accounts; stories degrade gracefully, see tools/fetch_library.py status
+NOT READY: 3 missing

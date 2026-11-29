@@ -1,0 +1,22 @@
+ERROR cast[0]          hair_style: 'lib:vegeta2' not found (falls back to a default) -> spiky/short/long/ponytail/bun/none or lib:<tag> from assets/hair/LIBRARY.md
+ERROR cast[0]          outfit: shirt 'lib:vegeta_armor2' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+ERROR cast[0]          outfit: pants 'lib:vegeta_armor2' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+WARN  cast[0]          hair: #141414 is near-black: outdoors it crushes to a silhouette -> use #2A2A2E or lighter
+ERROR cast[1]          hair_style: 'lib:goku1' not found (falls back to a default) -> spiky/short/long/ponytail/bun/none or lib:<tag> from assets/hair/LIBRARY.md
+ERROR cast[1]          outfit: shirt 'lib:goku_gi1' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+WARN  cast[1]          hair: #141414 is near-black: outdoors it crushes to a silhouette -> use #2A2A2E or lighter
+ERROR cast[2]          hair_style: 'lib:spiky_anime1' not found (falls back to a default) -> spiky/short/long/ponytail/bun/none or lib:<tag> from assets/hair/LIBRARY.md
+ERROR cast[2]          outfit: shirt 'lib:6476167301' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+WARN  cast[2]          hair: #141414 is near-black: outdoors it crushes to a silhouette -> use #2A2A2E or lighter
+ERROR cast[3]          outfit: shirt 'lib:goku_gi1' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+WARN  s01 beat[5]      fly: 30 studs in 0.45 s from the ground reads as a teleport -> s >= 1.2 or start from the air
+ERROR s01 beat[7]      face: unknown face 'emo:shock' (replaced by a default)
+WARN  s02 cast         at: Goku and Krillin start 2.1 studs apart (bodies touch) -> at least 3 studs
+WARN  s02 beat[6]      talk: 1.41 s for 1 words (~0.4 s at 0.38 s/word) -> "talk": 0.4
+WARN  s03 beat[4]      talk: 4.28 s for 5 words (~1.9 s at 0.38 s/word) -> "talk": 1.9
+ERROR s04 cast[0]      outfit: shirt 'lib:hoodie1' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+ERROR s04 cast[0]      outfit: pants 'lib:jeans1' not in assets/outfits (plain colour instead) -> a tag from assets/outfits/LIBRARY.md
+WARN  s04 beat[7]      talk: 1.96 s for 2 words (~0.8 s at 0.38 s/word) -> "talk": 0.8
+WARN  s04 beat[11]     look: '__forward__' is not a cast, prop or known set-piece name of 'room'
+WARN  story            seconds: total 80.5 s is over a 60 s Short -> trim scenes or beats
+LINT FAIL | 11 error(s), 10 warning(s) | stories/parody_dbz_fight_slower/story.json

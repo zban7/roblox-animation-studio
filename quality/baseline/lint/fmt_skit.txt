@@ -1,0 +1,2 @@
+INFO  story            format: skit applies: captions=cards (preset), narrator=off (preset), camera default=story_cuts, length hint <= 30 s; needs: header
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_skit/story.json

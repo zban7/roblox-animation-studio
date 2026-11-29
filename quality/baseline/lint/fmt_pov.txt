@@ -1,0 +1,2 @@
+INFO  story            format: pov applies: captions=cards (preset), narrator=off (preset), camera default=pov, length hint <= 30 s; needs: pov camera + header
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_pov/story.json

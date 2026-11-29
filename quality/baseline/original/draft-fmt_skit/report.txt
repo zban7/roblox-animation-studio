@@ -1,0 +1,1 @@
+s01 REPORT CRASH exit 1 AttributeError: 'Scene' object has no attribute 'compositing_node_group' | Error: script failed, file: '/workspace/roblox-animation-studio/skills/roblox-engine/engine/build.py', exiting.

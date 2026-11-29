@@ -1,0 +1,404 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh tree_blocks
+00:55:55 | INFO: glTF import finished in 0.01s
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh tree_default
+00:55:55 | INFO: glTF import finished in 0.01s
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh lampSquareCeiling
+00:55:55 | INFO: glTF import finished in 0.01s
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh bedSingle
+00:55:55 | INFO: Blender create Mesh node Mesh cover
+00:55:55 | INFO: Blender create Mesh node Mesh pillowLeft
+00:55:55 | INFO: glTF import finished in 0.01s
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh cabinetBedDrawerTable
+00:55:55 | INFO: Blender create Mesh node Mesh drawer
+00:55:55 | INFO: glTF import finished in 0.01s
+00:55:55 | INFO: Data are loaded, start creating Blender stuff
+00:55:55 | INFO: Blender create Mesh node Mesh lampRoundTable
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh desk
+00:55:56 | INFO: Blender create Mesh node Mesh drawer
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh chairDesk
+00:55:56 | INFO: Blender create Mesh node Mesh chair
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh computerScreen
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh rugRound
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh bookcaseClosedWide
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh cardboardBoxClosed
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh bear
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh coatRackStanding
+00:55:56 | INFO: glTF import finished in 0.01s
+00:55:56 | INFO: Data are loaded, start creating Blender stuff
+00:55:56 | INFO: Blender create Mesh node Mesh trashcan
+00:55:56 | INFO: glTF import finished in 0.01s
+DEPEN Sis R pass fixed 0
+DEPEN Sis L pass fixed 0
+DEPEN Bro R pass fixed 0
+DEPEN Bro L pass fixed 0
+PENETRATION 1 frame-hits; worst: [(276, 'Sis arm', 'hair cap', 0.061)] | contacts 0 broken 0
+PENETRATION 0 frame-hits; worst: [] | contacts 0 broken 0
+CAMERA frame set to 9:16 for the measures (was landscape/default)
+LEAD S01 wide can_lead False moving False track False kind wide motion None
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+MOVE S01 wide push
+SHOT VALIDATE S01 wide candidate 11 passes (rank 1 failed: ['S01 wide:Sis head mesh', 'S01 wide:Sis face'] )
+SHOT S01 wide score 0.58 lens 36 el -6 pos studs [12.5, -6.8, 1.5] vis {'Sis head mesh': 0.78, 'Bro head mesh~': 0.0, 'fg~': 0.0, 'fgb~': 0.0, 'Sis front~': 0.63} occ>10% {}
+FACES S01 wide {'Sis face': 1.0, 'Bro face~': 0.0}
+READ S01 wide ['back of a head', 'subject hidden']
+SHOT TIME S01 wide 3.7 s 17 frames
+SHOT 3/4 S02 close face sideways to the audience -> side -50.0
+LEAD S02 close can_lead False moving False track False kind close motion None
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+MOVE S02 close push
+SHOT VALIDATE S02 close candidate 8 passes (rank 1 failed: [] )
+CUT S02 close new subject angle 26 size x 5.0 unread []
+SHOT S02 close score 4.61 lens 40 el -16 pos studs [-3.2, -6.1, 3.9] vis {'Sis head mesh': 0.7, 'Sis framed~': 1.0, 'Sis safe~': 1.0, 'Sis eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.2, 'other~': 0.0, 'limbs~': 0.0, 'Sis front~': 0.83} occ>10% {}
+FACES S02 close {'Sis face': 1.0}
+READ S02 close ok
+SHOT TIME S02 close 3.4 s 15 frames
+LEAD S03 medium can_lead False moving False track False kind medium motion None
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium still
+MOVE S03 medium arc
+SHOT VALIDATE S03 medium candidate 7 passes (rank 1 failed: [] )
+CUT S03 medium same subject angle 49 size x 1.74 unread []
+SHOT S03 medium score 4.24 lens 40 el 32 pos studs [-0.9, -7.2, 7.4] vis {'Sis head mesh': 0.93, 'Sis framed~': 1.0, 'Sis safe~': 1.0, 'Sis eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.4, 'other~': 0.0, 'limbs~': 0.25, 'Sis front~': 0.85} occ>10% {'Sis arm': 0.12, 'Sis arm.001': 0.14}
+FACES S03 medium {'Sis face': 1.0}
+READ S03 medium ok
+SHOT TIME S03 medium 3.8 s 32 frames
+LEAD S04 wide can_lead False moving False track False kind wide motion None
+MOVE S04 wide push
+CUT S04 wide new subject angle 26 size x 4.75 unread ['back of a head', 'subject hidden']
+SHOT S04 wide score 0.31 lens 30 el 6 pos studs [12.5, -9.5, 4.2] vis {'Sis head mesh': 0.78, 'Bro head mesh~': 0.0, 'fg~': 0.0, 'fgb~': 0.0, 'Sis front~': 0.99} occ>10% {}
+FACES S04 wide {'Sis face': 1.0, 'Bro face~': 0.0}
+READ S04 wide ['back of a head', 'subject hidden']
+SHOT TIME S04 wide 1.5 s 32 frames
+SHOT 3/4 S05 medium face sideways to the audience -> side 50.0
+LEAD S05 medium can_lead False moving False track False kind medium motion None
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+SHOT VALIDATE S05 medium candidate 7 passes (rank 1 failed: [] )
+CUT S05 medium new subject angle 72 size x 1.21 unread []
+SHOT S05 medium score 3.95 lens 38 el 6 pos studs [4.9, -10.5, 4.5] vis {'Bro head mesh': 0.93, 'Bro framed~': 1.0, 'Bro safe~': 1.0, 'Bro eyes~': 0.92, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.48, 'other~': 0.0, 'limbs~': 0.35, 'Bro front~': 0.59} occ>10% {'Bro arm': 0.11, 'Bro arm.001': 0.1}
+FACES S05 medium {'Bro face': 1.0}
+READ S05 medium ok
+SHOT TIME S05 medium 3.5 s 32 frames
+SHOT 3/4 S06 close face sideways to the audience -> side -50.0
+LEAD S06 close can_lead False moving False track False kind close motion None
+MOVE S06 close push
+CUT S06 close new subject angle 44 size x 2.71 unread []
+SHOT S06 close score 4.35 lens 62 el -16 pos studs [-2.2, -7.4, 3.4] vis {'Sis head mesh': 0.48, 'Sis framed~': 0.91, 'Sis safe~': 1.0, 'Sis eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.23, 'other~': 0.0, 'limbs~': 0.1, 'Sis front~': 0.84} occ>10% {'Sis arm.001': 0.14}
+FACES S06 close {'Sis face': 1.0}
+READ S06 close ok
+SHOT TIME S06 close 1.4 s 32 frames
+LEAD S07 medium can_lead False moving False track False kind medium motion None
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+SHOT VALIDATE S07 medium candidate 7 passes (rank 1 failed: [] )
+CUT S07 medium new subject angle 82 size x 6.02 unread []
+SHOT S07 medium score 3.43 lens 50 el -12 pos studs [1.0, -9.6, 2.1] vis {'Bro head mesh': 0.85, 'Bro framed~': 1.0, 'Bro safe~': 1.0, 'Bro eyes~': 0.75, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.5, 'other~': 0.0, 'limbs~': 0.3, 'Bro front~': 0.92} occ>10% {'Bro arm': 0.1, 'Bro arm.001': 0.15}
+FACES S07 medium {'Bro face': 0.78}
+READ S07 medium ok
+SHOT TIME S07 medium 3.7 s 31 frames
+LEAD S08 close can_lead True moving True track True kind close motion None
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [20, 21, 21] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 31, 31] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 31, 31] of 32
+MOVE S08 close track
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+MOVE S08 close track
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [30, 30, 30] of 32
+SHOT VALIDATE S08 close candidate 10 passes (rank 1 failed: [] )
+CUT S08 close same subject angle 33 size x 1.39 unread ['face leaves the frame or sits in the caption zone']
+SHOT S08 close score 2.99 lens 50 el 6 pos studs [1.3, -7.2, 5.2] vis {'Bro head mesh': 0.89, 'Bro framed~': 1.0, 'Bro safe~': 0.93, 'Bro eyes~': 0.78, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.37, 'other~': 0.0, 'limbs~': 0.18, 'Bro front~': 0.81} occ>10% {'Bro arm': 0.18, 'Bro arm.001': 0.27}
+FACES S08 close {'Bro face': 0.89}
+READ S08 close ['face leaves the frame or sits in the caption zone']
+SHOT TIME S08 close 13.9 s 32 frames
+LEAD S07 medium can_lead False moving False track False kind medium motion None
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+MOVE S07 medium arc
+SHOT VALIDATE S07 medium candidate 7 passes (rank 1 failed: [] )
+CUT S07 medium new subject angle 82 size x 6.1 unread []
+SHOT S07 medium score 3.27 lens 40 el -12 pos studs [1.9, -8.5, 2.4] vis {'Bro head mesh': 0.78, 'Bro framed~': 1.0, 'Bro safe~': 1.0, 'Bro eyes~': 0.68, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.5, 'other~': 0.0, 'limbs~': 0.3, 'Bro front~': 0.93} occ>10% {'Bro arm.001': 0.15}
+FACES S07 medium {'Bro face': 0.78}
+READ S07 medium ok
+SHOT TIME S07 medium 5.5 s 63 frames
+LEAD S08 close can_lead True moving True track True kind close motion None
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [20, 36, 36] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [29, 37, 37] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [35, 37, 37] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [3, 3, 3] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [4, 4, 4] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [5, 6, 6] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [4, 4, 4] of 38
+MOVE S08 close track
+MOVE S08 close still
+MOVE S08 close still
+MOVE S08 close track
+HOLD FACE S08 close variants tried (pan, still) [(True, False), (True, True), (True, True)] frames held [4, 4, 4] of 38
+MOVE S08 close still
+MOVE S08 close still
+HOLD FACE S08 close variants tried (pan, still) [(True, True)] frames held [37] of 38
+SHOT VALIDATE S08 close candidate 22 passes (rank 1 failed: [] )
+CUT S08 close same subject angle 3 size x 1.81 unread ['head cropped', 'face leaves the frame or sits in the caption zone']
+SHOT S08 close score -1.93 lens 62 el -16 pos studs [2.8, -7.9, 3.3] vis {'Bro head mesh': 0.85, 'Bro framed~': 0.05, 'Bro safe~': 0.97, 'Bro eyes~': 0.66, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.35, 'other~': 0.0, 'limbs~': 0.0, 'Bro front~': 0.89} occ>10% {'Bro arm': 0.25}
+FACES S08 close {'Bro face': 0.89}
+READ S08 close ['head cropped', 'face leaves the frame or sits in the caption zone']
+SHOT TIME S08 close 31.9 s 38 frames
+LEAD S08 medium can_lead True moving True track False kind medium motion None
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium push
+MOVE S08 medium push
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium push
+SHOT VALIDATE S08 medium candidate 13 passes (rank 1 failed: [] )
+CUT S08 medium same subject angle 36 size x 1.41 unread []
+SHOT S08 medium score 2.82 lens 62 el 6 pos studs [-5.2, -10.1, 5.0] vis {'Bro head mesh': 0.74, 'Bro framed~': 1.0, 'Bro safe~': 1.0, 'Bro eyes~': 0.93, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.5, 'other~': 0.0, 'limbs~': 0.33, 'Bro front~': 0.65} occ>10% {'Bro arm': 0.14, 'Bro arm.001': 0.11}
+FACES S08 medium {'Bro face': 0.56}
+READ S08 medium ok
+SHOT TIME S08 medium 6.8 s 38 frames
+LEAD S09 medium can_lead False moving False track False kind medium motion None
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+SHOT VALIDATE S09 medium candidate 3 passes (rank 1 failed: [] )
+CUT S09 medium new subject angle 69 size x 98.13 unread []
+SHOT S09 medium score 4.26 lens 43 el 14 pos studs [-5.0, -10.5, 5.3] vis {'Sis head mesh': 0.96, 'Sis framed~': 1.0, 'Sis safe~': 1.0, 'Sis eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.5, 'other~': 0.0, 'limbs~': 0.25, 'Sis front~': 0.98} occ>10% {'Sis arm.001': 0.11}
+FACES S09 medium {'Sis face': 1.0}
+READ S09 medium ok
+SHOT TIME S09 medium 1.2 s 13 frames
+LEAD S10 close can_lead False moving False track False kind close motion None
+MOVE S10 close push
+CUT S10 close same subject angle 33 size x 2.31 unread []
+SHOT S10 close score 4.05 lens 48 el -16 pos studs [-4.4, -6.7, 3.8] vis {'Sis head mesh': 0.63, 'Sis eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.28, 'other~': 0.0, 'limbs~': 0.05, 'Sis front~': 0.8} occ>10% {'Sis arm': 0.23}
+FACES S10 close {'Sis face': 1.0}
+READ S10 close ok
+SHOT TIME S10 close 1.0 s 24 frames
+LEAD S11 close can_lead False moving False track False kind close motion None
+MOVE S11 close push
+MOVE S11 close push
+SHOT VALIDATE S11 close candidate 2 passes (rank 1 failed: [] )
+CUT S11 close new subject angle 68 size x 2.44 unread []
+SHOT S11 close score 4.19 lens 40 el 6 pos studs [3.8, -6.4, 5.2] vis {'Bro head mesh': 0.96, 'Bro framed~': 1.0, 'Bro safe~': 1.0, 'Bro eyes~': 0.5, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.3, 'other~': 0.0, 'limbs~': 0.0, 'Bro front~': 0.98} occ>10% {}
+FACES S11 close {'Bro face': 1.0}
+READ S11 close ok
+SHOT TIME S11 close 1.7 s 38 frames
+TIMING {'beats': 6.2, 'cleanup': 6.6, 'shots': 83.1, 'gates_vfx': 3.7}
+CUTS [(17, 25.8, 5.0, 'ok'), (32, 48.6, 1.74, 'ok'), (64, 26.3, 4.75, 'ok'), (96, 72.1, 4.24, 'ok'), (128, 44.5, 2.71, 'ok'), (160, 81.7, 8.05, 'ok'), (223, 36.3, 110.95, 'ok'), (261, 69.3, 98.13, 'ok'), (274, 32.6, 2.31, 'ok'), (298, 67.7, 1.25, 'ok')]
+L1CAM {'faces': (False, ['S01 wide f0-16 Sis: subject hidden', 'S04 wide f64-95 Sis: subject hidden']), 'geometry': (True, 0), 'empty_frames': (True, 0), 'tilt': (True, [0.0, 16.2, 32.2]), 'jump_cuts': (True, 0), 'mode': (True, 'no camera mode set (default grammar)')}
+Info: Saved "scene.blend"
+Blender 4.3.2
+
+Blender quit
+Traceback (most recent call last):
+  File "/workspace/roblox-animation-studio/skills/roblox-engine/engine/build.py", line 2928, in <module>
+    k, dt = render(sc, tier, out, fr); log['render'] = {'frames': k, 's': round(dt, 1), 's_per_frame': round(dt / max(k, 1), 2)}
+            ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/roblox-animation-studio/skills/roblox-engine/engine/build.py", line 2866, in render
+    look.tier(sc, tier)
+    ~~~~~~~~~^^^^^^^^^^
+  File "/workspace/roblox-animation-studio/skills/roblox-engine/engine/look.py", line 726, in tier
+    if not atmosphere and name != 'hq' and sc.compositing_node_group and sc.compositing_node_group.get('look_atmosphere'):
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Scene' object has no attribute 'compositing_node_group'
+
+Error: script failed, file: '/workspace/roblox-animation-studio/skills/roblox-engine/engine/build.py', exiting.

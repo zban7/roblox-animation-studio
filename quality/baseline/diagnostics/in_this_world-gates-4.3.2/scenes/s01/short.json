@@ -1,0 +1,42 @@
+{
+ "title": "Shadow truth s01",
+ "fps": 24,
+ "auto_acting": true,
+ "set": {
+  "seed": 1430326967,
+  "preset": "park"
+ },
+ "seconds": 12,
+ "beats": [
+  {
+   "t": 1.6,
+   "who": "Kid",
+   "narrate": "In this world, everyone's *shadow* tells the truth."
+  },
+  {
+   "t": 6.0,
+   "who": "Kid",
+   "face": "worry"
+  }
+ ],
+ "crowd": {
+  "n": 10,
+  "area": "back"
+ },
+ "cast": [
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Kid",
+   "shirt": "#2E9C9A",
+   "pants": "#1B2A35",
+   "hair": "#5A3A22",
+   "hair_style": "spiky",
+   "face": "smile",
+   "at": [
+    0,
+    -4
+   ]
+  }
+ ]
+}

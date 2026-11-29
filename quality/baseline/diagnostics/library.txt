@@ -1,0 +1,7 @@
+hair     0/53  missing 53
+faces    0/132  missing 132
+outfits  0/114  missing 114
+anims    0/24  missing 24
+rbxsets  0/9  missing 9
+aura     0/14  missing (run public; without them auras fall back to plain glow spheres)
+r6 parts missing (optional: authentic head mesh; download the rig at https://devforum.roblox.com/t/r6-ik-fk-blender-rig-v25/3586405, then blender -b <rig .blend> --factory-startup -P tools/extract_r6_parts.py)

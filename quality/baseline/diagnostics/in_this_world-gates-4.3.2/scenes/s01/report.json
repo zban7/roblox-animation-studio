@@ -1,0 +1,223 @@
+{
+ "short": "Shadow truth s01",
+ "tier": "none",
+ "face_family": {
+  "Kid": "drawn"
+ },
+ "notes": [
+  "auto acting: t0 Kid opens in stand_a",
+  "auto acting: t4.1 Kid idle life: stand_a",
+  "auto acting: t8.5 Kid idle life: stand_b",
+  "no shots planned -> one wide on the cast",
+  "crowd: 10 of 10 extras placed (back)"
+ ],
+ "holds": [],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 wide": {
+   "kind": "wide",
+   "on": [
+    "Kid"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Kid": 0.0
+ },
+ "faces": {
+  "Kid": {
+   "distinct": 2,
+   "max_run": 1,
+   "hold_max_s": 1.29,
+   "hold_before_s": 3.12,
+   "seq": [
+    "smile",
+    "worry"
+   ],
+   "closes": []
+  }
+ },
+ "timing": {
+  "beats": 3.3,
+  "cleanup": 4.4,
+  "shots": 3.5,
+  "gates_vfx": 12.9
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 wide": {
+   "Kid head mesh": 1.0,
+   "Kid face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.07,
+   "other~": 0.0,
+   "Kid front~": 0.96
+  }
+ },
+ "frames": 288,
+ "build_s": 24.2,
+ "L1": {
+  "ok": true,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.stiff_arm": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.crowd.overlap": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.03,
+    "where": ""
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Kid": "drawn",
+     "Extra 01": "drawn",
+     "Extra 02": "drawn",
+     "Extra 03": "drawn",
+     "Extra 04": "drawn",
+     "Extra 05": "drawn",
+     "Extra 06": "drawn",
+     "Extra 07": "drawn",
+     "Extra 08": "drawn",
+     "Extra 09": "drawn",
+     "Extra 10": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "0 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": true,
+    "value": 1.0,
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": true,
+    "value": 0,
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     0.0,
+     14.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": true,
+    "value": 0,
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   }
+  }
+ },
+ "gates": "PASS"
+}

@@ -1,0 +1,1 @@
+LINT OK | 0 error(s), 0 warning(s) | stories/dragon_in_the_park/story.json

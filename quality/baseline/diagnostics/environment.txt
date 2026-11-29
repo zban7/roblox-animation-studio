@@ -1,0 +1,11 @@
+eb053344781fdfb97284d41c5232dba9d19a8a85
+Linux x86_64
+2026-11-29T01:11:16Z
+glibc 2.41
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+400000 100000
+34359738368
+nvidia-smi ausente
+/dev/dri ausente
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers

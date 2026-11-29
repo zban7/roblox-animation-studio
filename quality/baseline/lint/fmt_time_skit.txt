@@ -1,0 +1,2 @@
+INFO  story            format: time_skit applies: captions=cards (preset), narrator=off (preset), camera default=static_wide, length hint <= 30 s; needs: time cards
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_time_skit/story.json

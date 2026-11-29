@@ -1,0 +1,8 @@
+3 sfx events, 3 talk spans, 14.00s, mood=cheery
+     0.72  pop            Sis
+     9.42  pop            Bro
+    11.42  pop            Sis
+     2.20  VOICE Sis 1.2s Where is it?
+     4.20  VOICE Bro 1.2s Not me.
+     6.50  VOICE Sis 1.5s Your pocket. Now.
+OUT /tmp/baseline-audio.BvBHMX/diagnostic.wav  integrated -15.5 LUFS, sample peak -2.0 dBFS

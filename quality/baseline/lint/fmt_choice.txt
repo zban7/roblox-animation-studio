@@ -1,0 +1,2 @@
+INFO  story            format: choice applies: captions=cards (preset), narrator=off (preset), camera default=static_wide, length hint <= 30 s; needs: choice card
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_choice/story.json

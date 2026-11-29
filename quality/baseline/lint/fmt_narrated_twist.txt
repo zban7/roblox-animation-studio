@@ -1,0 +1,2 @@
+INFO  story            format: narrated_twist applies: captions=word, narrator=on (preset), camera default=story_cuts, length hint <= 45 s; needs: narrator
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_narrated_twist/story.json

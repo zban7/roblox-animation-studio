@@ -1,0 +1,2 @@
+INFO  story            format: in_this_world applies: captions=word, narrator=on (preset), camera default=story_cuts, length hint <= 60 s; needs: narrator + title card
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_in_this_world/story.json

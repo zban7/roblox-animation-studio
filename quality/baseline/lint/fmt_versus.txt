@@ -1,0 +1,2 @@
+INFO  story            format: versus applies: captions=cards (preset), narrator=off (preset), camera default=static_wide, length hint <= 30 s; needs: split + label cards
+LINT OK | 0 error(s), 0 warning(s) | stories/fmt_versus/story.json

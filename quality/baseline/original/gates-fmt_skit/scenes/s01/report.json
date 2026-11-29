@@ -1,0 +1,497 @@
+{
+ "short": "Charger hide s01",
+ "tier": "none",
+ "face_family": {
+  "Sis": "drawn",
+  "Bro": "drawn"
+ },
+ "notes": [
+  "auto acting: t9.5 Bro face scared -> body pose cower",
+  "auto acting: t0 Sis opens in stand_a",
+  "auto acting: t0 Bro opens in stand_b",
+  "auto acting: t7.0 Bro reacts to Sis: cower",
+  "auto acting: t3.75 Sis line over: arms down into stand_c",
+  "auto acting: t5.75 Bro line over: arms down into stand_b",
+  "auto acting: t8.35 Sis line over: arms down into stand_b",
+  "Sis: own hair accessory brush (<= 10 cm) allowed (rigid R6 limit)",
+  "shot at 0s (4.0s) split into 3 for rhythm",
+  "t5.33 reaction cut to Sis",
+  "shot at 4.0s (5.3s) split into 4 for rhythm",
+  "t10.87 reaction cut to Sis",
+  "shot at 9.3s (4.7s) split into 3 for rhythm",
+  "establishing: the opening wide looks down (high)",
+  "t0.80 reaction close-up on Sis (worry)",
+  "t11.50 reaction close-up on Sis (joy)",
+  "ECU on Sis at 11.4s (punchline beat t11.5)",
+  "S08: automatic piece repeats S07 (same subject, 33 deg, size x1.39, face leaves the frame or sits in the caption zone) -> not split",
+  "S08 (close on Bro at 9.3s): the face leaves the frame or drops into the caption zone on 3 % of the frames (the character moves) -> shot as a medium"
+ ],
+ "holds": [],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 wide": {
+   "kind": "wide",
+   "on": [
+    "Sis",
+    "Bro"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S02 close": {
+   "kind": "close",
+   "on": [
+    "Sis"
+   ],
+   "angle": "high",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S03 medium": {
+   "kind": "medium",
+   "on": [
+    "Sis"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S04 wide": {
+   "kind": "wide",
+   "on": [
+    "Sis",
+    "Bro"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S05 medium": {
+   "kind": "medium",
+   "on": [
+    "Bro"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S06 close": {
+   "kind": "close",
+   "on": [
+    "Sis"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S07 medium": {
+   "kind": "medium",
+   "on": [
+    "Bro"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S08 medium": {
+   "kind": "medium",
+   "on": [
+    "Bro"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S09 medium": {
+   "kind": "medium",
+   "on": [
+    "Sis"
+   ],
+   "angle": null,
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S10 close": {
+   "kind": "close",
+   "on": [
+    "Sis"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S11 close": {
+   "kind": "close",
+   "on": [
+    "Bro"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Sis": 0.0,
+  "Bro": 0.0
+ },
+ "faces": {
+  "Sis": {
+   "distinct": 4,
+   "max_run": 2,
+   "hold_max_s": 1.0,
+   "hold_before_s": 1.08,
+   "seq": [
+    "smile",
+    "worry",
+    "angry",
+    "angry",
+    "joy"
+   ],
+   "closes": [
+    [
+     17,
+     31
+    ],
+    [
+     128,
+     159
+    ],
+    [
+     274,
+     297
+    ]
+   ]
+  },
+  "Bro": {
+   "distinct": 3,
+   "max_run": 1,
+   "hold_max_s": 1.42,
+   "hold_before_s": 1.46,
+   "seq": [
+    "smug",
+    "sheepish",
+    "scared"
+   ],
+   "closes": [
+    [
+     223,
+     260
+    ],
+    [
+     298,
+     335
+    ]
+   ]
+  }
+ },
+ "timing": {
+  "beats": 5.8,
+  "cleanup": 10.0,
+  "shots": 76.4,
+  "gates_vfx": 4.2
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 wide": {
+   "Sis head mesh": 0.78,
+   "Bro head mesh~": 0.0,
+   "Sis face": 1.0,
+   "Bro face~": 0.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "Sis front~": 0.63
+  },
+  "S02 close": {
+   "Sis head mesh": 0.7,
+   "Sis face": 1.0,
+   "Sis framed~": 1.0,
+   "Sis safe~": 1.0,
+   "Sis eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.2,
+   "other~": 0.0,
+   "limbs~": 0.0,
+   "Sis front~": 0.83
+  },
+  "S03 medium": {
+   "Sis head mesh": 0.93,
+   "Sis face": 1.0,
+   "Sis framed~": 1.0,
+   "Sis safe~": 1.0,
+   "Sis eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.4,
+   "other~": 0.0,
+   "limbs~": 0.25,
+   "Sis front~": 0.85
+  },
+  "S04 wide": {
+   "Sis head mesh": 0.78,
+   "Bro head mesh~": 0.0,
+   "Sis face": 1.0,
+   "Bro face~": 0.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "Sis front~": 0.99
+  },
+  "S05 medium": {
+   "Bro head mesh": 0.93,
+   "Bro face": 1.0,
+   "Bro framed~": 1.0,
+   "Bro safe~": 1.0,
+   "Bro eyes~": 0.92,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.48,
+   "other~": 0.0,
+   "limbs~": 0.35,
+   "Bro front~": 0.59
+  },
+  "S06 close": {
+   "Sis head mesh": 0.48,
+   "Sis face": 1.0,
+   "Sis framed~": 0.91,
+   "Sis safe~": 1.0,
+   "Sis eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.23,
+   "other~": 0.0,
+   "limbs~": 0.1,
+   "Sis front~": 0.84
+  },
+  "S07 medium": {
+   "Bro head mesh": 0.78,
+   "Bro face": 0.78,
+   "Bro framed~": 1.0,
+   "Bro safe~": 1.0,
+   "Bro eyes~": 0.68,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.3,
+   "Bro front~": 0.93
+  },
+  "S08 medium": {
+   "Bro head mesh": 0.74,
+   "Bro face": 0.56,
+   "Bro framed~": 1.0,
+   "Bro safe~": 1.0,
+   "Bro eyes~": 0.93,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.33,
+   "Bro front~": 0.65
+  },
+  "S09 medium": {
+   "Sis head mesh": 0.96,
+   "Sis face": 1.0,
+   "Sis framed~": 1.0,
+   "Sis safe~": 1.0,
+   "Sis eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.25,
+   "Sis front~": 0.98
+  },
+  "S10 close": {
+   "Sis head mesh": 0.63,
+   "Sis face": 1.0,
+   "Sis eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.28,
+   "other~": 0.0,
+   "limbs~": 0.05,
+   "Sis front~": 0.8
+  },
+  "S11 close": {
+   "Bro head mesh": 0.96,
+   "Bro face": 1.0,
+   "Bro framed~": 1.0,
+   "Bro safe~": 1.0,
+   "Bro eyes~": 0.5,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.3,
+   "other~": 0.0,
+   "limbs~": 0.0,
+   "Bro front~": 0.98
+  }
+ },
+ "frames": 336,
+ "build_s": 96.6,
+ "L1": {
+  "ok": false,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.stiff_arm": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.crowd.overlap": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.03,
+    "where": ""
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Sis": "drawn",
+     "Bro": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 1.29,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "0 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": false,
+    "value": [
+     "S01 wide f0-16 Sis: subject hidden",
+     "S04 wide f64-95 Sis: subject hidden"
+    ],
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": true,
+    "value": 0,
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     16.2,
+     32.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": true,
+    "value": 0,
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   }
+  }
+ },
+ "gates": "PASS"
+}

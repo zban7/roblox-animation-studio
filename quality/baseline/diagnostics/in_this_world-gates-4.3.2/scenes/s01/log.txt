@@ -1,0 +1,83 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender/4.3/extensions').
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh tree_default
+01:10:45 | INFO: glTF import finished in 0.01s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh tree_blocks
+01:10:45 | INFO: glTF import finished in 0.00s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh bench
+01:10:45 | INFO: glTF import finished in 0.00s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh grass
+01:10:45 | INFO: glTF import finished in 0.00s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh flower_redA
+01:10:45 | INFO: glTF import finished in 0.01s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh flower_purpleA
+01:10:45 | INFO: glTF import finished in 0.00s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh flower_yellowA
+01:10:45 | INFO: glTF import finished in 0.01s
+01:10:45 | INFO: Data are loaded, start creating Blender stuff
+01:10:45 | INFO: Blender create Mesh node Mesh tree_cone
+01:10:45 | INFO: glTF import finished in 0.01s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-d
+01:10:46 | INFO: glTF import finished in 0.04s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-i
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-n
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-s
+01:10:46 | INFO: glTF import finished in 0.01s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-c
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-h
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-m
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-r
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-b
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node building-type-g
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node detail-light-single
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node fence-1x4
+01:10:46 | INFO: glTF import finished in 0.02s
+01:10:46 | INFO: Data are loaded, start creating Blender stuff
+01:10:46 | INFO: Blender create Mesh node Mesh plant_bushLarge
+01:10:46 | INFO: glTF import finished in 0.02s
+DEPEN Kid R pass fixed 0
+DEPEN Kid L pass fixed 0
+DEPEN Kid R pass fixed 0
+DEPEN Kid L pass fixed 0
+PENETRATION 0 frame-hits; worst: [] | contacts 0 broken 0
+CAMERA frame set to 9:16 for the measures (was landscape/default)
+LEAD S01 wide can_lead False moving False track False kind wide motion None
+MOVE S01 wide pull
+SHOT S01 wide score 3.69 lens 62 el 14 pos studs [-3.8, -26.3, 8.4] vis {'Kid head mesh': 1.0, 'fg~': 0.0, 'fgb~': 0.07, 'other~': 0.0, 'Kid front~': 0.96} occ>10% {}
+FACES S01 wide {'Kid face': 1.0}
+READ S01 wide ok
+SHOT TIME S01 wide 3.5 s 288 frames
+TIMING {'beats': 3.3, 'cleanup': 4.4, 'shots': 3.5, 'gates_vfx': 12.9}
+L1CAM {'faces': (True, 1.0), 'geometry': (True, 0), 'empty_frames': (True, 0), 'tilt': (True, [0.0, 0.0, 14.2]), 'jump_cuts': (True, 0), 'mode': (True, 'no camera mode set (default grammar)')}
+Info: Saved "scene.blend"
+REPORT PASS | hits 0 worst 0.0cm | slide 0.0cm | cuts OK | build 24.2s | render 0s | 
+Blender 4.3.2
+
+Blender quit

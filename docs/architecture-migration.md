@@ -50,9 +50,9 @@ O [relatório da Fase 02](../knowledge/BASELINE_REPORT.md) contém as medições
 3. Renderizar pelo menos `fmt_skit` completo em draft e executar `tools/sound_mix.py` sobre a cópia. Usar áudio disponível ou fixture local autorizada na verificação de narração. Confirmar decodificação integral, streams de vídeo e áudio esperados, fps, proporção, duração, frames de corte e sincronismo. Revisar o vídeo, guardar frames representativos e distinguir avisos conhecidos de falhas.
 4. Repetir a execução mínima num diretório limpo e comparar ordem de eventos, quadros de corte, relatórios e mídia. Registrar versões, comandos, saídas de referência e desvios aceitos. Arquivar material pesado fora do Git, com índice e hashes. Recursos dependentes do Roblox ampliam a cobertura após verificação de acesso e de licença.
 
-A implementação começa quando a história de referência tiver um vídeo com áudio revisado, relatórios por cena reproduzíveis e uma lista de desvios conhecidos. O caminho com biblioteca embutida é suficiente para essa primeira passagem. A cobertura de recursos externos é uma etapa separada da baseline, com resultados explícitos.
+A Fase 03 inicia a fundação TypeScript e um corte vertical com a biblioteca embutida enquanto a baseline audiovisual original permanece pendente. A comparação completa ainda requer vídeo com áudio revisado, relatórios por cena reproduzíveis e documentação dos desvios. O [relatório da Fase 03](../knowledge/PHASE_03_REPORT.md) registra o recorte, os comandos e os resultados.
 
-## Plano incremental após a baseline
+## Plano incremental de migração
 
 | Etapa | Entrega limitada | Condição de passagem |
 | --- | --- | --- |

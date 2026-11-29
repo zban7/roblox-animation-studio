@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 nocodehack-engine/
 .env
+
+node_modules/
+.cache/
+studio/out/

@@ -164,6 +164,50 @@ class PipelineTest(unittest.TestCase):
                 reserve(cache, "newer", self.policy, 100, time.time() + 20, False, MODEL)
             self.assertEqual(checkpoint(cache, "legacy"), ("submitted", None))
 
+    def test_inline_media_uses_bytes_and_omits_resolution_override(self):
+        import httpx
+        from google import genai
+        from google.genai import types
+
+        observed = []
+
+        def respond(request):
+            observed.append(json.loads(request.content))
+            return httpx.Response(200, json={"candidates": [{"finishReason": "STOP"}]})
+
+        job = {"phase": "visual", "start_s": 14, "end_s": 23, "fps": 8,
+               "transport": "inline", "endpoint": "generateContent", "resolution": "default"}
+        spec = build_spec(job, "a" * 64, 121)
+        with httpx.Client(transport=httpx.MockTransport(respond)) as transport:
+            opts = types.HttpOptions(api_version="v1beta", httpx_client=transport)
+            with genai.Client(api_key="fake-key", http_options=opts) as api:
+                gemini.generate_content(api, b"synthetic", "video/mp4", spec)
+        part = observed[0]["contents"][0]["parts"][0]
+        self.assertIn("inlineData", part)
+        self.assertNotIn("fileData", part)
+        self.assertNotIn("mediaResolution", part)
+        self.assertEqual(part["videoMetadata"]["fps"], 8)
+
+    def test_authorized_comparison_keeps_historical_request_and_blocks_new_uncertainty(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            media_path = Path("fixture.mp4")
+            historical = "b" * 64
+            model = "gemini-3.5-flash-lite"
+            candidate = {**self.spec, "model": model, "endpoint": "generateContent", "transport": "inline"}
+            policy = {**self.policy, "rpm": 10, "rpd": 10, "comparison": {
+                "model": model, "approval_reference": "explicit approval", "prior_uncertain_keys": [historical],
+            }}
+            deadline = time.time() + 20
+            queue.register(cache, historical, self.spec, media_path, "test")
+            reserve(cache, historical, self.policy, 100, deadline, False, MODEL)
+            queue.register(cache, "comparison", candidate, media_path, "test")
+            self.assertTrue(reserve(cache, "comparison", policy, 100, deadline, False, model))
+            self.assertEqual(checkpoint(cache, historical), ("submitted", None))
+            queue.register(cache, "another", {**candidate, "fps": 8}, media_path, "test")
+            with self.assertRaisesRegex(ValueError, "mesma mídia"):
+                reserve(cache, "another", policy, 100, deadline, False, model)
+
     def test_provider_error_retains_http_status_without_details(self):
         raw = RuntimeError("sensitive response body")
         raw.status_code = 503

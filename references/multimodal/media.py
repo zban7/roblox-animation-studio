@@ -92,8 +92,9 @@ def extract(source, directory, spec, meta, modality, timeout=TIMEOUT):
         audio = ()
         if spec["phase"] == "global" and meta["audio_stream"] is not None:
             audio = ("-map", f"0:{meta['audio_stream']}", "-af", audio_filter(spec, meta), "-c:a", "aac")
+        encoding = ("-preset", "slow", "-crf", "20") if spec.get("transport") == "inline" else ("-crf", "17")
         call("ffmpeg", *common, "-map", f"0:{meta['video_stream']}", "-vf", video_filter(spec, meta),
-             "-fps_mode", "passthrough", "-c:v", "libx264", "-crf", 17, "-pix_fmt", "yuv420p",
+             "-fps_mode", "passthrough", "-c:v", "libx264", *encoding, "-pix_fmt", "yuv420p",
              *audio, "-map_metadata", "-1", "-map_chapters", "-1", "-movflags", "+faststart", path, timeout=timeout)
     if path.stat().st_size < 100:
         raise ValueError("Extrato vazio.")

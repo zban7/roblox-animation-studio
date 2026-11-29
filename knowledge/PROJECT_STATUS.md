@@ -26,3 +26,5 @@ A rodada de resiliência adicionou fila e retomada segura, consulta por endpoint
 A integração de mídia agora pode selecionar generateContent explicitamente. A prova sintética do WAV voltou com JSON e telemetria, com erro de contagem dos eventos. A Fase 04.1.1 continua aberta até a prova audiovisual validada. [Relatório generateContent](PHASE_04.1.1_GENERATECONTENT.md)
 
 O caminho nativo MP4 inline funcionou com 3.5 Flash Lite na prova sintética e foi documentado. O VIDEO_06 continua fora desta rodada. As provas combinadas em mídia real e a fase 04.1.1 seguem abertas. [Prova visual e medição acústica](PHASE_04.1.1_INLINE_VIDEO.md)
+
+A prova operacional de áudio e vídeo do VIDEO_06 foi concluída com Flash Lite Free via inline. A 8 FPS padrão houve maior cobertura narrativa que nas duas saídas a 24 FPS. Modelo multimodal local e generalização continuam pendentes. [Calibração por dimensão](PHASE_04.1.1_CALIBRATION.md)

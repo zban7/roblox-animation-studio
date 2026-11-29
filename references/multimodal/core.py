@@ -99,7 +99,7 @@ def build_spec(job, source_hash, duration):
     if fps is None and "fps" in job:
         raise ValueError("Amostragem fixa só é aplicável a vídeo estático.")
     resolution = job.get("resolution", "low")
-    if resolution not in ("low", "medium", "high"):
+    if resolution not in ("default", "low", "medium", "high"):
         raise ValueError("Resolução inválida.")
     model = job.get("model", MODEL)
     if not isinstance(model, str) or not model.startswith("gemini-"):
@@ -118,6 +118,11 @@ def build_spec(job, source_hash, duration):
     endpoint = job.get("endpoint", "interactions")
     if endpoint not in ("interactions", "generateContent"):
         raise ValueError("Endpoint de mídia desconhecido.")
+    transport = job.get("transport", "files")
+    if transport not in ("files", "inline") or (transport == "inline" and (endpoint != "generateContent" or mode != "static")):
+        raise ValueError("O transporte inline exige generateContent estático.")
+    if resolution == "default" and transport != "inline":
+        raise ValueError("A resolução padrão sem override está disponível via inline.")
     thinking = job.get("thinking_level")
     if thinking is not None and (endpoint != "generateContent" or thinking not in ("low", "medium", "high")):
         raise ValueError("thinking_level aceita low, medium ou high via generateContent.")
@@ -127,6 +132,8 @@ def build_spec(job, source_hash, duration):
     # Preserve original Interactions checkpoint identities.
     if endpoint == "generateContent":
         spec["endpoint"] = endpoint
+    if transport == "inline":
+        spec["transport"] = transport
     if thinking is not None:
         spec["thinking_level"] = thinking
     return spec
@@ -185,7 +192,7 @@ def authorize(policy, spec, trial=False):
 
 def estimate(spec):
     duration = spec["end_s"] - spec["start_s"]
-    per_frame = {"low": 70, "medium": 70, "high": 280}[spec["resolution"]]
+    per_frame = {"default": 70, "low": 70, "medium": 70, "high": 280}[spec["resolution"]]
     frames = math.ceil(duration * (spec["fps"] or 24))
     if spec["phase"] == "audio":
         frames = 0
@@ -235,6 +242,12 @@ def reserve(cache, key, policy, tokens, deadline, retry, model=None):
     pacific = datetime.fromtimestamp(now, tz)
     midnight = pacific.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
     scope = policy["project_scope"]
+    comparison = policy.get("comparison", {})
+    ignored = comparison.get("prior_uncertain_keys", [])
+    if ignored and (comparison.get("model") != model or not comparison.get("approval_reference")
+                    or not isinstance(ignored, list)
+                    or len(ignored) > 2 or any(not isinstance(item, str) or len(item) != 64 for item in ignored)):
+        raise ValueError("A exceção de comparação exige autorização e checkpoints históricos explícitos.")
     with database(cache) as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT state FROM requests WHERE key = ?", (key,)).fetchone()
@@ -248,9 +261,11 @@ def reserve(cache, key, policy, tokens, deadline, retry, model=None):
                 JOIN media_queue prior ON prior.scope=proposed.scope AND prior.phase=proposed.phase
                 JOIN requests r ON r.key=prior.request_key
                 WHERE proposed.request_key=? AND prior.request_key<>? AND r.state='submitted'
+                AND NOT (prior.model<>proposed.model AND json_extract(proposed.spec,'$.transport') IS 'inline'
+                         AND prior.request_key IN (SELECT value FROM json_each(?)))
                 AND json_extract(prior.spec,'$.source_sha256')=json_extract(proposed.spec,'$.source_sha256')
                 AND json_extract(prior.spec,'$.start_s')=json_extract(proposed.spec,'$.start_s')
-                AND json_extract(prior.spec,'$.end_s')=json_extract(proposed.spec,'$.end_s') LIMIT 1""", (key, key)).fetchone()
+                AND json_extract(prior.spec,'$.end_s')=json_extract(proposed.spec,'$.end_s') LIMIT 1""", (key, key, json.dumps(ignored))).fetchone()
             if competing:
                 raise ValueError("Há geração incerta para a mesma mídia, janela e passagem.")
         rpm, tpm = db.execute(

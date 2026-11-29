@@ -128,3 +128,9 @@ Para seleção entre modelos, `model_candidates` é uma lista ordenada de IDs. O
 Cada job pode declarar `"endpoint":"generateContent"` e, opcionalmente, `"thinking_level":"low"`, `"medium"` ou `"high"`. A ausência de endpoint preserva o Interactions e as identidades antigas. FPS e resolução continuam vindo do job. A camada de resolução se aplica ao vídeo, e o modo agêntico deixa o FPS com o serviço. A opção de raciocínio deste CLI aplica-se a generateContent.
 
 As reservas e checkpoints continuam no mesmo cache. Trocar o endpoint muda a identidade técnica do resultado, enquanto a guarda de envio incerto continua comparando mídia, janela e passagem. A escolha de endpoint não libera os dois pedidos históricos. [Prova real e compatibilidade](PHASE_04.1.1_GENERATECONTENT.md)
+
+### Transporte inline
+
+Para `generateContent` estático, o job pode usar `"transport":"inline"`. A resolução `"default"` omite o override. O clipe de vídeo usa compressão H.264 em resolução e cadência da fonte. O limite é 14 MB antes do base64. O WAV é enviado separadamente. Os defaults antigos conservam Files API e identidade de checkpoint.
+
+A prova de outro modelo requer autorização de mídia, Free quota e modelo explícito. Caso existam submissões históricas incertas que o operador autorize comparar sem repetir, a política privada identifica `comparison.model`, `approval_reference` e `prior_uncertain_keys`. A passagem, janela, fonte e projeto precisam coincidir. Apenas checkpoints listados de um modelo diferente são excluídos da trava da comparação. Eles permanecem intocados no histórico. Um pedido incerto no novo modelo continua bloqueando novas variantes. [Calibração real](PHASE_04.1.1_CALIBRATION.md)

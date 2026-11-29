@@ -26,3 +26,5 @@ O painel informou 1.864 tokens de entrada, zero de saída, 21 solicitações e s
 Na rodada generateContent, o WAV sintético reportou 970 tokens de entrada, 519 de resposta, 771 de raciocínio e 2.260 totais. O MP4 estático retornou 503 e o agêntico expirou sem contadores. Os consumos das duas tentativas históricas de VIDEO_06 continuam indeterminados. [Relatório da rodada](PHASE_04.1.1_GENERATECONTENT.md)
 
 A rodada de MP4 inline reportou 42.990 tokens nas seis respostas observadas do 3.5 Flash Lite. A 24 FPS, a modalidade vídeo usou quatro vezes mais tokens em resolução alta. As chamadas Hydrogen e 3.6 Flash ficaram sem telemetria. [Tabela por configuração](PHASE_04.1.1_INLINE_VIDEO.md#prova-controlada)
+
+A calibração real Flash Lite do VIDEO_06 totalizou 79.885 tokens reportados em quatro POSTs. A variante de 8 FPS padrão usou 5.856 tokens. A de 24 FPS alta usou 57.941, sem recuperar as omissões principais. [Tabela de uso e qualidade](PHASE_04.1.1_CALIBRATION.md#flash-lite-no-video_06)

@@ -120,10 +120,14 @@ def video_part(uri, mime, spec):
 def generate_content(api, uri, mime, spec):
     from google.genai import types
 
-    part = types.Part(file_data=types.FileData(file_uri=uri, mime_type=mime))
+    inline = isinstance(uri, bytes)
+    part = (types.Part.from_bytes(data=uri, mime_type=mime) if inline
+            else types.Part(file_data=types.FileData(file_uri=uri, mime_type=mime)))
     if mime == "video/mp4":
-        part.media_resolution = types.PartMediaResolution(level=f"MEDIA_RESOLUTION_{spec['resolution'].upper()}")
-        part.media_processing = spec["mode"].upper()
+        if spec["resolution"] != "default":
+            part.media_resolution = types.PartMediaResolution(level=f"MEDIA_RESOLUTION_{spec['resolution'].upper()}")
+        if not inline:
+            part.media_processing = spec["mode"].upper()
         if spec["mode"] == "static":
             part.video_metadata = types.VideoMetadata(
                 fps=spec["fps"], start_offset="0s", end_offset=f"{spec['end_s'] - spec['start_s']:.6f}s"
@@ -156,8 +160,36 @@ def metering(interaction, model, endpoint="interactions"):
     return counters, incoming + tool_use, paid_equivalent(model, incoming + tool_use, outgoing + thought, cached)
 
 
+def run_inline(path, mime, spec, deadline, on_response):
+    # Account for base64 expansion under the conservative 20 MB request cap.
+    if path.stat().st_size >= 14_000_000:
+        raise ProviderError("inline.prepare", ValueError("Recorte excede o limite inline local."))
+    data = path.read_bytes()
+    left = deadline - time.time()
+    if left < 1:
+        raise ProviderError("inline.prepare", TimeoutError())
+    with client("v1beta", timeout=min(left, 120)) as api:
+        begun = time.monotonic()
+        try:
+            response = generate_content(api, data, mime, spec)
+            elapsed = round(time.monotonic() - begun, 3)
+            reason = response.candidates[0].finish_reason if response.candidates else None
+            counters, incoming, equivalent = metering(response, spec["model"], "generateContent")
+            result = {"spec": spec, "usage": counters, "latency_s": elapsed, "http": 200,
+                      "endpoint": "generateContent", "api_version": "v1beta", "transport": "inline",
+                      "finish_reason": getattr(reason, "value", reason), "remote_cleanup": "not_uploaded",
+                      "provider_status": "completed" if reason == "STOP" else "incomplete",
+                      "estimated_paid_equivalent_usd": equivalent, "output_text": response.text}
+            on_response("received", result, incoming)
+            return result
+        except Exception as error:
+            raise ProviderError("generateContent", error, round(time.monotonic() - begun, 3)) from None
+
+
 def run(path, spec, deadline, on_response):
     mime = "audio/wav" if spec["phase"] == "audio" else "video/mp4"
+    if spec.get("transport") == "inline":
+        return run_inline(path, mime, spec, deadline, on_response)
     remote_name = None
     cleanup = "not_uploaded"
     operation = "files.upload"

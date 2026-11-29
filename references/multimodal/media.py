@@ -165,7 +165,7 @@ def sound(wav, start, whisper_model=None, device="cpu"):
             raise ValueError("Indique um diretório local de modelo CTranslate2.")
         model = WhisperModel(str(folder), device=device, compute_type="float16" if device == "cuda" else "int8",
                              local_files_only=True)
-        segments, info = model.transcribe(str(wav), word_timestamps=True, beam_size=5)
+        segments, info = model.transcribe(audio, word_timestamps=True, beam_size=5)
         result["language"] = info.language
         result["words"] = [{"word": word.word, "start_source_s": start + word.start,
                             "end_source_s": start + word.end, "probability": word.probability}

@@ -87,6 +87,14 @@ class PipelineTest(unittest.TestCase):
         files.files.delete.assert_called_once_with(name="files/test")
         received.assert_called_once()
 
+    def test_provider_error_retains_http_status_without_details(self):
+        raw = RuntimeError("sensitive response body")
+        raw.status_code = 503
+        failure = gemini.ProviderError("interactions.create", raw)
+        self.assertEqual(failure.code, 503)
+        self.assertTrue(failure.generation_started)
+        self.assertNotIn("sensitive response body", str(failure))
+
     def test_review_preserves_unverified_model_observations(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "run.json"

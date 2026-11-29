@@ -37,3 +37,29 @@ A retomada partiu do conteúdo de `12447b8a6a64fe8f34a48d3a5f43ca7f4c6ef12a`. Um
 | Benchmark | A fonte local do VIDEO_06 foi identificada por SHA-256. Nenhuma chamada de mídia foi realizada. Consumo remoto real, latência e validação de conteúdo da janela continuam pendentes. |
 
 A aprovação para envio precisa cobrir o vídeo recortado e o WAV do mesmo intervalo ao Gemini Developer API no projeto Free. A comparação com os dois testes manuais depende das respostas reais e da revisão dos PTS e da faixa sonora. A Fase 04.2 segue condicionada à demonstração visual e sonora. Consulte o [procedimento de retomada no Windows](MULTIMODAL_ANALYSIS_PIPELINE.md#retomada-operacional-no-windows).
+
+## Primeira prova real · Studio DNA
+
+A prova iniciou no commit `cbaf6130399b2882169988f8e256b9aa5497ec43`, igual no Windows e na branch remota. O operador confirmou o vínculo entre a chave configurada e o projeto Free que exibe 5 RPM, 250.000 TPM e 20 RPD para Hydrogen. A autorização de uso e envio cobriu apenas o recorte do VIDEO_06 de 14 a 23 s e seu WAV. O hash da versão foi conferido localmente. Sete testes unitários passaram após o ajuste de diagnóstico HTTP. O `doctor --online` encontrou `gemini-4-hydrogen` via chamada autenticada. Python 3.12.10, SDK 2.34.0, FFmpeg e ffprobe 9.1, OpenCV, NumPy, Librosa, Faster Whisper e CTranslate2 foram conferidos. `pip check` passou.
+
+- **Visual** — 270 quadros originais a 30 FPS foram analisados em CPU. O envio solicitou 24 FPS em modo estático, camada de frames e resolução high. O serviço aceitou o clipe na Files API. A chamada de geração retornou `InternalServerError` sem resposta de análise.
+- **Áudio** — A extração resultou em WAV de 9,000 s, estéreo, 48 kHz. O mix mediu −13,9 LUFS integrados e pico verdadeiro de −1,5 dBTP. Librosa produziu 901 pontos de RMS e 40 candidatos de onset. Faster Whisper tiny.en e CTranslate2 em CPU produziram 31 palavras com timestamps estimados. O pipeline reusou o áudio mono de 16 kHz já decodificado para resolver uma incompatibilidade de argumento entre Faster Whisper e PyAV. Duas âncoras de fala do relato manual apareceram na transcrição local. Um terceiro termo esperado não foi reconhecido na forma exata, por isso o alinhamento precisa de revisão humana. Os candidatos de pitch pertencem ao mix e não isolam a voz. A Files API aceitou o WAV separado. A geração retornou `InternalServerError` sem resposta de análise.
+- **Controle do serviço** — Uma chamada curta só com texto no Hydrogen retornou HTTP 503 em 32,344 s. Isso demonstra que a falha também ocorreu sem mídia. O código HTTP específico dos dois pedidos de mídia não foi preservado pelo adaptador naquela execução. A correção posterior captura `status_code` e mantém o tratamento de pedidos com consumo incerto.
+- **Tokens e latência** — As duas gerações de mídia não retornaram contadores de uso nem latência de geração registrada. Os pedidos permanecem pendentes de reconciliação no cache privado, que impede reenvio automático. [Relatório de consumo](ANALYSIS_COST_REPORT.md)
+
+### Comparação local com o AI Studio
+
+A sequência global descrita nos relatos é compatível com os quadros revisados do recorte. No relatório detalhado, seis fronteiras foram pareadas com o primeiro quadro do novo plano. A revisão usou quadros imediatamente antes e depois de cada candidato e PTS do ffprobe. Os desvios medem a diferença entre relato manual e fonte local.
+
+| Evento revisado | Manual em s | PTS local em s | Desvio absoluto |
+| --- | ---: | ---: | ---: |
+| Aproximação por corte | 14,875 | 14,866667 | 8,3 ms |
+| Retorno ao plano aberto | 16,583 | 16,600000 | 17,0 ms |
+| Corte ao nível da cidade | 17,958 | 17,966667 | 8,7 ms |
+| Retorno ao personagem | 19,083 | 19,133333 | 50,3 ms |
+| Tela dividida em três | 19,958 | 19,966667 | 8,7 ms |
+| Saída da tela dividida | 21,583 | 21,566667 | 16,3 ms |
+
+O erro absoluto médio dessas seis âncoras foi **18,2 ms**, com máximo de **50,3 ms**. Os dois relatos convergem sobre a tela tripla e a descida de escala. O detalhe dos cortes melhorou a comparação, mas nomes de shaders, rigs, curvas e técnicas internas seguem como inferências ou hipóteses. A inspeção valida composição e montagem nas âncoras. Os onsets medidos próximos a ações são candidatos de sincronismo e não identificam efeitos ou stems por si só. Os relatos manuais não substituem a escuta de um resultado remoto independente. A precisão e a qualidade do Gemini para vídeo e áudio continuam sem avaliação.
+
+A Fase 04.1.1 permanece aberta. Após serviço estável e reconciliação das duas tentativas, complete a análise visual e a sonora e use os mesmos PTS para pontuar acertos, omissões e precisão. Os demais vídeos ficam fora do lote.

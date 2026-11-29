@@ -10,7 +10,9 @@ from .core import MODEL, paid_equivalent, validate_response
 class ProviderError(ValueError):
     def __init__(self, operation, error):
         self.generation_started = operation == "interactions.create"
-        self.code = getattr(error, "code", None)
+        self.code = getattr(error, "status_code", None)
+        if type(self.code) is not int:
+            self.code = getattr(error, "code", None)
         self.code = self.code if type(self.code) is int else None
         super().__init__(f"Gemini {operation}: {type(error).__name__}, HTTP {self.code or 'indeterminado'}.")
 

@@ -6,6 +6,8 @@ A Fase 04 publicou o protocolo de análise e a auditoria do LobbyProof. A cobert
 
 A Fase 04.1.1 implementou as passagens multimodais e confirmou a cadência do trecho inicial do VIDEO_06 por leitura do MP4. O benchmark remoto, a comparação com AI Studio, a escuta independente e a validação GPU seguem pendentes. [Fase 04.1.1](PHASE_04.1.1_REPORT.md) · [Pipeline](MULTIMODAL_ANALYSIS_PIPELINE.md)
 
+O [Studio DNA](STUDIO_DNA.md) é a diretriz permanente de aprendizado, com [contratos conceituais e critérios de qualidade](QUALITY_FRAMEWORK.md) e [roadmap por fases](PRODUCTION_ROADMAP.md). O trabalho imediato permanece na 04.1.1. Python 3.12 e FFmpeg 9.1 estão operacionais, a análise em CPU do recorte foi executada e o Gemini autenticado encontrou Hydrogen. A geração visual e sonora falhou na API e ainda bloqueia 04.1.2 e as fases seguintes. [Resultado da prova](PHASE_04.1.1_REPORT.md#primeira-prova-real--studio-dna)
+
 | Pendência | Classificação | Condição de conclusão |
 | --- | --- | --- |
 | Vídeos externos da Fase 04 e permissões | Bloqueante para análise comparativa e validação empírica das 11 especificações | Receber arquivos ou local acessível com origem e escopo de autorização. O [inventário](../references/INVENTORY.csv) já registra o controle interno INT-LOBBY-01. |

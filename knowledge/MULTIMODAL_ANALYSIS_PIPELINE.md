@@ -79,3 +79,27 @@ $analysisPython = ".cache/multimodal-py312/Scripts/python.exe"
 & $analysisPython -m unittest references.multimodal.test_pipeline
 & $analysisPython -m references.multimodal doctor --online
 ```
+
+## Comandos para o benchmark no CMD do Windows
+
+No checkout da branch, as instalações deste host usam os caminhos abaixo. O manifesto privado e o cache já existentes identificam a versão autorizada. Os comandos de conferência e análise local não enviam mídia. Um pedido pendente no cache continua bloqueando reenvio até a verificação de utilização e o tratamento explícito da tentativa anterior.
+
+```bat
+cd /d "%USERPROFILE%\OneDrive\Documentos\GitHub\roblox-animation-studio"
+set "PY=%LOCALAPPDATA%\RobloxStudio\multimodal\Scripts\python.exe"
+set "FFDIR=%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"
+set "FFMPEG=%FFDIR%\ffmpeg.exe"
+set "FFPROBE=%FFDIR%\ffprobe.exe"
+set "BENCH=%LOCALAPPDATA%\RobloxStudio\benchmarks\video06-14-23"
+set "NUMBA_CACHE_DIR=%BENCH%\numba"
+set "NUMBA_NUM_THREADS=1"
+"%PY%" -m references.multimodal doctor --online
+"%PY%" -m unittest references.multimodal.test_pipeline
+"%PY%" -m references.multimodal run "%BENCH%\video06-local.json" --cache "%BENCH%\cache" --local --device cpu --whisper-model "%BENCH%\whisper-tiny.en"
+```
+
+Depois de conferir a utilização do projeto Free e resolver os checkpoints pendentes, o comando de envio autorizado para os dois jobs é:
+
+```bat
+"%PY%" -m references.multimodal run "%BENCH%\video06-authorized.json" --cache "%BENCH%\cache" --send --device cpu --max-jobs 2 --max-runtime 300
+```

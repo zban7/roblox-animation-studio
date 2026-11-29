@@ -22,3 +22,7 @@ Use um projeto com plano **Free** confirmado no AI Studio e a chave desse projet
 ## Evidência operacional no Windows
 
 O preflight desta sessão parou na importação de `google-genai` e não atingiu o endpoint autenticado. A presença de `GEMINI_API_KEY` no Windows foi confirmada como valor booleano. A consulta ao painel de cotas exigiu login. Após restaurar a conectividade, confirme o plano do projeto associado à chave e os limites efetivos no [painel de cotas do AI Studio](https://aistudio.google.com/rate-limit). Use `doctor --online` para discovery, e a resposta do benchmark para demonstrar acesso de geração. Uma listagem de modelos não comprova cota, plano ou aceitação de mídia.
+
+## Evidência da primeira tentativa real
+
+A chave autenticou a consulta de modelos e o operador confirmou a associação ao projeto Free que exibe as cotas de Hydrogen. Os dois arquivos do recorte autorizado chegaram à Files API, e as chamadas de geração falharam. Uma consulta só com texto também falhou com HTTP 503. O adaptador passou a preservar o status HTTP reportado pelo SDK sem registrar corpo da resposta ou credencial. Consulte [a tabela de resultados](PHASE_04.1.1_REPORT.md#primeira-prova-real--studio-dna).

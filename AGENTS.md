@@ -30,6 +30,10 @@ A Fase 04 tem um controle interno analisado e aguarda as referências externas a
 
 A Fase 04.1.1 adiciona o CLI offline por padrão em `references/multimodal/`. Confira o [pipeline](knowledge/MULTIMODAL_ANALYSIS_PIPELINE.md), a [integração Gemini](knowledge/GEMINI_INTEGRATION.md), os [custos](knowledge/ANALYSIS_COST_REPORT.md) e o [estado do benchmark](knowledge/PHASE_04.1.1_REPORT.md). Execute primeiro somente VIDEO_06 [14,23), com vídeo a 24 FPS solicitado e áudio separado. Registre o consumo real e a precisão antes de VIDEO_10, VIDEO_13 ou de ampliar o lote. Autorize cada envio por mídia, versão, intervalo, finalidade e modelo, usando um projeto Free confirmado. Mantenha a revisão e o cache fora do Git.
 
+## STUDIO DNA
+
+O [Studio DNA](knowledge/STUDIO_DNA.md) orienta o aprendizado permanente a partir de múltiplas referências e revisões humanas. Extraia técnicas e fragilidades para produções originais, valide observações antes de promovê-las e preserve insumos e resultados privados fora do Git. Aplique o [framework de qualidade](knowledge/QUALITY_FRAMEWORK.md) e avance pelos critérios do [roadmap](knowledge/PRODUCTION_ROADMAP.md). Até concluir a Fase 04.1.1, execute apenas o benchmark inicial de vídeo e áudio autorizado.
+
 ## Persistência no GitHub
 
 Ao concluir qualquer implementação, correção, atualização, integração, skill ou melhoria relevante, revise as alterações, execute os testes aplicáveis, atualize a documentação, faça commit e publique na branch `studio-development`. Confirme que o hash remoto obtido com `git ls-remote origin refs/heads/studio-development` corresponde ao commit local de `git rev-parse HEAD`. Nunca deixe progresso importante exclusivamente no ambiente temporário. Nunca publique credenciais, segredos ou arquivos privados.

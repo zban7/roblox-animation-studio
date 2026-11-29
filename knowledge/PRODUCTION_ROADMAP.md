@@ -1,5 +1,26 @@
 # Roteiro de produção
 
+## Fases do Studio DNA
+
+| Fase | Entrega | Critério para avançar |
+| --- | --- | --- |
+| 04.1.1 | Validação operacional multimodal | Prova visual e WAV independente de VIDEO_06 [14,23), validação local, comparação manual e consumo real. |
+| 04.1.2 | Benchmark e otimização da metodologia de análise | Calibrar janelas de 9, 20 e 30 s e modelos por precisão, cobertura, latência e consumo. |
+| 04.2 | Engenharia reversa visual integral | Cobertura visual rastreável das 17 referências autorizadas. |
+| 04.3 | Engenharia reversa narrativa e sonora | Perfil narrativo e escuta independente associados à timeline. |
+| 04.4 | Análise comparativa, excelência e antipadrões | Técnicas e erros revisados em múltiplas fontes, com contexto e casos contrários. |
+| 04.5 | Consolidação do Studio DNA | Registros versionados, evidências, qualidade e lacunas revisados. |
+| 05 | Desenvolvimento das 11 skills especializadas | Skills ligadas aos critérios e evidências aceitos. |
+| 06 | Desenvolvimento avançado da engine | Capacidades reutilizáveis testadas e avaliação determinística. |
+| 07 | Biblioteca reutilizável de produção | Assets e técnicas com origem, licença, versões e provas. |
+| 08 | Episódio piloto | Produção original avaliada pelo framework de qualidade. |
+| 09 | Avaliação e evolução contínua | Aprendizados, regressões e reteste ligados às versões do piloto. |
+| 10 | Produção em escala | Qualidade estável, custo e ritmo medidos em ciclos repetíveis. |
+
+[Studio DNA](STUDIO_DNA.md) · [Framework de qualidade](QUALITY_FRAMEWORK.md)
+
+## Fixtures e roteiro de produção
+
 | Ordem | Entrega | Verificação de saída |
 | --- | --- | --- |
 | 0 | Coleta autorizada e calibração de análise | Inventário por hash; todos os quadros decodificados, cobertura humana registrada, timelines por ID e matriz com casos contrários. O controle LobbyProof valida a coleta; a amostra externa aguarda material. |
@@ -13,7 +34,7 @@ As etapas 1–3 usam fixtures pequenas para reduzir custo e gerar critérios ant
 
 ## Aprovação do episódio
 
-Some dez critérios de 0–10. Cada nota cita pelo menos um plano, cue ou métrica. Use **0** para requisito ausente, **4** para falha repetida, **7** para problema perceptível que requer revisão, **8** para execução aceitável com falha menor, **9** para execução consistente e **10** para execução exemplar com evidência. Ausência de revisão pendente deixa o critério sem nota. A entrega exige **90/100 e todos os critérios ≥ 8/10**.
+Use o [framework de qualidade](QUALITY_FRAMEWORK.md) para atribuir notas, calibrar revisores e aplicar os limites de aprovação. A tabela abaixo reúne verificações de produção que sustentam as notas.
 
 | Critério | Evidência exigida |
 | --- | --- |

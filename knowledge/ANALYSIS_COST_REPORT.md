@@ -16,3 +16,7 @@ O banco privado reserva o TPM estimado antes do envio e atualiza o registro com 
 ## Reteste operacional
 
 A sessão de validação operacional realizou 0 uploads e 0 gerações, com 0 tokens Gemini consumidos. A autenticação parou antes de alcançar a API, e plano e cotas do projeto não foram confirmados. Latência, uso por modalidade e precisão temporal remota permanecem sem medição. O faturamento não foi alterado.
+
+## Primeira tentativa real no projeto Free
+
+O operador confirmou o vínculo da chave com o projeto Free e as cotas exibidas de 5 RPM, 250.000 TPM e 20 RPD para Hydrogen. O manifesto aplicou tetos locais menores para o lote de dois jobs. A Files API aceitou o clipe e o WAV. As duas chamadas de geração falharam sem `usage` e sem latência registrada. O consumo real é **desconhecido**, inclusive para a tentativa diagnóstica só com texto que retornou 503 em 32,344 s. Confira a utilização no AI Studio antes de decidir por outra submissão. Os valores estimados acima continuam sendo projeções. O faturamento não foi alterado.

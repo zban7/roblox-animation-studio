@@ -16,3 +16,5 @@ A Fase 04.1.1 implementou as passagens multimodais e confirmou a cadência do tr
 | Demonstração de voz em alemão | Opcional para a conclusão da infraestrutura | Com autenticação e voz autorizadas, confirmar a tarifa e obter aprovação do consumo estimado. |
 
 [Recuperação do ambiente](ENVIRONMENT_PERSISTENCE.md) · [Configuração de render](RENDER_CONFIGURATION.md) · [Baseline](BASELINE_REPORT.md) · [Preparação para análise](../references/README.md)
+
+A validação operacional da Fase 04.1.1 confirmou seis testes unitários locais e identificou a RTX 5060. A política gerenciada bloqueou o pedido de permissões de execução e a rede necessária para instalar os pré-requisitos e alcançar a API. A Fase 04.2 permanece pendente até as provas reais de vídeo e som. [Diagnóstico e critérios](PHASE_04.1.1_REPORT.md#validação-operacional--29112026)

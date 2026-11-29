@@ -18,3 +18,7 @@ Use um projeto com plano **Free** confirmado no AI Studio e a chave desse projet
 - [Chaves](https://ai.google.dev/gemini-api/docs/api-key) · [Cotas](https://ai.google.dev/gemini-api/docs/rate-limits) · [Termos](https://ai.google.dev/gemini-api/terms)
 - [Vídeo](https://ai.google.dev/gemini-api/docs/video-understanding) · [Áudio](https://ai.google.dev/gemini-api/docs/audio) · [Structured outputs](https://ai.google.dev/gemini-api/docs/structured-output) · [Media resolution](https://aistudio.google.com/docs/media-resolution)
 - [SDK oficial](https://github.com/googleapis/python-genai) · [Interactions](https://ai.google.dev/gemini-api/docs/interactions)
+
+## Evidência operacional no Windows
+
+O preflight desta sessão parou na importação de `google-genai` e não atingiu o endpoint autenticado. A presença de `GEMINI_API_KEY` no Windows foi confirmada como valor booleano. A consulta ao painel de cotas exigiu login. Após restaurar a conectividade, confirme o plano do projeto associado à chave e os limites efetivos no [painel de cotas do AI Studio](https://aistudio.google.com/rate-limit). Use `doctor --online` para discovery, e a resposta do benchmark para demonstrar acesso de geração. Uma listagem de modelos não comprova cota, plano ou aceitação de mídia.

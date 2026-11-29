@@ -12,3 +12,7 @@ A estimativa visual usa 216 amostras solicitadas × 280 tokens por quadro e marg
 Quando houver resposta, a auditoria preserva os contadores de `usage`, incluindo entrada, saída, pensamento, cache e uso de ferramentas quando reportados. O equivalente pago trata ferramentas como entrada e pensamento como saída, condicionado à semântica dos contadores do provedor. O preço de outros modelos fica indeterminado até cadastrar a tarifa. A exploração agêntica é variável e a comparação deve usar custo reportado, latência e acurácia na mesma janela com o mesmo modelo e resolução.
 
 O banco privado reserva o TPM estimado antes do envio e atualiza o registro com o valor observado, quando disponível. RPM é contado em janela móvel de um minuto. RPD usa o dia de Los Angeles. As estimativas locais não incluem o consumo de outros clientes do mesmo projeto. Erro 429 interrompe o lote. Revise cota e consumo no AI Studio antes de retomar.
+
+## Reteste operacional
+
+A sessão de validação operacional realizou 0 uploads e 0 gerações, com 0 tokens Gemini consumidos. A autenticação parou antes de alcançar a API, e plano e cotas do projeto não foram confirmados. Latência, uso por modalidade e precisão temporal remota permanecem sem medição. O faturamento não foi alterado.

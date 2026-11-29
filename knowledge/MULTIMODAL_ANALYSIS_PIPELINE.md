@@ -59,3 +59,23 @@ Compare as saídas com o AI Studio nos mesmos acontecimentos e separe cobertura 
 Modele poses, materiais e rigs no Blender. Converta sugestões revisadas em curvas por tempo e canais explícitos de atuação para Three.js e React Three Fiber. Remotion usa marcas de edição e áudio revisadas e dados já preparados. O runtime de render continua sem dependência do Gemini ou dos modelos Python. Preserve seek por frame e sementes controladas ao adotar técnicas.
 
 O caminho CPU usa INT8 no Faster Whisper. O caminho RTX exige CTranslate2 com suporte CUDA float16 e runtime cuBLAS CUDA 12 e cuDNN 9 compatível. Para Blackwell considere CUDA 12.8 ou 12.9 e uma versão cuDNN 9 que liste a combinação na matriz. Confirme DLLs e execute uma transcrição curta em CUDA antes de usar em lote. A versão do driver não prova que as DLLs ou kernels estejam disponíveis. OpenCV usa a distribuição CPU; seu pacote padrão não habilita CUDA. FFmpeg usa recorte por filtro e codificação CPU para manter o caminho verificável. A GPU detectada nesta fase foi RTX 5060, driver 621.01. [Matriz cuDNN](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) · [Faster Whisper](https://github.com/SYSTRAN/faster-whisper#gpu)
+
+## Retomada operacional no Windows
+
+1. Use uma sessão cujo perfil gerenciado conceda a conectividade de saída para a instalação de ferramentas, Git e API Gemini, e permita atualizar os metadados Git do checkout. Quando a política permite, o Codex documenta acesso de rede no perfil `workspace-write`. Preserve o sandbox e solicite a mudança ao responsável pelo perfil quando a sessão bloquear aprovações. [Configuração do Codex](https://developers.openai.com/codex/config-reference)
+2. Com permissões restauradas, confira `git status -sb` e faça `git fetch origin studio-development`. Neste caso, o checkout tem arquivos da fase sobre o commit anterior. Preserve essa cópia, compare com a ponta remota e prefira um checkout limpo separado se o fast-forward reportar conflito. Confirme `git rev-parse HEAD` e `git ls-remote origin refs/heads/studio-development`.
+3. Instale Python 3.12 lado a lado com o Python existente. Use uma pasta privada para o venv. Verifique a versão selecionada e execute `pip check` após instalar o requirements. [Instalação oficial no Windows](https://docs.python.org/3/using/windows.html)
+4. Use um build Windows x64 vinculado pela página oficial do FFmpeg. Confirme a origem, compare o checksum publicado quando disponível, e use `ffmpeg.exe` e `ffprobe.exe` do mesmo build. Valide as versões, a presença de `libx264` e a extração de vídeo e WAV por recorte. [Distribuições Windows listadas pelo FFmpeg](https://ffmpeg.org/download.html)
+5. Execute os testes e o `doctor`. Rode a análise local com `--device cpu` e modelo Faster Whisper local antes de testar CUDA. Para CUDA, use uma combinação CUDA 12 e cuDNN 9 compatível com compute capability 12.0, confirme que a sessão carrega as DLLs e rode o mesmo WAV em CPU e GPU com caches identificados. Registre tempos e diferenças de timestamps.
+6. Execute `doctor --online` e confira o projeto Free, Hydrogen e seus limites ativos no AI Studio. Com o escopo autorizado registrado, faça o lote de dois jobs de VIDEO_06, vídeo com 24 FPS solicitados e áudio separado. Registre tokens, latência, erro temporal, qualidade das observações e limitações antes de qualquer ampliação.
+
+```powershell
+py -3.12 --version
+py -3.12 -m venv .cache/multimodal-py312
+$analysisPython = ".cache/multimodal-py312/Scripts/python.exe"
+& $analysisPython -m pip install -r references/multimodal/requirements.txt
+& $analysisPython -m pip check
+& $analysisPython -m references.multimodal doctor
+& $analysisPython -m unittest references.multimodal.test_pipeline
+& $analysisPython -m references.multimodal doctor --online
+```

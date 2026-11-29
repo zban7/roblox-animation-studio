@@ -1,0 +1,8 @@
+# Analysis environment only. Python 3.11 or 3.12 recommended for the binary wheels.
+google-genai==2.34.0
+tzdata>=2026.1,<2027
+numpy>=2,<2.3
+opencv-python-headless>=4.12,<5
+librosa==0.11.0
+faster-whisper==1.2.1
+ctranslate2>=4.6,<5

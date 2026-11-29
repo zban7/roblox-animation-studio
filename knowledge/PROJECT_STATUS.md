@@ -4,6 +4,8 @@ A infraestrutura da Fase 03.3 foi validada em checkouts limpos na imagem Codex C
 
 A Fase 04 publicou o protocolo de análise e a auditoria do LobbyProof. A cobertura do controle inclui 240 quadros consecutivos e medições da faixa de áudio. As prioridades da engine e as 11 especificações são provisórias até a comparação externa. [Relatório da Fase 04](PHASE_04_REPORT.md)
 
+A Fase 04.1.1 implementou as passagens multimodais e confirmou a cadência do trecho inicial do VIDEO_06 por leitura do MP4. O benchmark remoto, a comparação com AI Studio, a escuta independente e a validação GPU seguem pendentes. [Fase 04.1.1](PHASE_04.1.1_REPORT.md) · [Pipeline](MULTIMODAL_ANALYSIS_PIPELINE.md)
+
 | Pendência | Classificação | Condição de conclusão |
 | --- | --- | --- |
 | Vídeos externos da Fase 04 e permissões | Bloqueante para análise comparativa e validação empírica das 11 especificações | Receber arquivos ou local acessível com origem e escopo de autorização. O [inventário](../references/INVENTORY.csv) já registra o controle interno INT-LOBBY-01. |

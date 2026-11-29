@@ -1,0 +1,14 @@
+# Consumo e custo da análise multimodal
+
+Em 29/11/2026, o benchmark local chegou à inspeção dos timestamps do VIDEO_06. A sessão fez **0 uploads, 0 gerações e consumiu 0 tokens Gemini**. Não houve alteração no faturamento. Não há saída da API, consumo por modalidade ou tempo de inferência para comparar com o AI Studio.
+
+| Prova inicial | Estimativa de entrada do CLI | Limite solicitado de saída | Equivalente tarifário estimado |
+| --- | ---: | ---: | ---: |
+| Visual estático, 9 s, 24 FPS, high, frames | 62.528 tokens | 4.096 | US$ 0,124512 |
+| WAV separado, 9 s | 2.336 tokens | 4.096 | US$ 0,034224 |
+
+A estimativa visual usa 216 amostras solicitadas × 280 tokens por quadro e margem de 2.048 para prompt e overhead. A estimativa sonora usa 32 tokens/s conservadores mais a mesma margem. A tabela de Media Resolution indica cerca de 25 tokens/s para Gemini 4. O equivalente usa US$ 1,50 por milhão na entrada e US$ 7,50 por milhão na saída, incluindo pensamento. A tarifa reduzida para cache implícito é US$ 0,075 por milhão. Os valores ilustram a tabela Standard e não são um orçamento de cobrança nem um teto garantido. [Preços](https://ai.google.dev/gemini-api/docs/pricing) · [Resolução e tokens](https://aistudio.google.com/docs/media-resolution)
+
+Quando houver resposta, a auditoria preserva os contadores de `usage`, incluindo entrada, saída, pensamento, cache e uso de ferramentas quando reportados. O equivalente pago trata ferramentas como entrada e pensamento como saída, condicionado à semântica dos contadores do provedor. O preço de outros modelos fica indeterminado até cadastrar a tarifa. A exploração agêntica é variável e a comparação deve usar custo reportado, latência e acurácia na mesma janela com o mesmo modelo e resolução.
+
+O banco privado reserva o TPM estimado antes do envio e atualiza o registro com o valor observado, quando disponível. RPM é contado em janela móvel de um minuto. RPD usa o dia de Los Angeles. As estimativas locais não incluem o consumo de outros clientes do mesmo projeto. Erro 429 interrompe o lote. Revise cota e consumo no AI Studio antes de retomar.

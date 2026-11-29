@@ -26,13 +26,13 @@ Ao iniciar uma sessão Codex Cloud, aplique a skill `studio-cloud-init` e execut
 
 ## Análise audiovisual
 
-A Fase 04 tem um controle interno analisado e aguarda as referências externas autorizadas. Use o [inventário e o protocolo de coleta](references/README.md), mantenha insumos privados e suas extrações no armazenamento autorizado e registre cobertura, PTS, fatos e hipóteses por ID. Os [padrões de produção e especificações](knowledge/PHASE_04_REPORT.md) começam com evidência do LobbyProof. Valide as propostas com referências externas antes de generalizar e use a [rubrica](knowledge/PRODUCTION_ROADMAP.md) para episódios.
+A Fase 04 tem o controle LobbyProof e recortes externos calibrados. Use o [inventário e o protocolo de coleta](references/README.md), mantenha insumos e derivados privados e registre cobertura, PTS, fatos e hipóteses por ID. Os [padrões de produção](knowledge/PHASE_04_REPORT.md) começam com evidência do LobbyProof. Valide as propostas com fontes externas antes de generalizar e use a [rubrica](knowledge/PRODUCTION_ROADMAP.md) para episódios.
 
-A Fase 04.1.1 adiciona o CLI offline por padrão em `references/multimodal/`. Confira o [pipeline](knowledge/MULTIMODAL_ANALYSIS_PIPELINE.md), a [integração Gemini](knowledge/GEMINI_INTEGRATION.md), os [custos](knowledge/ANALYSIS_COST_REPORT.md) e o [estado do benchmark](knowledge/PHASE_04.1.1_REPORT.md). Execute primeiro somente VIDEO_06 [14,23), com vídeo a 24 FPS solicitado e áudio separado. Registre o consumo real e a precisão antes de VIDEO_10, VIDEO_13 ou de ampliar o lote. Autorize cada envio por mídia, versão, intervalo, finalidade e modelo, usando um projeto Free confirmado. Mantenha a revisão e o cache fora do Git.
+O CLI em `references/multimodal/` opera offline por padrão. Use o HPE para candidatos por PTS, fluxo, janelas, regiões anotadas e som. Confira o [pipeline](knowledge/MULTIMODAL_ANALYSIS_PIPELINE.md) e o [relatório HPE](knowledge/PHASE_04.1.2_HPE.md). Use só as versões e intervalos autorizados na calibração. Para Gemini, confirme mídia, versão, intervalo, finalidade, modelo e cota Free antes de cada envio. Mantenha a revisão, o cache e as mídias fora do Git.
 
 ## STUDIO DNA
 
-O [Studio DNA](knowledge/STUDIO_DNA.md) orienta o aprendizado permanente a partir de múltiplas referências e revisões humanas. Extraia técnicas e fragilidades para produções originais, valide observações antes de promovê-las e preserve insumos e resultados privados fora do Git. Aplique o [framework de qualidade](knowledge/QUALITY_FRAMEWORK.md) e avance pelos critérios do [roadmap](knowledge/PRODUCTION_ROADMAP.md). Até concluir a Fase 04.1.1, execute apenas o benchmark inicial de vídeo e áudio autorizado.
+O [Studio DNA](knowledge/STUDIO_DNA.md) orienta o aprendizado a partir de referências e revisões humanas. Valide observações antes de promovê-las e preserve insumos privados. Aplique o [framework de qualidade](knowledge/QUALITY_FRAMEWORK.md) e os critérios do [roadmap](knowledge/PRODUCTION_ROADMAP.md). Prepare a 04.2 conciliando o inventário por ID, versão e escopo. A cobertura integral começa após a confirmação dessas referências.
 
 ## Persistência no GitHub
 

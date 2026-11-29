@@ -18,6 +18,41 @@ python -m unittest references.multimodal.test_pipeline
 
 Use o [coletor original](../references/analyze.py) para extrair quadros de revisão com ordinais e PTS rastreáveis. Leia os resultados em segundos relativos ao primeiro quadro apresentado. Compare os resultados na mesma janela semiaberta. Adicione o início de janela aos timestamps do Gemini. Confira a ferramenta de corte, atrasos do áudio, priming e descontinuidades quando a sincronização for crítica. Picos de fluxo apenas indicam deslocamento aparente. Picos sonoros e pitch do mix não identificam de forma confiável a fonte individual. Revise os acontecimentos com quadro anterior/posterior ou escuta repetida. Registre o timestamp medido e o ID do candidato em vez de editar silenciosamente a saída do modelo.
 
+## Hybrid Perception Engine
+
+Use `hpe` para medição offline por intervalo autorizado. O manifesto usa `source_sha256`, `start_s` e `end_s`. Reuse o cache privado e confira a versão e o escopo local de cada entrada.
+
+```json
+{
+  "jobs": [{
+    "source": "referencia.mp4",
+    "source_sha256": "SHA256_VALIDADO",
+    "start_s": 14,
+    "end_s": 23,
+    "cut_anchors_source_s": [14.866667],
+    "regions": [
+      {"id":"rosto-plano-1","role":"face","start_s":15.3,"end_s":16.6,"bbox":[0.33,0.39,0.34,0.21]}
+    ]
+  }]
+}
+```
+
+```powershell
+python -m references.multimodal hpe C:/privado/hpe.json --cache C:/privado/cache
+python -m references.multimodal hpe C:/privado/hpe.json --cache C:/privado/cache --audio
+python -m unittest references.multimodal.test_pipeline references.multimodal.test_hpe
+```
+
+O HPE decodifica todos os quadros do intervalo. Sinaliza cortes, flashes e fades curtos de ou para escuro. DIS é a configuração inicial de fluxo denso e `--flow farneback` mantém o controle. Correspondências Lucas–Kanade conferidas por ida e volta sustentam uma transformação global aparente. A diferença entre ela e o fluxo denso localiza regiões para revisão. Paralaxe, movimento do personagem, câmera e erro podem aparecer juntos nessa diferença.
+
+As caixas usam x, y, largura e altura normalizados à imagem de origem. Informe o primeiro PTS já revisado. `role` aceita `object`, `accessory`, `face`, `body` e `landmark`. Revise olhos, boca, articulações e gestos em quadros consecutivos e recortes de resolução nativa. Ao perder uma região, preserve o intervalo e revise antes de atribuir o ID a uma nova caixa.
+
+O planejamento usa janelas de 3 s, com 1 s de sobreposição e alvos de 8, 12 ou 24 FPS. A saída distingue quadros decodificados, processados, entregues ao modelo e revisados semanticamente. O envio depende de autorização e cota registradas. Use `cut_anchors_complete: true` após revisar todos os cortes do intervalo. Para respostas de modelos, use `review` e pareie eventos pelo conteúdo antes de calcular erro temporal.
+
+`--audio` mede WAV PCM, onsets, bandas de energia e hipóteses de batida no mix. `--whisper-model` acrescenta palavras por timestamp usando pesos CTranslate2 já presentes. Uma proximidade entre onset e mudança visual é uma indicação para escuta. Confirme fontes sonoras no mix original e deixe a origem indeterminada quando faltar evidência.
+
+[Relatório HPE](PHASE_04.1.2_HPE.md) · [Densidade temporal e WeMM](PHASE_04.1.2_TEMPORAL_PERCEPTION.md)
+
 ## Primeiro lote
 
 Crie este manifesto JSON em um diretório privado fora do repositório. Substitua os campos descritivos pelos valores reais. Os limites abaixo são exemplos locais, sujeitos à cota ativa. Use o mesmo caminho de cache para retomar.

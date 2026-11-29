@@ -5,8 +5,8 @@
 | Fase | Entrega | Critério para avançar |
 | --- | --- | --- |
 | 04.1.1 | Validação operacional multimodal | Prova visual e WAV independente de VIDEO_06 [14,23), validação local, comparação manual e consumo real. |
-| 04.1.2 | Benchmark e otimização da metodologia de análise | Calibrar janelas de 9, 20 e 30 s e modelos por precisão, cobertura, latência e consumo. |
-| 04.2 | Engenharia reversa visual integral | Cobertura visual rastreável das 17 referências autorizadas. |
+| 04.1.2 | HPE e calibração de percepção | Medir o híbrido em 9, 20 e 30 s, validar candidatos e regiões no recorte de controle e registrar limites de áudio e modelos. |
+| 04.2 | Engenharia reversa visual integral | Conferir ID, versão e escopo das 17 referências previstas. Registrar cobertura por PTS, revisão de cenas e lacunas por referência autorizada. |
 | 04.3 | Engenharia reversa narrativa e sonora | Perfil narrativo e escuta independente associados à timeline. |
 | 04.4 | Análise comparativa, excelência e antipadrões | Técnicas e erros revisados em múltiplas fontes, com contexto e casos contrários. |
 | 04.5 | Consolidação do Studio DNA | Registros versionados, evidências, qualidade e lacunas revisados. |
@@ -19,11 +19,13 @@
 
 [Studio DNA](STUDIO_DNA.md) · [Framework de qualidade](QUALITY_FRAMEWORK.md)
 
+Prepare a 04.2 com um manifesto privado por referência, vinculado a hash e permissão. Use o HPE offline para mapear a timeline e priorizar janelas. Revise a fonte nos cortes, movimentos breves e transições. Verifique a transferência em cenas de complexidade distinta e registre cobertura e lacunas antes de promover técnicas. [Relatório HPE](PHASE_04.1.2_HPE.md)
+
 ## Fixtures e roteiro de produção
 
 | Ordem | Entrega | Verificação de saída |
 | --- | --- | --- |
-| 0 | Coleta autorizada e calibração de análise | Inventário por hash; todos os quadros decodificados, cobertura humana registrada, timelines por ID e matriz com casos contrários. O controle LobbyProof valida a coleta; a amostra externa aguarda material. |
+| 0 | Coleta autorizada e calibração de análise | Inventário por hash, decodificação integral e cobertura revisada por ID. LobbyProof valida a coleta e VIDEO_06 serve de referência externa inicial. |
 | 1 | Plano v1 para caso original de dois personagens | Cenas, tracks, eventos e dependências resolvidas. Rodar legado e TypeScript nas fixtures aplicáveis. Verificar reprodução por seek aleatório e render por trechos. |
 | 2 | Atuação, continuidade de câmera e posse | Caminhar, frear, perceber, entregar e soltar prop em uma cena de 8–12 s. Verificar planta do pé, socket completo, leitura de rostos e eixo. |
 | 3 | Voz, edição e efeitos de baixo custo | Montar trecho original com 15–30 s e `de-DE`, áudio em stems, duas janelas de palavra → ação e pelo menos uma transição com função narrativa. Medir cue e pico no arquivo final. |

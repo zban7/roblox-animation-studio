@@ -67,3 +67,5 @@ A Fase 04.1.1 permanece aberta. Após serviço estável e reconciliação das du
 A rodada seguinte registrou disponibilidade parcial de geração textual e adicionou fila, circuito, cotas por modelo, diagnóstico e reconciliação. O benchmark audiovisual continua aguardando reconciliação individual. [Resultado da rodada de resiliência](PHASE_04.1.1_RESILIENCE.md)
 
 A rodada via generateContent obteve leitura real do WAV sintético com JSON e contadores. Os checkpoints do VIDEO_06 continuam retidos com consumo indeterminado. [Matriz e evidências](PHASE_04.1.1_GENERATECONTENT.md)
+
+A prova inline posterior demonstrou análise nativa de MP4 sintético com 3.5 Flash Lite em resolução padrão, incluindo cortes corretos a 8 e 24 FPS. Continuidade e qualidade em mídia real permanecem pendentes. [Resultados por modelo e FPS](PHASE_04.1.1_INLINE_VIDEO.md)

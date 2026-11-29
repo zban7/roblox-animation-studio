@@ -24,3 +24,5 @@ A validação operacional da Fase 04.1.1 confirmou seis testes unitários locais
 A rodada de resiliência adicionou fila e retomada segura, consulta por endpoint, reconciliação e proteção de cotas. Há disponibilidade textual parcial. A prova de vídeo e áudio continua retida na Fase 04.1.1. [Relatório de resiliência](PHASE_04.1.1_RESILIENCE.md)
 
 A integração de mídia agora pode selecionar generateContent explicitamente. A prova sintética do WAV voltou com JSON e telemetria, com erro de contagem dos eventos. A Fase 04.1.1 continua aberta até a prova audiovisual validada. [Relatório generateContent](PHASE_04.1.1_GENERATECONTENT.md)
+
+O caminho nativo MP4 inline funcionou com 3.5 Flash Lite na prova sintética e foi documentado. O VIDEO_06 continua fora desta rodada. As provas combinadas em mídia real e a fase 04.1.1 seguem abertas. [Prova visual e medição acústica](PHASE_04.1.1_INLINE_VIDEO.md)

@@ -24,3 +24,5 @@ O operador confirmou o vínculo da chave com o projeto Free e as cotas exibidas 
 O painel informou 1.864 tokens de entrada, zero de saída, 21 solicitações e seis HTTP 503 em agregado. Esses números foram registrados no cache privado sem atribuição aos dois pedidos do VIDEO_06. Os testes textuais posteriores reportaram 191 tokens totais nas seis respostas com uso disponível. [Matriz por endpoint e modelo](PHASE_04.1.1_RESILIENCE.md#testes-de-texto-sem-mídia)
 
 Na rodada generateContent, o WAV sintético reportou 970 tokens de entrada, 519 de resposta, 771 de raciocínio e 2.260 totais. O MP4 estático retornou 503 e o agêntico expirou sem contadores. Os consumos das duas tentativas históricas de VIDEO_06 continuam indeterminados. [Relatório da rodada](PHASE_04.1.1_GENERATECONTENT.md)
+
+A rodada de MP4 inline reportou 42.990 tokens nas seis respostas observadas do 3.5 Flash Lite. A 24 FPS, a modalidade vídeo usou quatro vezes mais tokens em resolução alta. As chamadas Hydrogen e 3.6 Flash ficaram sem telemetria. [Tabela por configuração](PHASE_04.1.1_INLINE_VIDEO.md#prova-controlada)

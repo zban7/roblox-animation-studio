@@ -107,12 +107,13 @@ runtime_tmp=$(mktemp "$studio_root/.cache/.studio-cloud.XXXXXX")
   if [[ -n "$blender_resources" ]]; then
     printf 'export BLENDER_SYSTEM_RESOURCES=%q\n' "$blender_resources"
   fi
-  printf 'export BLENDER_USER_CONFIG=%q BLENDER_USER_SCRIPTS=%q\n' \
-    "$studio_cache/blender/4.3/config" "$studio_cache/blender/4.3/scripts"
+  printf 'export BLENDER_USER_RESOURCES=%q BLENDER_USER_CONFIG=%q BLENDER_USER_SCRIPTS=%q BLENDER_USER_EXTENSIONS=%q\n' \
+    "$studio_cache/blender/4.3" "$studio_cache/blender/4.3/config" \
+    "$studio_cache/blender/4.3/scripts" "$studio_cache/blender/4.3/extensions"
 } > "$runtime_tmp"
 mv -f -- "$runtime_tmp" "$runtime_file"
 source "$runtime_file"
-mkdir -p -- "$BLENDER_USER_CONFIG" "$BLENDER_USER_SCRIPTS"
+mkdir -p -- "$BLENDER_USER_CONFIG" "$BLENDER_USER_SCRIPTS" "$BLENDER_USER_EXTENSIONS"
 
 # Never run npm ci for an intact checkout with the same lock and tool versions.
 dependency_id=$( { sha256sum package-lock.json; printf '%s\n' "$node_version" "$npm_version"; } | sha256sum | cut -d' ' -f1 )
@@ -126,19 +127,29 @@ else
   notice 'Dependências verificadas no checkout e reutilizadas.'
 fi
 node --input-type=module - <<'JS'
-import {existsSync, readFileSync} from 'node:fs';
+import {readFileSync, statSync} from 'node:fs';
 const skills = Object.keys(JSON.parse(readFileSync('skills-lock.json', 'utf8')).skills);
 if (skills.length !== 14) throw Error('O lock deve incluir as 14 skills Remotion');
 for (const name of [...skills, 'nocodehack-roblox', 'studio-cloud-init']) {
-  if (!existsSync(`.agents/skills/${name}/SKILL.md`)) throw Error(`Skill ausente: ${name}`);
+  const file = readFileSync(`.agents/skills/${name}/SKILL.md`, 'utf8');
+  const metadata = file.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? '';
+  const declaredName = metadata.match(/^name: (.+)$/m)?.[1]?.trim();
+  if (declaredName !== name || !/^description: \S/m.test(metadata)) {
+    throw Error(`Metadados inválidos na skill ${name}`);
+  }
 }
-for (const asset of ['models/lobby.glb', 'models/courier.glb', 'audio/step.wav']) {
-  if (!existsSync(`studio/public/${asset}`)) throw Error(`Asset ausente: ${asset}`);
+for (const file of [
+  'studio/public/models/lobby.glb', 'studio/public/models/courier.glb',
+  'studio/public/audio/notice.wav', 'studio/public/audio/pick.wav', 'studio/public/audio/step.wav',
+  'skills/roblox-engine/SKILL.md', 'skills/roblox-engine/engine/short.schema.md',
+]) {
+  const entry = statSync(file);
+  if (!entry.isFile() || entry.size === 0) throw Error(`Arquivo inválido: ${file}`);
 }
 JS
 
 if (( mcp )); then
-  if ! bash "$cloud_dir/prepare-mcp.sh"; then
+  if ! timeout --kill-after=5s 120s bash "$cloud_dir/prepare-mcp.sh"; then
     notice 'Blender MCP ainda indisponível. A engine batch permanece pronta.'
   fi
 fi
@@ -153,6 +164,7 @@ fi
 if (( verify )); then
   "$BLENDER" -b --factory-startup --python-exit-code 1 --python-expr \
     'import bpy, numpy; assert bpy.app.version == (4, 3, 2); assert bpy.ops.export_scene.gltf.get_rna_type()'
+  npm ls --depth=0 --offline
   npm run typecheck
   npm test
   npm run test:integrations

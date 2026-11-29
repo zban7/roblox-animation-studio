@@ -14,7 +14,7 @@ codex mcp list
 
 ## API para produção
 
-O CLI usa o SDK oficial `@elevenlabs/elevenlabs-js` 2.80.0 exclusivamente no Node. Injete `ELEVENLABS_API_KEY` por secret do Cloud ou arquivo local `.env` ignorado pelo Git e protegido para o usuário. Use uma chave restrita aos endpoints necessários com teto de créditos na conta. Configure permissões de leitura para vozes, assinatura e uso quando usar esses comandos. Chaves e credenciais do MCP ficam em seus respectivos mecanismos de autenticação, fora do navegador e das props de render. [SDK oficial](https://github.com/elevenlabs/elevenlabs-js) · [Gerenciar API keys](https://elevenlabs.io/app/settings/api-keys)
+O CLI usa o SDK oficial `@elevenlabs/elevenlabs-js` 2.80.0 exclusivamente no Node. No Cloud, vincule `ELEVENLABS_API_KEY` como segredo HTTP do Vault com destino exclusivo `api.elevenlabs.io`. O CLI usa `node --use-env-proxy` para herdar o proxy, o certificado e as regras de roteamento do ambiente. O SDK envia o valor fornecido pelo mecanismo de secrets no cabeçalho `xi-api-key`, com redirects desabilitados. Fora do Cloud, use a variável de ambiente ou o arquivo local `.env` ignorado pelo Git e protegido para o usuário. Use uma chave restrita aos endpoints necessários com teto de créditos na conta. Configure permissões de leitura para vozes, assinatura e uso quando usar esses comandos. Chaves e credenciais do MCP ficam em seus respectivos mecanismos de autenticação, fora do navegador e das props de render. [SDK oficial](https://github.com/elevenlabs/elevenlabs-js) · [Gerenciar API keys](https://elevenlabs.io/app/settings/api-keys)
 
 ```sh
 npm run elevenlabs -- voices library storytelling
@@ -26,6 +26,8 @@ npm run elevenlabs -- estimate .cache/job.json
 ```
 
 A biblioteca filtra `de`. A busca no workspace encontra vozes já disponíveis na conta. Use `nextPage` ou `nextPageToken` para continuar a consulta. Selecionar um ID da biblioteca no catálogo e autorizá-lo na conta são passos separados. Use IDs autorizados no perfil e confira idioma, direitos e preço da voz. [OpenAPI oficial](https://api.elevenlabs.io/openapi.json)
+
+Se o CLI informar que a API recebeu um ID de chave, substitua o valor seguro pelo segredo da chave de API nas configurações do Vault. Após verificar a vinculação em uma nova conexão, repita as consultas de leitura. O [relatório da Fase 03.3](PHASE_03.3_REPORT.md) registra as respostas observadas.
 
 ### Pedidos e perfis reutilizáveis
 

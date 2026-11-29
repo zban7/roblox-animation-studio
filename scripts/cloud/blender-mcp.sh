@@ -2,8 +2,15 @@
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 mode=${1:---serve}
-[[ "$mode" == --serve || "$mode" == --smoke ]] || die "Uso: $0 --serve | --smoke [saida]"
-if [[ "$mode" == --serve && $# -gt 1 ]] || (( $# > 2 )); then die 'Argumentos inválidos.'; fi
+case "$mode" in
+  --check|--serve) (( $# <= 1 )) || die 'Argumentos inválidos.' ;;
+  --smoke) (( $# <= 2 )) || die 'Argumentos inválidos.' ;;
+  *) die "Uso: $0 --check | --serve | --smoke [saida]" ;;
+esac
+unset ELEVENLABS_API_KEY
+if [[ "$mode" == --check ]]; then
+  exec bash "$cloud_dir/prepare-mcp.sh"
+fi
 port=${STUDIO_MCP_PORT:-9876}
 [[ "$port" =~ ^[1-9][0-9]{0,4}$ ]] && (( port >= 1024 && port <= 65535 )) ||
   die 'STUDIO_MCP_PORT deve estar entre 1024 e 65535.'
@@ -11,7 +18,6 @@ bash "$cloud_dir/bootstrap.sh" >&2
 bash "$cloud_dir/prepare-mcp.sh" >&2
 source "$studio_root/.cache/studio-cloud.env"
 source "$studio_cache/mcp.env"
-unset ELEVENLABS_API_KEY
 
 # Hold one session per port for this cache and never attach to a foreign listener.
 exec 7>"$studio_cache/.blender-port-$port.lock"
@@ -25,12 +31,15 @@ PY
 session=$(mktemp -d "$studio_cache/blender-session.XXXXXX")
 x_pid= b_pid= mcp_pid=
 cleanup() {
-  local pid
+  local status=$? pid
   for pid in "$mcp_pid" "$b_pid" "$x_pid"; do
     if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi
   done
   wait 2>/dev/null || true
-  rm -rf -- "$session"
+  case "$status" in
+    0|130|143) rm -rf -- "$session" ;;
+    *) notice "Logs locais da sessão com falha: $session" ;;
+  esac
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -76,6 +85,6 @@ else
 fi
 mcp_pid=$!
 if ! wait "$mcp_pid"; then
-  die 'A sessão MCP encerrou com falha. Confira as versões e rode o smoke test em uma cena descartável.'
+  die 'A sessão MCP encerrou com falha.'
 fi
 mcp_pid=

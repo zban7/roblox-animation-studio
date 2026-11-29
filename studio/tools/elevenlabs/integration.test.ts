@@ -7,7 +7,7 @@ import {test} from 'node:test';
 import {compileAudioPlan} from '../../src/audio-plan.ts';
 import {requestSchema} from './contracts.ts';
 import {estimate, prepareRequest, runJob, stageAudio} from './jobs.ts';
-import {createProvider} from './provider.ts';
+import {createProvider, ProviderError, safeApi} from './provider.ts';
 
 const voices = {lead: {voiceId: 'test_lead'}, partner: {voiceId: 'test_partner'}};
 const pricing = {reference: 'fixture', creditsPerUnit: 1};
@@ -124,4 +124,23 @@ test('429 and uncertain billing use zero retries and reject duplicate spend', as
   } finally {
     await rm(root, {recursive: true, force: true});
   }
+});
+
+test('read-only SDK authentication failure reports the key ID issue without exposing the response', async () => {
+  const client = createProvider('fixture-key', {fetch: async (resource, init) => {
+    const request = new globalThis.Request(resource, init);
+    assert.equal(request.method, 'GET');
+    assert.equal(request.redirect, 'error');
+    assert.equal(request.headers.get('xi-api-key'), 'fixture-key');
+    return Response.json({
+      detail: {status: 'api_key_id_used_as_api_key', message: 'private provider response'},
+    }, {status: 400});
+  }});
+  await assert.rejects(safeApi(() => client.user.subscription.get()), (error: unknown) => {
+    assert.ok(error instanceof ProviderError);
+    assert.equal(error.status, 400);
+    assert.match(error.message, /recebeu o ID da chave/);
+    assert.doesNotMatch(error.message, /fixture-key|private provider response/);
+    return true;
+  });
 });

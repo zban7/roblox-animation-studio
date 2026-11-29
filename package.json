@@ -20,7 +20,7 @@
     "media:check": "node studio/tools/check-media.ts",
     "assets:models": "blender -b -t 2 --python-exit-code 1 --python studio/tools/export_assets.py",
     "assets:audio": "node studio/tools/prepare-audio.ts",
-    "elevenlabs": "node --env-file-if-exists=.env studio/tools/elevenlabs.ts",
+    "elevenlabs": "node --use-env-proxy --env-file-if-exists=.env studio/tools/elevenlabs.ts",
     "test:integrations": "node --test studio/tools/elevenlabs/integration.test.ts"
   },
   "dependencies": {

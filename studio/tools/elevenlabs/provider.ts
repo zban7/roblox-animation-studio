@@ -22,11 +22,16 @@ const speechSchema = z.object({
   voiceSegments: z.array(segmentSchema).optional(),
 });
 
+const keyIdErrorSchema = z.object({
+  detail: z.object({status: z.literal('api_key_id_used_as_api_key')}),
+});
+
 export class ProviderError extends Error {
   readonly status?: number;
 
-  constructor(status?: number) {
-    super(status === 429 ? 'ElevenLabs HTTP 429 — aguarde o limite de taxa e confira o histórico' :
+  constructor(status?: number, keyIdUsed = false) {
+    super(keyIdUsed ? 'ElevenLabs HTTP 400 — vincule a chave de API da ElevenLabs no Vault. A API recebeu o ID da chave.' :
+      status === 429 ? 'ElevenLabs HTTP 429 — aguarde o limite de taxa e confira o histórico' :
       status === 401 || status === 403 ? `ElevenLabs HTTP ${status} — verifique a credencial e as permissões` :
         status ? `ElevenLabs HTTP ${status} — consulte o estado do pedido na conta` :
           'Falha de transporte ou resposta no ElevenLabs. Reconcilie a conta antes de reenviar.');
@@ -47,7 +52,9 @@ export async function safeApi<T>(call: () => Promise<T>): Promise<T> {
   try {
     return await call();
   } catch (error) {
-    throw new ProviderError(error instanceof ElevenLabsError ? error.statusCode : undefined);
+    if (!(error instanceof ElevenLabsError)) throw new ProviderError();
+    const keyIdUsed = error.statusCode === 400 && keyIdErrorSchema.safeParse(error.body).success;
+    throw new ProviderError(error.statusCode, keyIdUsed);
   }
 }
 

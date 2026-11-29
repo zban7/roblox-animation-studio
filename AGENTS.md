@@ -23,3 +23,9 @@ Para áudio, use o CLI ElevenLabs no Node e faça estimativa e aprovação antes
 O [Blender MCP](knowledge/BLENDER_MCP_INTEGRATION.md) é opcional para autoria. Use o addon oficial em loopback e preserve `npm run assets:models` para a produção automatizada.
 
 Ao iniciar uma sessão Codex Cloud, aplique a skill `studio-cloud-init` e execute `bash scripts/cloud/bootstrap.sh --mcp` no checkout. Use `bash scripts/cloud/run.sh` para comandos que dependam dos binários restaurados. O Blender MCP inicia somente sob demanda. A restauração padrão usa Blender 4.3.2 e a baseline legada 5.2.5 é opcional. Consulte [Persistência do ambiente](knowledge/ENVIRONMENT_PERSISTENCE.md).
+
+## Persistência no GitHub
+
+Ao concluir qualquer implementação, correção, atualização, integração, skill ou melhoria relevante, revise as alterações, execute os testes aplicáveis, atualize a documentação, faça commit e publique na branch `studio-development`. Confirme que o hash remoto obtido com `git ls-remote origin refs/heads/studio-development` corresponde ao commit local de `git rev-parse HEAD`. Nunca deixe progresso importante exclusivamente no ambiente temporário. Nunca publique credenciais, segredos ou arquivos privados.
+
+Consulte o [estado do projeto](knowledge/PROJECT_STATUS.md) antes de avançar de fase.

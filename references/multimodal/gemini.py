@@ -38,7 +38,7 @@ def retry_read(operation, deadline):
 
 class ProviderError(ValueError):
     def __init__(self, operation, error, elapsed=None):
-        self.generation_started = operation == "interactions.create"
+        self.generation_started = operation in {"interactions.create", "generateContent"}
         self.code = http_status(error)
         self.transient = temporary(error)
         self.elapsed = elapsed
@@ -117,16 +117,42 @@ def video_part(uri, mime, spec):
             "processing": processing, "resolution": spec["resolution"]}
 
 
-def metering(interaction, model):
-    usage = getattr(interaction, "usage", None)
+def generate_content(api, uri, mime, spec):
+    from google.genai import types
+
+    part = types.Part(file_data=types.FileData(file_uri=uri, mime_type=mime))
+    if mime == "video/mp4":
+        part.media_resolution = types.PartMediaResolution(level=f"MEDIA_RESOLUTION_{spec['resolution'].upper()}")
+        part.media_processing = spec["mode"].upper()
+        if spec["mode"] == "static":
+            part.video_metadata = types.VideoMetadata(
+                fps=spec["fps"], start_offset="0s", end_offset=f"{spec['end_s'] - spec['start_s']:.6f}s"
+            )
+    thinking = spec.get("thinking_level")
+    config = types.GenerateContentConfig(
+        max_output_tokens=spec["max_output_tokens"], response_mime_type="application/json",
+        response_json_schema=spec["schema"], store=False, automatic_continuation=False,
+        thinking_config=types.ThinkingConfig(thinking_level=thinking.upper()) if thinking else None,
+    )
+    return api.models.generate_content(model=spec["model"], contents=[part, spec["prompt"]], config=config)
+
+
+def metering(interaction, model, endpoint="interactions"):
+    if endpoint == "generateContent":
+        fields = ("prompt_token_count", "candidates_token_count", "thoughts_token_count",
+                  "tool_use_prompt_token_count", "cached_content_token_count")
+        usage = interaction.usage_metadata
+    else:
+        fields = ("total_input_tokens", "total_output_tokens", "total_thought_tokens",
+                  "total_tool_use_tokens", "total_cached_tokens")
+        usage = getattr(interaction, "usage", None)
     counters = usage.model_dump(mode="json", exclude_none=True) if usage is not None else {}
-    incoming = counters.get("total_input_tokens")
-    outgoing = counters.get("total_output_tokens")
-    thought = counters.get("total_thought_tokens", 0)
-    tool_use = counters.get("total_tool_use_tokens", 0)
-    cached = counters.get("total_cached_tokens", 0)
-    if incoming is None or outgoing is None:
+    incoming, outgoing = (counters.get(field) for field in fields[:2])
+    thought, tool_use, cached = (counters.get(field, 0) for field in fields[2:])
+    if incoming is None:
         return counters, None, None
+    if outgoing is None:
+        return counters, incoming + tool_use, None
     return counters, incoming + tool_use, paid_equivalent(model, incoming + tool_use, outgoing + thought, cached)
 
 
@@ -157,21 +183,34 @@ def run(path, spec, deadline, on_response):
                     uploaded = retry_read(poll, deadline)
                 if getattr(uploaded.state, "name", None) not in (None, "ACTIVE") or not uploaded.uri:
                     raise ValueError("Arquivo não ficou ativo.")
-                operation = "interactions.create"
-                media = ({"type": "audio", "uri": uploaded.uri, "mime_type": mime} if mime.startswith("audio/")
-                         else video_part(uploaded.uri, mime, spec))
-                with client(timeout=remaining()) as api:
+                endpoint = spec.get("endpoint", "interactions")
+                version = "v1beta" if endpoint == "generateContent" else "v1"
+                operation = "generateContent" if endpoint == "generateContent" else "interactions.create"
+                with client(version, timeout=remaining()) as api:
                     begun = time.monotonic()
-                    response = api.interactions.create(
-                        model=spec["model"], input=[media, {"type": "text", "text": spec["prompt"]}],
-                        store=False, generation_config={"max_output_tokens": spec["max_output_tokens"]},
-                        response_format={"type": "text", "mime_type": "application/json", "schema": spec["schema"]},
-                    )
+                    if endpoint == "generateContent":
+                        response = generate_content(api, uploaded.uri, mime, spec)
+                        reason = response.candidates[0].finish_reason if response.candidates else None
+                        status = "completed" if reason == "STOP" else "incomplete"
+                        output = response.text
+                        finish_reason = getattr(reason, "value", reason)
+                    else:
+                        media = ({"type": "audio", "uri": uploaded.uri, "mime_type": mime} if mime.startswith("audio/")
+                                 else video_part(uploaded.uri, mime, spec))
+                        response = api.interactions.create(
+                            model=spec["model"], input=[media, {"type": "text", "text": spec["prompt"]}],
+                            store=False, generation_config={"max_output_tokens": spec["max_output_tokens"]},
+                            response_format={"type": "text", "mime_type": "application/json", "schema": spec["schema"]},
+                        )
+                        status = getattr(response.status, "value", response.status)
+                        output = response.output_text
+                        finish_reason = None
                 elapsed = round(time.monotonic() - begun, 3)
-                counters, input_tokens, equivalent = metering(response, spec["model"])
-                envelope = {"spec": spec, "usage": counters, "latency_s": elapsed,
-                            "estimated_paid_equivalent_usd": equivalent, "provider_status": getattr(response.status, "value", response.status),
-                            "output_text": response.output_text}
+                counters, input_tokens, equivalent = metering(response, spec["model"], endpoint)
+                envelope = {"spec": spec, "usage": counters, "latency_s": elapsed, "http": 200,
+                            "endpoint": endpoint, "api_version": version, "finish_reason": finish_reason,
+                            "estimated_paid_equivalent_usd": equivalent, "provider_status": status,
+                            "output_text": output}
                 on_response("received", envelope, input_tokens)
             finally:
                 if remote_name:

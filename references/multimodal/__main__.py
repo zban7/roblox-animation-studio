@@ -104,12 +104,19 @@ def remote(source, cache, spec, meta, tools, policy, args, deadline):
                 circuit_result(cache, policy["project_scope"], spec["model"], key, error.transient)
                 raise
             circuit_result(cache, policy["project_scope"], spec["model"], key, False)
-    result = gemini.decode(envelope, spec["end_s"] - spec["start_s"])
+    try:
+        result = gemini.decode(envelope, spec["end_s"] - spec["start_s"])
+    except ValueError as error:
+        return {"status": "received_invalid", "endpoint": envelope.get("endpoint", "interactions"),
+                "http": envelope.get("http"), "usage": envelope["usage"], "latency_s": envelope["latency_s"],
+                "finish_reason": envelope.get("finish_reason"), "validation_error": type(error).__name__}
     record = {key: value for key, value in envelope.items() if key != "output_text"}
     record["analysis"] = result
     finish(cache, key, "complete", record)
     save(result_path, record)
     return {"status": "complete", "result": result_path.name, "usage": record["usage"],
+            "endpoint": record.get("endpoint", "interactions"), "http": record.get("http"),
+            "finish_reason": record.get("finish_reason"),
             "remote_cleanup": record.get("remote_cleanup"), "latency_s": record["latency_s"],
             "estimated_paid_equivalent_usd": record["estimated_paid_equivalent_usd"]}
 
@@ -170,6 +177,7 @@ def run(args):
                    "estimated_paid_equivalent_usd": paid_equivalent(spec["model"], incoming, spec["max_output_tokens"])}
             if args.send:
                 row["remote"] = remote(source, cache, spec, meta, tools, policy, args, deadline)
+                failures += row["remote"]["status"] == "received_invalid"
             emit(row)
         except (ValueError, OSError, ImportError, KeyError, TypeError) as error:
             failures += 1

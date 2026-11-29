@@ -87,6 +87,83 @@ class PipelineTest(unittest.TestCase):
         files.files.delete.assert_called_once_with(name="files/test")
         received.assert_called_once()
 
+    def test_generate_content_wire_static_agentic_and_wav(self):
+        import httpx
+        from google import genai
+        from google.genai import types
+
+        observed = []
+        def respond(request):
+            observed.append(json.loads(request.content))
+            return httpx.Response(200, json={
+                "candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "{}"}]}}],
+                "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 2, "thoughtsTokenCount": 3},
+            })
+
+        with httpx.Client(transport=httpx.MockTransport(respond)) as transport:
+            opts = types.HttpOptions(api_version="v1beta", httpx_client=transport)
+            with genai.Client(api_key="fake-key", http_options=opts) as api:
+                for mime, spec in (
+                    ("video/mp4", {**self.spec, "thinking_level": "low"}),
+                    ("video/mp4", {**self.spec, "mode": "agentic", "fps": None}),
+                    ("audio/wav", {**self.spec, "phase": "audio"}),
+                ):
+                    result = gemini.generate_content(api, "https://example.com/files/test", mime, spec)
+                    _, incoming, _ = gemini.metering(result, MODEL, "generateContent")
+                    self.assertEqual(incoming, 10)
+        static, agentic, audio = [row["contents"][0]["parts"][0] for row in observed]
+        self.assertEqual(static["mediaProcessing"], "STATIC")
+        self.assertEqual(static["videoMetadata"]["fps"], 24)
+        self.assertEqual(static["mediaResolution"]["level"], "MEDIA_RESOLUTION_HIGH")
+        self.assertEqual(agentic["mediaProcessing"], "AGENTIC")
+        self.assertNotIn("videoMetadata", agentic)
+        self.assertEqual(audio["fileData"]["mime_type"], "audio/wav")
+        self.assertNotIn("mediaResolution", audio)
+        config = observed[0]["generationConfig"]
+        self.assertEqual(config["thinkingConfig"]["thinking_level"], "LOW")
+        self.assertEqual(config["maxOutputTokens"], 4096)
+        self.assertEqual(config["responseMimeType"], "application/json")
+        self.assertIn("responseJsonSchema", config)
+
+    def test_generate_content_does_not_repeat_a_503(self):
+        import httpx
+        from google import genai
+
+        attempts = []
+        def respond(request):
+            attempts.append(request.method)
+            return httpx.Response(503, json={"error": {"code": 503, "message": "Unavailable"}})
+
+        original = genai.Client
+        with httpx.Client(transport=httpx.MockTransport(respond)) as transport:
+            def with_transport(**options):
+                options["http_options"].httpx_client = transport
+                return original(**options)
+
+            with patch.object(genai, "Client", side_effect=with_transport), \
+                 patch.object(gemini, "credentials", return_value="fake-key"), gemini.client("v1beta") as api:
+                with self.assertRaises(Exception) as caught:
+                    gemini.generate_content(api, "https://example.com/files/test", "video/mp4", self.spec)
+        self.assertEqual(gemini.http_status(caught.exception), 503)
+        self.assertTrue(gemini.ProviderError("generateContent", caught.exception).generation_started)
+        self.assertEqual(attempts, ["POST"])
+
+    def test_generate_content_does_not_release_legacy_media_checkpoint(self):
+        job = dict(phase="visual", start_s=14, end_s=23, fps=24, resolution="high")
+        legacy = build_spec(job, "a" * 64, 121)
+        self.assertEqual(build_spec({**job, "endpoint": "interactions"}, "a" * 64, 121), legacy)
+        newer = build_spec({**job, "endpoint": "generateContent"}, "a" * 64, 121)
+        self.assertNotEqual(digest(legacy), digest(newer))
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)
+            media_path = Path("fixture.mp4")
+            queue.register(cache, "legacy", legacy, media_path, "test")
+            reserve(cache, "legacy", self.policy, 100, time.time() + 20, False, MODEL)
+            queue.register(cache, "newer", newer, media_path, "test")
+            with self.assertRaisesRegex(ValueError, "mesma mídia"):
+                reserve(cache, "newer", self.policy, 100, time.time() + 20, False, MODEL)
+            self.assertEqual(checkpoint(cache, "legacy"), ("submitted", None))
+
     def test_provider_error_retains_http_status_without_details(self):
         raw = RuntimeError("sensitive response body")
         raw.status_code = 503

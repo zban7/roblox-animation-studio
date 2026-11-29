@@ -122,3 +122,9 @@ O diagnóstico `probe` usa o manifesto como política, aceita só modelos Free c
 ```
 
 Para seleção entre modelos, `model_candidates` é uma lista ordenada de IDs. O manifesto privado deve confirmar `model_limits[modelo].rpd` para mídia alternativa, conter evidência por modalidade em `model_validation[modelo][fase]` com `score` entre 8 e 10 e autorizar a mídia para aquele modelo. Uma prova de capacidade para fins de validação usa modelo explícito, `--validate-model` e documentação por modalidade em `model_trials[modelo][fase]`. A prova ainda exige autorização de mídia específica. O diagnóstico de texto jamais promove um modelo automaticamente.
+
+## Seleção do endpoint para mídia
+
+Cada job pode declarar `"endpoint":"generateContent"` e, opcionalmente, `"thinking_level":"low"`, `"medium"` ou `"high"`. A ausência de endpoint preserva o Interactions e as identidades antigas. FPS e resolução continuam vindo do job. A camada de resolução se aplica ao vídeo, e o modo agêntico deixa o FPS com o serviço. A opção de raciocínio deste CLI aplica-se a generateContent.
+
+As reservas e checkpoints continuam no mesmo cache. Trocar o endpoint muda a identidade técnica do resultado, enquanto a guarda de envio incerto continua comparando mídia, janela e passagem. A escolha de endpoint não libera os dois pedidos históricos. [Prova real e compatibilidade](PHASE_04.1.1_GENERATECONTENT.md)

@@ -22,3 +22,5 @@ O [Studio DNA](STUDIO_DNA.md) é a diretriz permanente de aprendizado, com [cont
 A validação operacional da Fase 04.1.1 confirmou seis testes unitários locais e identificou a RTX 5060. A política gerenciada bloqueou o pedido de permissões de execução e a rede necessária para instalar os pré-requisitos e alcançar a API. A Fase 04.2 permanece pendente até as provas reais de vídeo e som. [Diagnóstico e critérios](PHASE_04.1.1_REPORT.md#validação-operacional--29112026)
 
 A rodada de resiliência adicionou fila e retomada segura, consulta por endpoint, reconciliação e proteção de cotas. Há disponibilidade textual parcial. A prova de vídeo e áudio continua retida na Fase 04.1.1. [Relatório de resiliência](PHASE_04.1.1_RESILIENCE.md)
+
+A integração de mídia agora pode selecionar generateContent explicitamente. A prova sintética do WAV voltou com JSON e telemetria, com erro de contagem dos eventos. A Fase 04.1.1 continua aberta até a prova audiovisual validada. [Relatório generateContent](PHASE_04.1.1_GENERATECONTENT.md)

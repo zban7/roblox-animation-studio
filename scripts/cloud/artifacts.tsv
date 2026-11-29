@@ -1,0 +1,5 @@
+node-v24.22.3-linux-x64.tar.xz 4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz
+blender_4.3.2+dfsg-2_amd64.deb 72059c2362953cedf7cce468cfc48b87338358731400cd71fd3d688be119daab https://deb.debian.org/debian/pool/main/b/blender/blender_4.3.2+dfsg-2_amd64.deb
+blender-data_4.3.2+dfsg-2_all.deb ab95b1d6f75a7e9e38d251e8720c13a5d45be264ca90d0dfb4658374f6a5d137 https://deb.debian.org/debian/pool/main/b/blender/blender-data_4.3.2+dfsg-2_all.deb
+ffmpeg_7.1.5-0+deb13u1_amd64.deb 8669bc77e55393c14e0dd257ba9a916007cb6da0e1074c9b5e1d53812024f2af https://deb.debian.org/debian/pool/main/f/ffmpeg/ffmpeg_7.1.5-0+deb13u1_amd64.deb
+xvfb_21.1.16-1.3+deb13u4_amd64.deb 893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6 https://deb.debian.org/debian/pool/main/x/xorg-server/xvfb_21.1.16-1.3+deb13u4_amd64.deb

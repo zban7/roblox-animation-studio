@@ -101,20 +101,26 @@ def extract(source, directory, spec, meta, modality, timeout=TIMEOUT):
     return path
 
 
+def visual_frames(source, spec, meta, width=WIDTH, height=HEIGHT, preserve_aspect=True):
+    import numpy as np
+
+    pts = [(index, value) for index, value in enumerate(meta["pts"]) if spec["start_s"] <= value < spec["end_s"]]
+    video = f"{video_filter(spec, meta)},scale={width}:{height}"
+    if preserve_aspect:
+        video += f":force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2"
+    pixels = call("ffmpeg", "-nostdin", "-v", "error", "-copyts", "-i", source,
+                  "-map", f"0:{meta['video_stream']}", "-vf", video + ",format=gray", "-fps_mode", "passthrough",
+                  "-f", "rawvideo", "-threads:v", 1, "-").stdout
+    if len(pixels) != width * height * len(pts) or not pts:
+        raise ValueError("A contagem de quadros decodificados diverge do ffprobe.")
+    return pts, np.frombuffer(pixels, dtype=np.uint8).reshape(-1, height, width)
+
+
 def motion(source, spec, meta):
     import cv2
     import numpy as np
 
-    pts = [(index, value) for index, value in enumerate(meta["pts"]) if spec["start_s"] <= value < spec["end_s"]]
-    video = f"{video_filter(spec, meta)},scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease"
-    video += f",pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2,format=gray"
-    # Chunk by source PTS in the caller for larger analyses. This path is for 5–15 s.
-    pixels = call("ffmpeg", "-nostdin", "-v", "error", "-copyts", "-i", source,
-                  "-map", f"0:{meta['video_stream']}", "-vf", video, "-fps_mode", "passthrough",
-                  "-f", "rawvideo", "-threads:v", 1, "-").stdout
-    if len(pixels) != WIDTH * HEIGHT * len(pts) or not pts:
-        raise ValueError("A contagem de quadros decodificados diverge do ffprobe.")
-    frames = np.frombuffer(pixels, dtype=np.uint8).reshape(-1, HEIGHT, WIDTH)
+    pts, frames = visual_frames(source, spec, meta)
     result = []
     for index, ((ordinal, stamp), current) in enumerate(zip(pts, frames)):
         entry = dict(frame=ordinal, source_s=stamp)
@@ -132,6 +138,28 @@ def motion(source, spec, meta):
             "limitations": ["Fluxo mede deslocamento no proxy, combinando câmera, sujeitos e efeitos."]}
 
 
+def mix_diagnostics(wav):
+    settings = ("-nostdin", "-hide_banner", "-nostats", "-i", wav, "-af",
+                "ebur128=peak=true,silencedetect=noise=-45dB:d=0.08", "-f", "null", "-")
+    return call("ffmpeg", *settings).stderr.decode("utf-8", "replace")
+
+
+def word_evidence(audio, start, whisper_model, device="cpu"):
+    from faster_whisper import WhisperModel
+
+    folder = Path(whisper_model)
+    if not (folder / "model.bin").is_file():
+        raise ValueError("Indique um diretório local de modelo CTranslate2.")
+    model = WhisperModel(str(folder), device=device, compute_type="float16" if device == "cuda" else "int8",
+                         local_files_only=True)
+    segments, info = model.transcribe(audio, word_timestamps=True, beam_size=5)
+    words = [{"word": word.word, "start_source_s": start + word.start,
+              "end_source_s": start + word.end, "probability": word.probability}
+             for segment in segments for word in (segment.words or [])
+             if word.start is not None and word.end is not None]
+    return {"language": info.language, "words": words}
+
+
 def sound(wav, start, whisper_model=None, device="cpu"):
     import librosa
     import numpy as np
@@ -143,9 +171,6 @@ def sound(wav, start, whisper_model=None, device="cpu"):
     rms = librosa.feature.rms(y=audio, frame_length=1024, hop_length=hop)[0]
     onsets = librosa.onset.onset_detect(y=audio, sr=sample_rate, hop_length=hop, units="time")
     pitches, voiced, _ = librosa.pyin(audio, fmin=70, fmax=500, sr=sample_rate, hop_length=hop)
-    settings = ("-nostdin", "-hide_banner", "-nostats", "-i", wav, "-af",
-                "ebur128=peak=true,silencedetect=noise=-45dB:d=0.08", "-f", "null", "-")
-    ffmpeg_log = call("ffmpeg", *settings).stderr.decode("utf-8", "replace")
     result = {
         "time_origin_source_s": start,
         "rms": [{"source_s": start + index * hop / sample_rate, "dbfs": float(20 * np.log10(max(value, 1e-8)))}
@@ -153,25 +178,13 @@ def sound(wav, start, whisper_model=None, device="cpu"):
         "onsets_source_s": [float(value) + start for value in onsets],
         "mix_pitch_candidates": [{"source_s": start + index * hop / sample_rate, "hz": float(value)}
                                  for index, value in enumerate(pitches) if voiced[index] and np.isfinite(value)],
-        "ffmpeg_log": ffmpeg_log,
+        "ffmpeg_log": mix_diagnostics(wav),
         "words": None,
         "limitations": ["pYIN opera sobre o mix mono e pode estimar música ou harmônicos, sem isolar a voz.",
                         "O log FFmpeg usa segundos relativos ao WAV."],
     }
     if whisper_model:
-        from faster_whisper import WhisperModel
-
-        folder = Path(whisper_model)
-        if not (folder / "model.bin").is_file():
-            raise ValueError("Indique um diretório local de modelo CTranslate2.")
-        model = WhisperModel(str(folder), device=device, compute_type="float16" if device == "cuda" else "int8",
-                             local_files_only=True)
-        segments, info = model.transcribe(audio, word_timestamps=True, beam_size=5)
-        result["language"] = info.language
-        result["words"] = [{"word": word.word, "start_source_s": start + word.start,
-                            "end_source_s": start + word.end, "probability": word.probability}
-                           for segment in segments for word in (segment.words or [])
-                           if word.start is not None and word.end is not None]
+        result.update(word_evidence(audio, start, whisper_model, device))
     return result
 
 

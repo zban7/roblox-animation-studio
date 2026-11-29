@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import gemini, media, probe, queue
+from . import gemini, hpe, media, probe, queue
 from .core import (
     FREE_MODELS, MODEL, authorize, build_spec, checkpoint, circuit_result, digest, estimate, file_digest,
     finish, number, paid_equivalent, private_path, read, reserve, save,
@@ -225,6 +225,13 @@ def main():
     batch.add_argument("--validate-model", action="store_true", help="Prova autorizada de capacidade de um modelo explícito")
     batch.add_argument("--whisper-model", help="Pasta local do modelo CTranslate2")
     batch.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    hybrid = sub.add_parser("hpe", help="Medir candidatos e planejar revisão audiovisual offline")
+    hybrid.add_argument("manifest")
+    hybrid.add_argument("--cache", required=True)
+    hybrid.add_argument("--flow", choices=("dis", "farneback"), default="dis")
+    hybrid.add_argument("--max-jobs", type=positive, default=3)
+    hybrid.add_argument("--audio", action="store_true", help="Medir WAV local e candidatos de batida do mix")
+    hybrid.add_argument("--whisper-model", help="Modelo local CTranslate2 para palavras e timestamps")
     review = sub.add_parser("review", help="Consolidar evidência e comparação revisada")
     review.add_argument("manifest")
     review.add_argument("--output", required=True)
@@ -245,6 +252,10 @@ def main():
             return doctor(args)
         if args.command in {"run", "resume"}:
             return run(args)
+        if args.command == "hpe":
+            for result in hpe.run(args.manifest, args.cache, args.flow, args.max_jobs, args.audio, args.whisper_model):
+                emit(result)
+            return 0
         if args.command == "probe":
             policy = read(private_path(args.manifest))["policy"]
             limits(policy)

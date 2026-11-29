@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "INT-LOBBY-01",
+  "role": "controle_interno",
+  "source": "quality/phase-03/lobby-proof.mp4",
+  "sha256": "c979e7b020aa8224c09d8ca47662ffafb4aac1bb0f9795f6058150693c02e810",
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "timeline_mode": "cfr_consistent",
+    "frame_count": 240,
+    "duration_s": 10.0,
+    "time_base": "1/90000",
+    "pixel_format": "yuvj420p",
+    "color_space": "bt470bg",
+    "color_range": "pc",
+    "transfer": null,
+    "primaries": null
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "stream_duration_s": 10.005,
+    "integrated_lufs": -12.1,
+    "sample_peak_dbfs": -4.640801,
+    "true_peak_dbtp": -4.6,
+    "lra_lu": 17.1,
+    "silence_threshold_dbfs": -45,
+    "silence_min_duration_s": 0.08,
+    "speech": "ausente na mixagem planejada",
+    "analysis_clock": "decoded_wav_relative_s",
+    "start_offset_s": 0,
+    "decoded_duration_s": 10.005333,
+    "final_silence_start_s": 5.533708
+  },
+  "language": {
+    "caption": "de",
+    "spoken": null
+  },
+  "public_metrics": null,
+  "coverage": {
+    "decoded_frames": 240,
+    "visually_reviewed_in_consecutive_sheets": 240,
+    "sheet_tile_px": [
+      169,
+      300
+    ],
+    "detail_crops_reviewed_frames": [
+      18,
+      34,
+      50,
+      65,
+      85,
+      86,
+      128,
+      129,
+      152,
+      239
+    ],
+    "audio_tracks_measured": 1,
+    "auditory_review": false
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start_frame": 0,
+      "end_frame_exclusive": 83,
+      "start_s": 0.0,
+      "end_s": 3.4583333333333335,
+      "duration_s": 3.4583333333333335,
+      "characters": [
+        "Courier"
+      ],
+      "framing": "Corpo inteiro a médio-aberto, em três quartos",
+      "observed": "Corpo à direita no início, cruza para a esquerda. Planta, painéis e piso situam a caminhada. Sombra extensa recebe os pés.",
+      "action": "Espera curta, partida, quatro apoios com cues, parada. Sorriso fixo e balanço contralateral visível.",
+      "camera": "Aproximação 3D oblíqua suavizada. O braço encosta na borda esquerda no fim.",
+      "lighting": "Recorte quente sobre fundo petróleo, sombras direcionais e realces especulares.",
+      "audio": "Quatro passos. Faixa abaixo do limiar até o primeiro passo. Sem voz no plano de origem.",
+      "intent": "Estabelecer espaço e deslocamento, com introdução tardia do objetivo.",
+      "source_parameters": {
+        "vertical_fov_degrees": 39,
+        "from_m": [
+          4.7,
+          2.9,
+          5.6
+        ],
+        "to_m": [
+          3.6,
+          2.55,
+          5.3
+        ]
+      },
+      "review_frames": [
+        0,
+        12,
+        18,
+        34,
+        50,
+        65,
+        67,
+        72,
+        82
+      ]
+    },
+    {
+      "id": "S02",
+      "start_frame": 83,
+      "end_frame_exclusive": 129,
+      "start_s": 3.4583333333333335,
+      "end_s": 5.375,
+      "duration_s": 1.9166666666666667,
+      "characters": [
+        "Courier"
+      ],
+      "framing": "Fechado de tronco e rosto com pacote em primeiro plano",
+      "observed": "A pergunta começa no quadro anterior. Pacote entra junto com o corte. Face muda de sorriso a preocupação. Cabeça inclina, braço avança até o pacote.",
+      "action": "Reação de rosto e alcance sucessivo. A legenda some em 123. Contato em 128 no código e justaposição visível.",
+      "camera": "Dolly 3D curto, fundo e bancada variam entre si. Altura quase constante.",
+      "lighting": "A sombra do cabelo marca a lateral da cabeça; realce quente no braço e no pacote.",
+      "audio": "Cue de percepção junto da troca de face. Cue de pega programado no último quadro do plano.",
+      "intent": "Unir pergunta e pista visual, aproximando para mostrar preparação e contato.",
+      "source_parameters": {
+        "vertical_fov_degrees": 42,
+        "from_m": [
+          -2.35,
+          2.42,
+          3.5
+        ],
+        "to_m": [
+          -1.7,
+          2.32,
+          3.1
+        ]
+      },
+      "review_frames": [
+        82,
+        83,
+        85,
+        86,
+        95,
+        101,
+        113,
+        122,
+        123,
+        127,
+        128
+      ]
+    },
+    {
+      "id": "S03",
+      "start_frame": 129,
+      "end_frame_exclusive": 240,
+      "start_s": 5.375,
+      "end_s": 10.0,
+      "duration_s": 4.625,
+      "characters": [
+        "Courier"
+      ],
+      "framing": "Médio frontal oblíquo com balcão à esquerda",
+      "observed": "Pacote sobe acima da bancada. O rosto muda para alegria e a segunda legenda aparece. O rosto chega à margem direita; ombro e cabelo tocam o recorte.",
+      "action": "Elevação, breve devolução do braço e sustentação. Cabeça vira gradualmente para a frente; sorriso mantém o mesmo decal.",
+      "camera": "Deslocamento lateral e ligeira aproximação 3D. O movimento suave persiste com pouca ação nova.",
+      "lighting": "Mesmo esquema quente/frio. Reflexo amplo no peito e sombra do cabelo no rosto.",
+      "audio": "Cauda do cue de pega. A faixa permanece abaixo do limiar depois de 5,534 s. Sem fala ou música no plano de origem.",
+      "intent": "Mostrar o resultado da pega, depois confirmar a recompensa emocional.",
+      "source_parameters": {
+        "vertical_fov_degrees": 43,
+        "from_m": [
+          2,
+          2.45,
+          4.7
+        ],
+        "to_m": [
+          0.75,
+          2.55,
+          4.35
+        ]
+      },
+      "review_frames": [
+        128,
+        129,
+        133,
+        151,
+        152,
+        167,
+        184,
+        192,
+        223,
+        224,
+        239
+      ]
+    }
+  ],
+  "events": [
+    {
+      "frame": 18,
+      "time_s": 0.75,
+      "kind": "audio",
+      "label": "passo",
+      "origin": "código e medição",
+      "threshold_onset_s": 0.750062,
+      "threshold_end_s": 0.794021
+    },
+    {
+      "frame": 34,
+      "time_s": 1.4166666666666667,
+      "kind": "audio",
+      "label": "passo",
+      "origin": "código e medição",
+      "threshold_onset_s": 1.416729,
+      "threshold_end_s": 1.462333
+    },
+    {
+      "frame": 50,
+      "time_s": 2.0833333333333335,
+      "kind": "audio",
+      "label": "passo",
+      "origin": "código e medição",
+      "threshold_onset_s": 2.083396,
+      "threshold_end_s": 2.128958
+    },
+    {
+      "frame": 65,
+      "time_s": 2.7083333333333335,
+      "kind": "audio",
+      "label": "passo",
+      "origin": "código e medição",
+      "threshold_onset_s": 2.708396,
+      "threshold_end_s": 2.752354
+    },
+    {
+      "frame": 82,
+      "time_s": 3.4166666666666665,
+      "kind": "caption_start",
+      "label": "Wo ist das Paket?",
+      "origin": "imagem e código",
+      "end_frame_exclusive": 123
+    },
+    {
+      "frame": 83,
+      "time_s": 3.4583333333333335,
+      "kind": "hard_cut",
+      "label": "Enquadrar rosto e pacote",
+      "origin": "imagem e código",
+      "gray_difference": 0.207009
+    },
+    {
+      "frame": 86,
+      "time_s": 3.5833333333333335,
+      "kind": "expression",
+      "label": "worry",
+      "origin": "imagem e código"
+    },
+    {
+      "frame": 86,
+      "time_s": 3.5833333333333335,
+      "kind": "audio",
+      "label": "percepção",
+      "origin": "código e medição",
+      "threshold_onset_s": 3.585104,
+      "threshold_end_s": 4.059354
+    },
+    {
+      "frame": 123,
+      "time_s": 5.125,
+      "kind": "caption_end",
+      "label": "Wo ist das Paket?",
+      "origin": "imagem e código"
+    },
+    {
+      "frame": 128,
+      "time_s": 5.333333333333333,
+      "kind": "contact",
+      "label": "Posse do pacote",
+      "origin": "posição no código e justaposição na imagem"
+    },
+    {
+      "frame": 128,
+      "time_s": 5.333333333333333,
+      "kind": "audio",
+      "label": "pega",
+      "origin": "código e medição",
+      "threshold_onset_s": 5.382604,
+      "threshold_end_s": 5.533708
+    },
+    {
+      "frame": 129,
+      "time_s": 5.375,
+      "kind": "hard_cut",
+      "label": "Abrir para mostrar a elevação",
+      "origin": "imagem e código",
+      "gray_difference": 0.2237
+    },
+    {
+      "frame": 152,
+      "time_s": 6.333333333333333,
+      "kind": "expression",
+      "label": "joy",
+      "origin": "imagem e código"
+    },
+    {
+      "frame": 152,
+      "time_s": 6.333333333333333,
+      "kind": "caption_start",
+      "label": "Da ist es ja!",
+      "origin": "imagem e código",
+      "end_frame_exclusive": 224
+    },
+    {
+      "frame": 224,
+      "time_s": 9.333333333333334,
+      "kind": "caption_end",
+      "label": "Da ist es ja!",
+      "origin": "imagem e código"
+    }
+  ]
+}

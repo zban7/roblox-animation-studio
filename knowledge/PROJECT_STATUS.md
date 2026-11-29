@@ -2,10 +2,12 @@
 
 A infraestrutura da Fase 03.3 foi validada em checkouts limpos na imagem Codex Cloud selecionada. A engine TypeScript e os perfis `LobbyProof`, `LobbyPreview` e `LobbyFinal` conservam a configuração validada. Blender prepara e exporta assets, Three.js e React Three Fiber executam a cena, e Remotion compõe a entrega. A autoria MCP fica disponível sob demanda em loopback. [Arquitetura](../docs/architecture-migration.md) · [Fase 03.3](PHASE_03.3_REPORT.md)
 
+A Fase 04 publicou o protocolo de análise e a auditoria do LobbyProof. A cobertura do controle inclui 240 quadros consecutivos e medições da faixa de áudio. As prioridades da engine e as 11 especificações são provisórias até a comparação externa. [Relatório da Fase 04](PHASE_04_REPORT.md)
+
 | Pendência | Classificação | Condição de conclusão |
 | --- | --- | --- |
-| Vídeos da Fase 04 e permissões | Bloqueante para análise e para as 11 skills personalizadas | Receber referências reais com origem e escopo de autorização e preencher o [inventário](../references/INVENTORY.csv). |
-| Chave de API ElevenLabs | Bloqueante para confirmar vozes e limites do workspace ou gerar narração. Permite iniciar análise local | Corrigir o valor seguro no Vault e repetir as consultas de leitura. |
+| Vídeos externos da Fase 04 e permissões | Bloqueante para análise comparativa e validação empírica das 11 especificações | Receber arquivos ou local acessível com origem e escopo de autorização. O [inventário](../references/INVENTORY.csv) já registra o controle interno INT-LOBBY-01. |
+| Geração de voz | Opcional para análise da Fase 04 | Preparar áudio fora do render no ambiente com acesso à API quando houver produção de voz autorizada e custo aprovado. |
 | Setup como padrão e cache durável no Codex Cloud | Não bloqueante para recuperação manual pelo checkout | Aprovar e publicar a configuração proposta, iniciar nova instância e confirmar o checkout, o bootstrap e a duração do cache. |
 | Equivalência com a baseline audiovisual legada | Não bloqueante para iniciar a Fase 04 | A validação da Fase 02 continua registrada com seus pré-requisitos e bloqueios. |
 | Windows/RTX, navegador do Remotion e OAuth MCP | Opcional para o fluxo Cloud validado | Verificar no host ou cliente correspondente quando esses caminhos forem usados. |

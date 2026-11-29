@@ -1,0 +1,11 @@
+# Padrão de localização alemã
+
+Idioma de produção `de-DE`. O LobbyProof contém “Wo ist das Paket?” e “Da ist es ja!”, pergunta direta e reação coloquial curta. A partícula `ja` dá ao alívio um caráter mais natural em contexto. A prova avalia leitura de legenda. A dicção e o ritmo de voz precisam de uma amostra gravada. [Ficha](../references/analysis/INT-LOBBY-01.md)
+
+1. Receba premissa, elenco, idade, relação, registro, duração por beat e pistas que precisam sobreviver à adaptação. Escreva o enunciado falável e a intenção, depois compare com o original por informação entregue. Exemplo para o piloto da catraca: “Wieso steht mein Name da drauf?” comunica surpresa contextual sem a construção formal de “Weshalb wurde mein Name darauf gedruckt?”.
+2. Fixe um tratamento por relação, como `du` entre colegas e `Sie` onde a distância social tiver função. Registre variantes de nomes, números, siglas, marcas ficcionais e pronúncia. Use referências da situação conhecida no público-alvo, como `U-Bahn` no contexto urbano apropriado. Substitua trocadilhos por uma pista que funcione na mesma imagem.
+3. Leitura em voz alta com falante nativo ou revisor qualificado. Marque pausas, palavras de acento, reações e segundos por trecho. Use 2–3 palavras por segundo como orçamento preliminar, com espaço adicional para compostos, tensão ou pausa cômica. Corte redundância antes de acelerar fala. Preserve registro nas improvisações.
+4. Derive legenda do texto efetivamente gravado. Comece com até 2 linhas e alvo de até 17 caracteres/s, revisão em 540 × 960, quebra por unidade sintática e margem conferida no player de destino. Preserve umlauts, `ß`, nomes e pontuação. Use cue de fala como âncora, e antecipe legenda deliberadamente só quando sua presença não revelar uma pista antes da hora.
+5. Entregue roteiro `de-DE`, glossário, intenção e duração por fala, revisão de pronúncia, legenda temporizada e mapa palavra → beat. Confira a voz com a versão de áudio autorizada quando estiver disponível. Se houver alteração de fala, revise legenda, gesto e os offsets afetados.
+
+A prova local pode usar leitura própria autorizada ou fixture sem voz. A geração ElevenLabs roda fora do render, em ambiente com acesso válido e custo aprovado. [Contrato de mídia](SOUND_DESIGN_STANDARD.md)

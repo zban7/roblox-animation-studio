@@ -24,6 +24,10 @@ O [Blender MCP](knowledge/BLENDER_MCP_INTEGRATION.md) é opcional para autoria. 
 
 Ao iniciar uma sessão Codex Cloud, aplique a skill `studio-cloud-init` e execute `bash scripts/cloud/bootstrap.sh --mcp` no checkout. Use `bash scripts/cloud/run.sh` para comandos que dependam dos binários restaurados. O Blender MCP inicia somente sob demanda. A restauração padrão usa Blender 4.3.2 e a baseline legada 5.2.5 é opcional. Consulte [Persistência do ambiente](knowledge/ENVIRONMENT_PERSISTENCE.md).
 
+## Análise audiovisual
+
+A Fase 04 tem um controle interno analisado e aguarda as referências externas autorizadas. Use o [inventário e o protocolo de coleta](references/README.md), mantenha insumos privados e suas extrações no armazenamento autorizado e registre cobertura, PTS, fatos e hipóteses por ID. Os [padrões de produção e especificações](knowledge/PHASE_04_REPORT.md) começam com evidência do LobbyProof. Valide as propostas com referências externas antes de generalizar e use a [rubrica](knowledge/PRODUCTION_ROADMAP.md) para episódios.
+
 ## Persistência no GitHub
 
 Ao concluir qualquer implementação, correção, atualização, integração, skill ou melhoria relevante, revise as alterações, execute os testes aplicáveis, atualize a documentação, faça commit e publique na branch `studio-development`. Confirme que o hash remoto obtido com `git ls-remote origin refs/heads/studio-development` corresponde ao commit local de `git rev-parse HEAD`. Nunca deixe progresso importante exclusivamente no ambiente temporário. Nunca publique credenciais, segredos ou arquivos privados.

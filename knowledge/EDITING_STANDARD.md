@@ -1,0 +1,13 @@
+# Padrão de edição
+
+A timeline usa limites inclusivo/exclusivo e uma composição 30 FPS nos formatos novos. Em análise de fonte, preserve PTS e taxa real. Na produção, converta a partir da mesma origem uma vez e confira colisões de eventos após arredondar. No INT-LOBBY-01 f82–86, a legenda precede a pista por 1 frame e a reação chega 3 frames depois do corte. A pega em f128 precede o corte por 1 frame e seu onset medido ocorre já no plano seguinte. [Timeline](../references/analysis/INT-LOBBY-01.timeline.json)
+
+| Técnica | Verificação | Implementação proposta |
+| --- | --- | --- |
+| Corte seco, jump e match | Examine f−1/f, identifique continuidade de pose, direção e referência espacial. Um salto de tempo e um raccord de forma são rótulos independentes. | `Sequence` para troca de cena ou câmera por ID dentro da cena. No match de ação, guarde marcador de fase que alinha poses, direção e objeto. |
+| Punch-in, freeze, speed ramp | Compare escala de arte e interface, quadros iguais, fluxo e andamento do som. Procure motion blur, poses intermediárias ou duplicação por taxa. | Crop com origem e safe area. Use mapa determinístico de frame fonte para freeze e ramp, com região monotônica e política explícita para áudio. |
+| Transição, flash e shake | Observe ambos os planos em quadros consecutivos, duração e resposta do fundo. Distinguir tremor com parallax de transformação global. | Remotion compõe sobreposições, flash e shake de tela com envelope e seed. R3F assume efeitos com profundidade, oclusão, sombras ou parallax. |
+| Partículas, memes e gráficos | Registre início, ápice, saída, camada, ancoragem e leitura em celular. | Partícula de mundo precomputada ou paramétrica por frame; gráfico e meme original/licenciado ficam em camada 2D. Legenda fica acima do efeito de tela se a fala deve permanecer legível. |
+| Legenda e pausa | Registre entrada, saída, palavras, ação encoberta e contraste. Compare limites de frase e pausas antes de medir ritmo. | Reuse frases do plano de áudio onde houver voz. Dê posição alternativa quando a bancada ou as mãos competirem com texto, como em INT-LOBBY-01 f83–122. |
+
+Para cada preset registre duração, intensidade, seed, ordem de composição, imagem de referência, evento disparador e teste de seek. Faça uma prova com dois eventos no mesmo quadro em camadas diferentes e verifique os três quadros da fronteira. Meça mediana e variação dos planos, intervalo entre estímulo e payoff e tempo de exposição efetiva de pistas. Compare com a montagem original sem o efeito e veja a versão de celular com som e no mudo. [Avaliador atual](../studio/src/timeline.ts)

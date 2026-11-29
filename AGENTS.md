@@ -15,3 +15,5 @@ Migre em etapas com critérios de aceite. Reaproveite algoritmos, estruturas de 
 A Fase 03 estabelece a fundação TypeScript e a composição de referência. A [baseline audiovisual original](knowledge/BASELINE_REPORT.md) permanece pendente por limitações do ambiente e é necessária para validar equivalência completa. Essa pendência permite avançar com o recorte inicial da nova engine. Consulte o [plano de migração](docs/architecture-migration.md) e o [relatório da Fase 03](knowledge/PHASE_03_REPORT.md).
 
 A engine TypeScript vive em `studio/`. Use `npm ci`, `npm run typecheck`, `npm test` e `npm run dev`. A skill em `.agents/skills/nocodehack-roblox/` orienta a migração a partir dos guias originais.
+
+Para produzir em 30 FPS, use os perfis `LobbyPreview` (540 × 960) e `LobbyFinal` (1080 × 1920). `LobbyProof` continua em 24 FPS para comparação. Confira os comandos, o fallback por software e a validação de mídia na [configuração de render](knowledge/RENDER_CONFIGURATION.md). Antes de trocar versões, consulte o [relatório da toolchain](knowledge/TOOLCHAIN_REPORT.md) e a [compatibilidade de dependências](knowledge/DEPENDENCY_COMPATIBILITY.md).

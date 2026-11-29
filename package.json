@@ -11,10 +11,15 @@
     "preview": "npm run dev",
     "typecheck": "tsc --noEmit",
     "test": "node --test studio/src/*.test.ts",
-    "assets": "blender -b -t 2 --python-exit-code 1 --python studio/tools/export_assets.py && bash studio/tools/prepare_audio.sh",
+    "assets": "npm run assets:models && npm run assets:audio",
     "still": "remotion still studio/src/index.ts LobbyProof",
     "render": "remotion render studio/src/index.ts LobbyProof studio/out/lobby-proof.mp4",
-    "plan": "node studio/tools/legacy-plan.ts"
+    "plan": "node studio/tools/legacy-plan.ts",
+    "render:preview": "remotion render studio/src/index.ts LobbyPreview studio/out/lobby-preview.mp4 --crf=23 --color-space=bt709",
+    "render:final": "remotion render studio/src/index.ts LobbyFinal studio/out/lobby-final.mp4 --crf=16 --image-format=png --color-space=bt709",
+    "media:check": "node studio/tools/check-media.ts",
+    "assets:models": "blender -b -t 2 --python-exit-code 1 --python studio/tools/export_assets.py",
+    "assets:audio": "node studio/tools/prepare-audio.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

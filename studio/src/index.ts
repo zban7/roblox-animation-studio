@@ -1,13 +1,8 @@
-import {createElement} from 'react';
+import {createElement, Fragment} from 'react';
 import {Composition, registerRoot} from 'remotion';
-import {demo} from './demo.ts';
+import {renderProfiles} from './render-profiles.ts';
 import {Proof} from './Proof.tsx';
 
-registerRoot(() => createElement(Composition, {
-  id: 'LobbyProof',
-  component: Proof,
-  width: 1080,
-  height: 1920,
-  fps: demo.fps,
-  durationInFrames: demo.duration,
-}));
+registerRoot(() => createElement(Fragment, null, renderProfiles.map(profile =>
+  createElement(Composition, {...profile, key: profile.id, component: Proof})
+)));

@@ -6,6 +6,7 @@ import {createCharacterSampler} from './animation.ts';
 import {models} from './assets.ts';
 import {demo} from './demo.ts';
 import {adaptLegacyStory, legacyFrame, toThreePosition} from './legacy.ts';
+import {productionDemo, renderProfiles} from './render-profiles.ts';
 import {evaluate, timelineSchema} from './timeline.ts';
 
 test('legacy fmt_skit resolves cast, default FPS, timing and unsupported fields', async () => {
@@ -113,4 +114,21 @@ test('registered GLBs load with room geometry, legacy rig clips and grip', async
     if (node.userData.expression) visibleExpressions.push(node.userData.expression);
   });
   assert.deepEqual(visibleExpressions, ['worry']);
+});
+
+test('production profiles use 30 fps with frame-aligned cuts, captions and grip', () => {
+  const [baseline, preview, final] = renderProfiles;
+  assert.equal(baseline.fps, 24);
+  assert.equal(baseline.durationInFrames, 240);
+  assert.deepEqual([preview.width, preview.height, final.width, final.height], [540, 960, 1080, 1920]);
+  assert.equal(preview.fps, 30);
+  assert.equal(final.fps, preview.fps);
+  assert.equal(final.durationInFrames, 300);
+  assert.deepEqual(productionDemo.shots.map(shot => shot.frame), [0, 104, 161]);
+  assert.equal(evaluate(productionDemo, 159).holding, false);
+  const grip = evaluate(productionDemo, 160);
+  assert.equal(grip.holding, true);
+  assert.equal(grip.seconds, evaluate(demo, 128).seconds);
+  assert.equal(productionDemo.sounds.find(sound => sound.cue === 'pick')?.frame, 160);
+  assert.equal(evaluate(productionDemo, 190).caption, evaluate(demo, 152).caption);
 });

@@ -28,3 +28,5 @@ A integração de mídia agora pode selecionar generateContent explicitamente. A
 O caminho nativo MP4 inline funcionou com 3.5 Flash Lite na prova sintética e foi documentado. O VIDEO_06 continua fora desta rodada. As provas combinadas em mídia real e a fase 04.1.1 seguem abertas. [Prova visual e medição acústica](PHASE_04.1.1_INLINE_VIDEO.md)
 
 A prova operacional de áudio e vídeo do VIDEO_06 foi concluída com Flash Lite Free via inline. A 8 FPS padrão houve maior cobertura narrativa que nas duas saídas a 24 FPS. Modelo multimodal local e generalização continuam pendentes. [Calibração por dimensão](PHASE_04.1.1_CALIBRATION.md)
+
+A Fase 04.1.2 está em andamento. O método híbrido recuperou os três cortes omitidos em VIDEO_06 e foi aplicado localmente em provas delimitadas de VIDEO_10 e VIDEO_13. A triagem local de 9/20/30 s foi medida em VIDEO_06. A comparação semântica em janelas mais longas e a prova do WeMM seguem pendentes. O instalador WSL/Ubuntu solicitou reinicialização. [Calibração híbrida](PHASE_04.1.2_HYBRID.md) · [Primeiras evidências](STUDIO_DNA_EVIDENCE.md)

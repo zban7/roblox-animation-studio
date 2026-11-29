@@ -19,6 +19,8 @@ Registre acessos de análise local, envio a cada provedor e publicação separad
 
 ## Cobertura das referências
 
+As [evidências iniciais](STUDIO_DNA_EVIDENCE.md) registram técnicas e antipadrões localizados da Fase 04.1.2, com propostas e critérios de validação para a engine.
+
 O [pipeline existente](MULTIMODAL_ANALYSIS_PIPELINE.md) fornece a espinha dorsal. Para cobertura integral após calibração, registre análise global, janelas detalhadas cobrindo a timeline, áudio independente, medições locais e validação cruzada. Distinga o que cada método cobriu, incluindo intervalos faltantes, PTS da fonte, frequência solicitada ao provedor e o que foi efetivamente verificável. Priorize ações rápidas, mudanças de plano, diálogo e efeitos sincronizados. Reuse o cache e os checkpoints e trabalhe com a cota restante do projeto.
 
 Na 04.1.2, compare 9, 20 e 30 s a 24 FPS solicitados com conteúdo, modelo, resolução e prompt controlados. Use janelas aninhadas com as mesmas âncoras e replique em trechos de complexidade distinta. O CLI vigente aceita 5–15 s na passagem visual. Habilitar 20/30 s exige mudança delimitada e testada naquela fase. Meça omissões, falsos positivos, erro de PTS, cobertura, qualidade das observações, latência, tokens e requisições por minuto de fonte. Registre eficiência e precisão separadamente. Depois compare Hydrogen, Gemini 3.8 Flash, Gemini 3.6 Flash e variantes Lite disponíveis. Valide cada modelo por modalidade e tarefa antes de lhe delegar provas críticas.

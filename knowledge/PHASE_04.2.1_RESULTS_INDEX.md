@@ -10,6 +10,8 @@ Os perfis abaixo incluem as 12 passagens de cada piloto e a timeline dos segment
 
 [Relatório comparativo e matriz de cobertura](PHASE_04.2.1_PILOT_REPORT.md) · [Prova de visão local](PHASE_04.2.1_LOCAL_VISION.md) · [Evidence Registry](STUDIO_DNA_EVIDENCE.md) · [Fila do HPE](HPE_EVOLUTION_BACKLOG.md)
 
+[Revisão de aceite semântico e microsegmentos](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md) · [Critérios de produção em Remotion e Three.js](STUDIO_DNA_ACCEPTANCE_FIXTURES.md)
+
 ## Inventário de referência
 
 A tabela resume as cópias do acervo organizado. A cadência média e a duração da faixa visual vêm do ffprobe. Os 14 IDs fora do piloto receberam conferência de inventário e leitura de pacotes.

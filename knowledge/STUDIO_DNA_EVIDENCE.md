@@ -28,3 +28,16 @@ Registro v1, revisão técnica em 30/11/2026. As versões, os comprovantes priva
 | EV-0421-V01 | 01/04/05/06/09 · Contexto, atuação, composição e VFX | Comparação de visão local em 88 quadros únicos representados nas folhas de 18 inferências. Elevar o orçamento visual recuperou parte de um efeito em VIDEO_06 e texto em VIDEO_13. A tela tripla e a variação do gráfico de dinheiro seguiram omitidas. Aceite semântico em aberto. | Comparar entrada temporal e recorte localizado com as mesmas âncoras antes de adotar a visão como revisão fina. Manter PTS e modalidade rastreáveis. [Prova visual](PHASE_04.2.1_LOCAL_VISION.md) |
 
 [Perfis agregados, matriz e candidatos do piloto](PHASE_04.2.1_PILOT_REPORT.md)
+
+## Revisão de aceite semântico
+
+| Evidência | Passagem e dimensão | Estado e aplicação |
+| --- | --- | --- |
+| EV-0421-S06-01 / S06-02 | 04/05/09 · Preparação e expansão luminosa | Aumento da área quase branca confirmado nos quadros centrais dos dois gestos. As âncoras históricas sustentam a relação entre reação e efeito. Centro de emissão, dissipação precisa e fonte acústica em revisão. EX-0421-01. |
+| EV-0421-S06-03 / S06-04 | 03/06/07/09/11 · Composição e continuidade | A leitura das divisões de imagem confirma três faixas e a fronteira de saída. O pico fotométrico no movimento seguinte excede a saída e refuta a regra de contar picos como cortes na âncora. EX-0421-02 e AP-0421-01. |
+| EV-0421-S10-01 / S10-02 | 04/05/06/08/09/11 · Boca, texto e movimento | Variação de boca e legenda tem aceite histórico. Medidas novas confirmam alterações de imagem e deixam em aberto o lip-sync e a atribuição de câmera ou atuação na janela rápida. EX-0421-03, CAP-0421-02. |
+| EV-0421-S10-M | 03/08/09/11 · Microsegmentos | Retorno fotométrico confirmado em S045, S047 e S057. As classes editoriais continuam abertas. Os sete demais segmentos exigem revisão de continuidade e composição. AP-0421-01. |
+| EV-0421-S13-01 | 04/05/06/09/11 · Hold e escala | Mudança de escala aparente confirmada com registro espacial entre quadros. Pose quase fixa e mudança de texto e dinheiro permanecem sustentadas pela âncora histórica. Intenção e mecanismo de câmera inconclusivos. AP-0421-02, CAP-0421-02. |
+| EV-0421-SA06 / SA10 / SA13 | 10/11 · Áudio por PTS | Ataques do WAV integral medidos separadamente de imagem. Fonte, sincronismo perceptivo e interpretação musical inconclusivos até escuta local. AP-0421-03. |
+
+[PTS, recortes, confiança e estados](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md) · [Fixtures de aceite](STUDIO_DNA_ACCEPTANCE_FIXTURES.md)

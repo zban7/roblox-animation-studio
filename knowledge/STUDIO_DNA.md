@@ -31,6 +31,8 @@ Ao revisar divergências, retenha o acontecimento, o intervalo e os resultados c
 
 Na Fase 04.2.1, o kit offline comprovou o preparo integral dos três pilotos, incluindo áudio independente, checkpoints por cena e exportação de quadros nativos. Registre a execução técnica e o aceite por passagem com os próprios níveis de evidência. Use os casos contrários do piloto antes de generalizar movimento, expressividade ou sincronização por onset. A promoção dos candidatos ao Studio DNA exige confirmação de conteúdo nas lacunas registradas. [Relatório do piloto](PHASE_04.2.1_PILOT_REPORT.md) · [Fila do HPE](HPE_EVOLUTION_BACKLOG.md)
 
+A revisão de aceite validou duas divisões horizontais no VIDEO_06, três retornos fotométricos de um quadro no VIDEO_10 e mudança de escala aparente durante o hold do VIDEO_13. Os exemplos reutilizáveis formalizam testes de continuidade, atuação e composição em Remotion e Three.js. O aceite do lip-sync, da origem de sons e da mecânica de câmera segue dependente de revisão local. [Revisão de aceite](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md) · [Fixtures de aceite](STUDIO_DNA_ACCEPTANCE_FIXTURES.md)
+
 ## Aprendizado após a produção
 
 Compare a intenção de direção com o render, marque erros por versão, reteste o conserto e decida se o aprendizado deve virar padrão, teste ou anotação contextual. A engine deve oferecer capacidades verificáveis em Blender, Three.js/R3F e Remotion, com reprodução determinística e revisão humana nos pontos subjetivos. O [roadmap](PRODUCTION_ROADMAP.md) governa a criação dos registros definitivos, skills e episódios.

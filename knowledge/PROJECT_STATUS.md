@@ -26,3 +26,7 @@ A fila remota preserva checkpoints, reconciliação e proteção de cotas. A pro
 O WeMM foi validado no Ubuntu 24.04 com CUDA Toolkit 13.5 e RTX 5060. A passagem audiovisual CUDA de 16 quadros pareou três cortes do recorte de 9 s. A retomada confirmou o ambiente e mediu 16/32/64 quadros na CPU. A GPU estava com pouca VRAM livre. O WeMM continua complementar e o HPE sustenta a revisão por PTS. [Prova CUDA](PHASE_04.1.2_WEMM.md) · [Densidade temporal](PHASE_04.1.2_TEMPORAL_PERCEPTION.md) · [Retomada local](PHASE_04.1.2_FINALIZATION.md#wemm-em-cpu-no-wsl)
 
 O HPE tem comparação quantitativa em VIDEO_06 e provas de transferência delimitadas em VIDEO_10 e VIDEO_13. A retomada verificou os 29 testes do código publicado e documentou a calibração complementar. A 04.2 começa pela conciliação privada dos 17 IDs, versões e escopos. O protocolo de 12 passagens já vincula o estudo aos contratos de evidência. [Retomada local](PHASE_04.1.2_FINALIZATION.md) · [Protocolo](REFERENCE_STUDY_PROTOCOL.md) · [Roadmap](PRODUCTION_ROADMAP.md)
+
+## Fase 04.2.1 — pausa solicitada
+
+A preparação do estudo piloto encontrou os 17 IDs nas fichas do Drive e seus nomes no acervo local. A cópia local na pasta de referências atribuída a VIDEO_04 tem o mesmo SHA-256 de VIDEO_03. Uma cópia alternativa de VIDEO_04 tem o tamanho informado pelo Drive e aguarda confirmação de identidade. O piloto ainda aguarda a primeira execução integral do HPE em VIDEO_06. Os recortes já validados na Fase 04.1.2 continuam registrados para reaproveitamento. [Checkpoint da sessão](SESSION_CHECKPOINT.md)

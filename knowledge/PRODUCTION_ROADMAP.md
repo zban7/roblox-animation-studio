@@ -21,6 +21,28 @@
 
 Prepare a 04.2 com um manifesto privado por referência, vinculado a hash e permissão. Use o HPE offline para mapear a timeline e priorizar janelas. Revise a fonte nos cortes, movimentos breves e transições. Verifique a transferência em cenas de complexidade distinta e registre cobertura e lacunas antes de promover técnicas. [Relatório HPE](PHASE_04.1.2_HPE.md)
 
+Use o [protocolo de 12 passagens](REFERENCE_STUDY_PROTOCOL.md) para registrar as entregas visuais da 04.2. Preserve as leituras iniciais de narrativa e som para aprofundamento na 04.3.
+
+## Arquitetura planejada do estúdio
+
+Os módulos integram os contratos e runtimes do estúdio. Blender prepara assets e rigs, Three.js e React Three Fiber executam a animação, e Remotion compõe o episódio final. O plano de produção versionado usa um relógio por frame, enquanto os registros de análise preservam o PTS da fonte. A passagem de evidência para direção ou execução ocorre por cues e capacidades revisados, com autoria, critérios e versão rastreáveis.
+
+| Módulo | Responsabilidade e integração prevista |
+| --- | --- |
+| Studio DNA | Mantém evidências, técnicas, antipadrões, capacidades e aprendizado entre versões. Fornece critérios e origem para as decisões dos módulos. |
+| Hybrid Perception Engine | Entrega medidas e candidatos locais por PTS para revisão e registro no Studio DNA. Usa o CLI multimodal existente. |
+| Animation Intelligence Engine | Converte intenção e cues aprovados em poses, deslocamentos, atuação facial e contatos executáveis no Three.js/R3F com rigs preparados no Blender. |
+| Visual Effects Engine | Converte cues de efeito em emissores e componentes 3D determinísticos ou overlays de composição, com ponto de origem e duração. |
+| Cinematic Camera Engine | Planeja vistas, enquadramento, lentes, trilhas e continuidade para as câmeras da cena e os cortes da composição. |
+| Sound Intelligence Engine | Planeja cues e mix, com fonte, sincronismo, níveis e alinhamentos. Entrega mídias preparadas para a composição Remotion. |
+| Environment Intelligence Engine | Planeja layout, materiais, luz, colisões e pontos de interesse com assets Blender e parâmetros de runtime da cena. |
+| Storytelling Intelligence Engine | Estrutura intenção, beats, viradas, pistas e resolução em um plano de episódio original referenciado às evidências. |
+| Editing Intelligence Engine | Converte beats e ações em montagem, legendas e transições, com cues de áudio e imagem no Remotion. |
+| Quality Control Engine | Aplica verificações de assets, timeline, legibilidade, continuidade, mix e arquivo final. Registra aceites, regressões e pontos de revisão humana. |
+| Production Orchestrator | Resolve dependências e versões do plano, acompanha autoria, render e validação, e vincula checkpoints e resultados ao episódio. |
+
+O desenho detalhado, as interfaces e os critérios das engines de produção serão derivados do estudo das 17 referências, da comparação de casos contrários e das fixtures. Esta fase registra suas responsabilidades planejadas.
+
 ## Fixtures e roteiro de produção
 
 | Ordem | Entrega | Verificação de saída |

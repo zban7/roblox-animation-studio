@@ -2,6 +2,8 @@
 
 Registro v1, revisão Codex em 29/11/2026. Intervalos semiabertos, em segundos da fonte. As versões SHA-256, autorizações e os apontadores aos quadros, medições e relatórios privados ficam no armazenamento autorizado. Confiança alta descreve elementos visíveis no recorte. A aplicabilidade à engine e os critérios de aceitação são propostas para protótipos.
 
+Para os novos estudos, mantenha IDs e intervalos e registre os vínculos por dimensão e passagem no [protocolo de 12 passagens](REFERENCE_STUDY_PROTOCOL.md). As observações v1 conservam seu escopo de calibração.
+
 | Evidência | Referência e método | Observação, confiança e limites | Aplicação proposta e critério de validação |
 | --- | --- | --- | --- |
 | EV-06-001 · Técnica · validada no recorte | VIDEO_06 [16,600;17,400) e [19,400;19,967), 30 FPS. Quadros consecutivos PTS, comparação com Hydrogen manual e Flash Lite 8 FPS. | Fato, alta: o avatar muda expressão e inclina a cabeça antes da expansão da nuvem branca. A ação é legível e a origem visual do efeito é consistente. A curva de rig e o início acústico exato são indeterminados. | Blender prepara controles faciais. R3F agenda antecipação, ação, emissão e dissipação em quadros determinísticos. O teste exige sequência ordenada, emissão ligada ao ponto de origem e revisão visual dos dois momentos. |

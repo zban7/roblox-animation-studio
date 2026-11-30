@@ -19,6 +19,8 @@ Registre acessos de análise local, envio a cada provedor e publicação separad
 
 ## Cobertura das referências
 
+O [protocolo de estudo em 12 passagens](REFERENCE_STUDY_PROTOCOL.md) usa os contratos acima. Registre cobertura e lacunas por passagem no Reference DNA. Vincule novos itens do Evidence Registry à passagem e à dimensão da observação. Uma evidência pode sustentar várias passagens mantendo o mesmo ID.
+
 As [evidências iniciais](STUDIO_DNA_EVIDENCE.md) registram técnicas e antipadrões localizados da Fase 04.1.2, com propostas e critérios de validação para a engine.
 
 O [pipeline existente](MULTIMODAL_ANALYSIS_PIPELINE.md) fornece a espinha dorsal. Para cobertura integral após calibração, registre análise global, janelas detalhadas cobrindo a timeline, áudio independente, medições locais e validação cruzada. Distinga o que cada método cobriu, incluindo intervalos faltantes, PTS da fonte, frequência solicitada ao provedor e o que foi efetivamente verificável. Priorize ações rápidas, mudanças de plano, diálogo e efeitos sincronizados. Reuse o cache e os checkpoints e trabalhe com a cota restante do projeto.

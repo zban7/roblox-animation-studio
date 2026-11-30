@@ -41,10 +41,12 @@ A iniciativa de alta autonomia integra o mapa mestre, agentes personalizados do 
 - [Mapa mestre do STUDIO DNA](STUDIO_DNA_MASTER_MAP.md): módulos, dependências, fluxo de evidências e produção.
 - [Integração ChatGPT–Codex](CODEX_CHATGPT_INTEGRATION.md): topologia local-first, política de permissões, instalação e smoke tests.
 - Agentes personalizados em `../.codex/agents/`: explorador, analista de referências, engenheiro de animação, revisor de áudio, revisor de qualidade e curador de conhecimento.
-- Bridge MCP STDIO: arquitetura documentada, mas código ainda não implementado. A implementação deverá ser testada no Windows antes de qualquer instalação no ChatGPT Desktop.
+- Bridge MCP STDIO: schemas do Codex App Server 0.167.0 analisados; scaffolding do plugin local, launcher, setup e smoke test preparados. O runtime server.py e os testes ainda precisam ser implementados e validados no Windows.
 
-**Estado de ativação:** mapa e agentes foram preparados em branch de trabalho. A ponte MCP ainda não existe como código; não configurar o ChatGPT Desktop até sua implementação e validação. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
+**Estado de ativação:** mapa, seis agentes e scaffolding do plugin estão em branch de trabalho. O runtime MCP ainda está pendente; não registrar/instalar o plugin nem executar setup até a implementação e os testes locais. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
 
 A fila `references/multimodal/queue.py` permanece exclusiva para pedidos multimodais, quotas, circuitos e reconciliação. O registro local do bridge guarda somente metadados de sessões Codex. Mídia, WAVs, manifests, transcrições, caches e checkpoints permanecem privados e fora do Git.
+
+A compatibilidade do App Server está em CODEX_APP_SERVER_0.167.0_COMPATIBILITY.md; a tarefa de implementação local está em CODEX_BRIDGE_IMPLEMENTATION_TASK.md.
 
 A Fase 04.2.1 continua aberta; esta iniciativa não altera o aceite semântico nem autoriza a análise das outras 14 referências.

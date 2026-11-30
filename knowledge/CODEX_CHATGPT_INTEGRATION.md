@@ -1,144 +1,106 @@
-# STUDIO DNA · Integração ChatGPT ↔ Codex
+# STUDIO DNA - Integração ChatGPT e Codex
 
-> Arquitetura de integração local-first. Estado: desenho técnico e critérios de aceitação publicados; o servidor bridge ainda não foi implementado.
+Estado: schemas do Codex App Server 0.167.0 analisados; scaffolding do plugin local preparado; runtime MCP ainda pendente de implementação e validação.
 
-## 1. Objetivo
+## Objetivo
 
-Permitir que o ChatGPT atue como diretor e revisor do STUDIO DNA e que o Codex execute tarefas no checkout Windows, com sessões retomáveis, subagentes especializados e limites de segurança explícitos.
+ChatGPT atua como diretor e revisor; Codex executa tarefas no checkout Windows, com sessões retomáveis, subagentes e limites de segurança explícitos. A integração não duplica HPE, fila de inferência, caches ou checkpoints.
 
-A integração deve preservar a arquitetura existente e não duplicar o HPE, a fila de inferência, os caches ou os checkpoints.
+## Decisões técnicas
 
-## 2. Fatos de produto e decisão técnica
+- Codex CLI local reportado: 0.167.0.
+- Codex App Server usa JSON-RPC por STDIO: codex app-server --listen stdio://.
+- O ZIP do operador contém 322 schemas. Os payloads initialize, thread/start, turn/start e thread/resume, além das respostas de aprovação, foram validados contra os schemas da versão 0.167.0.
+- ChatGPT Desktop pode carregar plugins de marketplace local do repositório. O plugin fica em plugins/studio-dna-bridge; o marketplace em .agents/plugins/marketplace.json.
+- ChatGPT web não consegue iniciar processos no Windows. A ponte local é usada no ChatGPT Desktop.
+- Não é necessário publicar plugin público, criar endpoint HTTPS, usar túnel ou expor o App Server na rede.
+- Agentes Codex ficam em .codex/agents/*.toml e herdam sandbox/aprovações do agente pai.
 
-- O **Codex App Server** é a interface recomendada para uma integração profunda com sessões, histórico, aprovações e eventos do agente. Para automação de jobs e CI, a documentação recomenda o Codex SDK em vez do App Server.
-- O transporte padrão do App Server é **STDIO**. O transporte WebSocket é documentado como experimental e não suportado; não será usado nesta primeira versão.
-- O ChatGPT Desktop documenta a adição de servidores MCP locais via **Settings → MCP servers → Add server**, selecionando STDIO ou Streamable HTTP.
-- O ChatGPT web não lê os arquivos locais de configuração do Codex e não expõe o menu de comandos local. Portanto, a ponte local deve ser usada a partir do ChatGPT Desktop com suporte MCP habilitado, não desta sessão web.
-- Agentes personalizados do Codex podem ser definidos em `.codex/agents/*.toml`. Eles herdam permissões e sandbox do agente pai; instruções do agente não podem ampliar permissões.
+Documentação:
+- https://developers.openai.com/codex/app-server
+- https://developers.openai.com/codex/sandboxing
+- https://developers.openai.com/plugins/build/plugins
+- https://agent-plugins.org/schemas/1.0.0/mcp.schema.json
+- https://modelcontextprotocol.io/specification/2026-07-28/server/discover
 
-Documentação oficial consultada em 30/11/2026:
-- [Codex App Server](https://learn.chatgpt.com/docs/app-server)
-- [Codex subagents e agentes personalizados](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-- [MCP no ChatGPT e Codex](https://learn.chatgpt.com/docs/extend/mcp)
-- [Visão geral da arquitetura App Server](https://openai.com/index/unlocking-the-codex-harness/)
+## Topologia
 
-## 3. Topologia escolhida
-
-```mermaid
+~~~mermaid
 flowchart LR
     U[Operador] --> C[ChatGPT Desktop]
-    C <-->|MCP STDIO local| B[Studio DNA Bridge]
-    B <-->|JSON-RPC STDIO| A[Codex App Server]
+    C <-->|MCP local STDIO| P[Plugin STUDIO DNA]
+    P --> L[launcher.py]
+    L --> B[Studio DNA Bridge]
+    B <-->|JSON-RPC STDIO| A[Codex App Server 0.167.0]
     A --> M[Codex principal]
     M --> S[Subagentes .codex/agents]
-    M --> W[Checkout Windows autorizado]
-    W --> G[Git e ferramentas locais]
+    M --> W[Checkout Windows]
+    W --> G[Git, testes e ferramentas locais]
     M --> R[Relatórios e resultados]
     R --> B
     B --> C
-    K[(Registro local de sessões)] --- B
-    D[(Mídia, caches e checkpoints privados)] -. acesso não incluído no bridge inicial .-> W
-```
+~~~
 
-**Não há servidor TCP, WebSocket público, túnel, Cloudflare Tunnel, ngrok ou porta exposta.** O ChatGPT Desktop inicia o bridge como processo local STDIO. O bridge inicia `codex app-server --listen stdio://` como processo filho.
+O launcher lê o arquivo local %LOCALAPPDATA%\StudioDNA\bridge.json e carrega integrations/studio-dna-mcp/server.py. O servidor inicia o Codex App Server como processo filho. Não há TCP, WebSocket, túnel ou porta exposta. O bridge não oferece ferramenta MCP de shell arbitrário.
 
-O bridge não oferece ferramenta de shell arbitrário. Não usa `thread/shellCommand`, que a documentação do App Server descreve como execução fora do sandbox e com acesso completo.
+## Ferramentas MCP planejadas
 
-## 4. Ferramentas MCP planejadas
+| Ferramenta | Função |
+| --- | --- |
+| studio_status | Raiz, branch, HEAD, estado Git e versão Codex |
+| codex_start_task | Criar thread e iniciar tarefa; read-only ou workspace-write |
+| codex_continue_task | Retomar thread e iniciar novo turno |
+| codex_task_status | Status, última mensagem, eventos e aprovações |
+| codex_list_tasks | Listar sessões indexadas |
+| codex_interrupt_task | Interromper último turno |
+| codex_pending_approvals | Listar aprovações/pedidos pendentes |
+| codex_resolve_approval | Aprovar uma vez, negar ou cancelar |
+| codex_answer_user_input | Responder pedido de entrada |
 
-| Ferramenta | Função | Efeito |
-| --- | --- | --- |
-| `studio_status` | Verificar raiz, branch, HEAD, status Git e disponibilidade do Codex CLI | Somente leitura |
-| `codex_start_task` | Criar uma sessão Codex no repositório e iniciar uma tarefa | Execução no sandbox |
-| `codex_task_status` | Ler estado e últimas mensagens de uma sessão iniciada pelo bridge | Somente leitura |
-| `codex_continue_task` | Retomar uma sessão do bridge e enviar nova instrução | Execução no sandbox |
-| `codex_list_tasks` | Listar IDs e metadados de sessões criadas pelo bridge | Somente leitura |
+SQLite fora do checkout guarda apenas IDs, rótulos genéricos, timestamps, último turno e status. Não grava prompts, transcrições, mídia ou segredos.
 
-O bridge guarda somente ID da sessão, rótulo, timestamps, último turno e status em SQLite fora do checkout. Não grava prompts, mídia, transcrições ou segredos no banco próprio. O histórico da conversa continua sob a persistência normal do Codex.
+## Sandbox e autonomia
 
-## 5. Política de execução
+- read-only: inspeção sem escrita.
+- workspace-write: escrita limitada à raiz configurada do repositório.
+- networkAccess false em ambos os modos.
+- approvalPolicy on-request e reviewer user.
+- initialize com experimentalApi true e requiredHumanApproval true.
+- Pedidos de comando/alteração de arquivo aguardam decisão humana de uma vez.
+- Permissões adicionais de filesystem/rede são negadas; o bridge não pode ampliar permissões.
+- Ambiente do processo filho filtrado; não herdar variáveis arbitrárias de API keys/tokens.
+- Não fazer commit, push, merge, reset, clean, instalar, atualizar, excluir ou publicar por conta própria.
 
-Configuração fixa do bridge:
+O smoke test não inicia inferência. Tarefas reais consomem o uso do perfil Codex autenticado no computador. O bridge não injeta API key nem chama uma API paga separada.
 
-- Diretório de trabalho: raiz validada do repositório `roblox-animation-studio`.
-- Sandbox: `workspaceWrite`, com raiz gravável limitada ao checkout.
-- Leitura: restrita ao checkout no primeiro incremento.
-- Rede: desabilitada por padrão.
-- Política de aprovação: `on-request`.
-- Modelo e esforço: herdados da configuração autenticada do Codex; o bridge não força um modelo.
-- Credenciais de APIs de terceiros e tokens conhecidos são removidos do ambiente herdado pelo processo App Server.
-- Sem ferramenta para shell arbitrário, execução fora do checkout, acesso a mídia externa, publicação, commit, push ou merge.
+## Duas filas independentes
 
-Instruções de tarefa adicionais:
-- Preservar alterações locais, arquivos não rastreados, caches e checkpoints.
-- Não executar reset, clean, force push, exclusão ou sobrescrita destrutiva.
-- Não instalar ou atualizar dependências, drivers, WSL ou CUDA.
-- Não enviar mídia, transcrições ou arquivos privados para serviços externos.
-- Não usar APIs pagas ou habilitar faturamento.
-- Não ler ou imprimir segredos, `.env`, tokens, chaves ou credenciais.
-- Não fazer commit, push, merge ou publicação sem pedido explícito do operador.
-- Se uma tarefa exigir mídia ou arquivos fora do checkout, parar e solicitar uma raiz de leitura aprovada; o bridge inicial não expõe esses caminhos.
+references/multimodal/queue.py permanece exclusiva para inferência multimodal, tentativas, cotas, circuitos e reconciliação. O SQLite do bridge é apenas índice de sessões Codex. Não misturar jobs multimodais, sessões de programação e checkpoints.
 
-Esses limites são reforçados no código e nas instruções, mas o sandbox do Codex continua sendo a fronteira de segurança efetiva. Os subagentes herdam a política do pai.
+## Instalação local - após a implementação
 
-## 6. Por que manter duas filas
+Pré-requisitos reportados: Windows PowerShell 5.1, Codex CLI 0.167.0, Python 3.12.10 e checkout com AGENTS.md.
 
-A fila `references/multimodal/queue.py` é específica para pedidos de inferência de mídia: identidade semântica, modelo, tentativas, cotas, circuito e reconciliação.
+Depois de criar e testar o runtime, executar na raiz do checkout:
 
-O bridge não deve reutilizá-la nem alterar sua semântica. O histórico de sessões Codex fica no App Server; o SQLite privado do bridge é apenas um índice de IDs de sessão. Assim evitamos misturar:
-- jobs de análise multimodal;
-- conversas/sessões de programação;
-- checkpoints e evidências de referência.
+~~~powershell
+.\integrations\studio-dna-mcp\setup.ps1 -RegisterMarketplace
+py -3.12 .\integrations\studio-dna-mcp\smoke_test.py
+py -3.12 -m unittest discover -s integrations/studio-dna-mcp/tests -p "test_*.py" -v
+~~~
 
-## 7. Instalação futura no ChatGPT Desktop
+O setup deve validar raiz Git, AGENTS.md, codex e py -3.12; escrever somente o arquivo local bridge.json; e registrar o marketplace apenas quando a flag for passada. Não instalar ou atualizar software.
 
-Pré-requisitos:
-1. Windows original com Python 3.12 disponível (`py -3.12`).
-2. Codex CLI instalado e autenticado no perfil local. Não instalar nem atualizar automaticamente.
-3. Checkout do projeto validado e `AGENTS.md` presente.
-4. ChatGPT Desktop com a opção MCP local disponível.
+Depois, reiniciar ChatGPT Desktop, abrir Plugins Directory, selecionar STUDIO DNA Local Plugins e instalar STUDIO DNA Bridge. Iniciar conversa nova no Desktop e chamar studio_status.
 
-O procedimento abaixo é o alvo de configuração, não uma instalação utilizável ainda. O servidor `integrations/studio-dna-mcp/server.py` e seus testes ainda precisam ser implementados e revisados.
+## Critérios de aceite
 
-No ChatGPT Desktop, depois da implementação e do smoke test local:
-1. Abra **Settings → MCP servers → Add server**.
-2. Selecione **STDIO**.
-3. Configure o comando e os argumentos que forem documentados no README da bridge, após a validação no Windows.
-4. Salve e reinicie a conexão/cliente.
-5. Confirme que `studio_status` aparece entre as ferramentas.
+1. studio_status retorna caminho, branch, HEAD e estado Git corretos.
+2. Turno read-only lê AGENTS.md e PROJECT_STATUS sem alterar arquivos.
+3. Turno workspace-write mínimo cria alteração reversível somente após aprovação do operador.
+4. codex_task_status acompanha progresso e recupera thread após reinício.
+5. Pedido de comando/arquivo fica pendente até decisão explícita.
+6. Rede e permissões adicionais continuam bloqueadas.
+7. Plugin funciona após reiniciar ChatGPT Desktop.
 
-Não cole credenciais no campo de argumentos ou no repositório. Se a opção MCP local não aparecer no cliente, não exponha o App Server na rede como workaround. Continue usando Codex diretamente até confirmar uma rota suportada.
-
-## 8. Smoke test de aceitação
-
-Os comandos de teste serão adicionados junto com a implementação. Não execute o caminho abaixo enquanto os arquivos não existirem.
-
-Depois de implementar e revisar a bridge e adicionar o servidor no ChatGPT Desktop:
-1. Chame `studio_status`; confirme caminho, branch, HEAD e status sem alterações.
-2. Chame `codex_start_task` com uma tarefa estritamente read-only: “Leia AGENTS.md e knowledge/PROJECT_STATUS.md e retorne um resumo; não edite arquivos.”
-3. Consulte `codex_task_status` até o turno terminar.
-4. Inicie uma tarefa de escrita mínima e reversível somente depois de revisar o status do checkout.
-5. Confirme que rede está desabilitada, que não há porta local aberta e que nenhum arquivo fora do checkout foi modificado.
-6. Feche o ChatGPT Desktop e reabra; confirme que o App Server retoma uma sessão persistida.
-
-Não considerar a integração ativa antes desses testes.
-
-## 9. Evolução planejada
-
-| Etapa | Entrega | Critério |
-| --- | --- | --- |
-| A | Mapa mestre + agentes Codex | Documentos e TOML revisados; Codex reconhece agentes |
-| B | Bridge MCP STDIO local | Testes unitários, startup App Server e ferramentas MCP |
-| C | Smoke test Windows + ChatGPT Desktop | Status, tarefa read-only, retomada e sandbox confirmados |
-| D | Aprovações e observabilidade | Eventos, solicitações de aprovação e logs sem conteúdo privado |
-| E | Orquestração avançada | Decomposição de tarefas, subagentes e retomada; sem duplicar fila multimodal |
-
-A ponte não é um agente sempre ativo. Ela executa tarefas iniciadas pelo operador/ChatGPT e permanece disponível enquanto o cliente local estiver conectado. Monitoramento agendado ou execução autônoma em segundo plano exigirá autorização e desenho separado.
-
-## 10. Limitações conhecidas
-
-- A sessão atual do ChatGPT web não consegue iniciar processos no Windows.
-- A ativação depende do ChatGPT Desktop e da disponibilidade da configuração MCP local para a conta/cliente.
-- A versão do App Server instalada pode evoluir. Antes de ampliar o protocolo, verificar `codex app-server --help` e gerar schemas com `codex app-server generate-json-schema`.
-- A primeira versão não autoriza acesso a vídeos, WAVs, caches ou pastas privadas fora do checkout.
-- Não há garantia de que um processo Codex iniciado via bridge permaneça ativo depois que o host MCP for encerrado; as sessões persistidas devem ser retomáveis.
+A integração não é considerada ativa antes dos testes Windows e ChatGPT Desktop. A Fase 04.2.1 continua aberta; a ponte não autoriza analisar as outras 14 referências.

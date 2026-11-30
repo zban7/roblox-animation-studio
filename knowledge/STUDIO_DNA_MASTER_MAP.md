@@ -51,7 +51,7 @@ mindmap
         Execução local Windows
         Sessões persistentes
         Subagentes especializados
-      Ponte MCP local proposta
+      Ponte MCP local
         ChatGPT Desktop
         MCP STDIO
         Codex App Server STDIO
@@ -126,7 +126,7 @@ Não substituir essas responsabilidades por uma arquitetura paralela sem ADR, be
 - **ChatGPT:** direção estratégica, decomposição, pesquisa externa, análise crítica e revisão de entregas.
 - **Codex principal:** agente executor no checkout Windows, responsável por coordenar subagentes, implementar, testar e relatar.
 - **Subagentes Codex:** especialistas definidos em `.codex/agents/`; recebem tarefas delimitadas e devolvem evidências ao agente principal.
-- **Ponte MCP local:** integração proposta entre ChatGPT Desktop e Codex App Server. O primeiro incremento usa STDIO local, sem porta de rede nem túnel.
+- **Ponte MCP local:** scaffolding do plugin e protocolo definidos em integrations/studio-dna-mcp e plugins/studio-dna-bridge; runtime MCP pendente de implementação local. O alvo usa STDIO, sem porta de rede nem túnel.
 - **GitHub:** fonte versionada para documentação, código e decisões publicáveis.
 - **Armazenamento privado local:** vídeos, WAVs, manifests, resultados brutos, caches e checkpoints. Nunca publicar mídia ou dados privados no Git.
 
@@ -149,7 +149,7 @@ Subagentes herdam sandbox e aprovações do agente pai. Instruções em arquivos
 - Fase 04.2.1: aceite semântico integral dos três pilotos ainda aberto.
 - VIDEO_06, VIDEO_10 e VIDEO_13: pilotos processados; 14 referências restantes continuam no inventário, sem expansão autorizada.
 - Fila multimodal e mecanismos de resiliência: existentes.
-- Mapa mestre, agentes Codex e ponte local: fundação de integração nesta iniciativa; a ativação local depende de smoke test no Windows e no ChatGPT Desktop.
+- Mapa mestre, seis agentes Codex e scaffolding da ponte local estão em branch de trabalho. O runtime ainda depende da implementação do Codex e de smoke test no Windows e no ChatGPT Desktop.
 
 ## 8. Navegação
 

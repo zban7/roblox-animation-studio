@@ -53,6 +53,8 @@ O planejamento usa janelas de 3 s, com 1 s de sobreposição e alvos de 8, 12 ou
 
 [Relatório HPE](PHASE_04.1.2_HPE.md) · [Densidade temporal e WeMM](PHASE_04.1.2_TEMPORAL_PERCEPTION.md)
 
+Para reproduzir a medição legada de pitch após falha nativa do Numba, execute a análise Librosa em processo dedicado, com `NUMBA_CACHE_DIR` apontando para um diretório privado novo e `NUMBA_NUM_THREADS=1` definidos antes de importar a biblioteca. O HPE usa FFmpeg e NumPy para análise própria do mix. Confira a [retomada local](PHASE_04.1.2_FINALIZATION.md) para os resultados medidos e use o [protocolo de 12 passagens](REFERENCE_STUDY_PROTOCOL.md) ao revisar referências.
+
 ## Primeiro lote
 
 Crie este manifesto JSON em um diretório privado fora do repositório. Substitua os campos descritivos pelos valores reais. Os limites abaixo são exemplos locais, sujeitos à cota ativa. Use o mesmo caminho de cache para retomar.

@@ -1,5 +1,7 @@
 # Fase 04.1.2 — Hybrid Perception Engine
 
+Para a revalidação dos 29 testes e as comparações complementares, consulte o [relatório de retomada](PHASE_04.1.2_FINALIZATION.md).
+
 ## Resultado
 
 O HPE acrescenta uma passagem offline ao CLI multimodal. Em VIDEO_06 [14,23), processou 270/270 quadros a 30 FPS e encontrou os seis cortes revisados. A ablação no mesmo proxy de 160 × 288 reduziu candidatos de 37 para 6, com os mesmos PTS das seis âncoras. A comparação histórica em 64 × 96 tinha 35 candidatos, 29 deles no movimento contínuo após o último corte. O ajuste ao controle usa diferença de luminância e contraste com a mediana vizinha. O escore bruto continua disponível para revisão.

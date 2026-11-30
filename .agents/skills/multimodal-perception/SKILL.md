@@ -13,4 +13,4 @@ description: Coordinate evidence-grounded video and audio perception for Roblox 
 6. Resolve disagreements from the original interval and suitable modality. Convert model offsets to source PTS, compare matched event content and use `references.multimodal review` to retain findings, counterevidence, limitations and inconclusive cases. Promote reviewed evidence using the Studio DNA contracts.
 7. For reference studies, follow `knowledge/REFERENCE_STUDY_PROTOCOL.md`. Record coverage and gaps for each pass in Reference DNA and link Evidence Registry items to the study pass and dimension. Reuse evidence IDs for the same observation across passes.
 
-See `knowledge/PHASE_04.1.2_HPE.md` for measured results and `knowledge/PHASE_04.1.2_TEMPORAL_PERCEPTION.md` for WeMM calibration.
+See `knowledge/PHASE_04.1.2_HPE.md` for measured results, `knowledge/PHASE_04.1.2_TEMPORAL_PERCEPTION.md` for WeMM calibration, and `knowledge/PHASE_04.1.2_FINALIZATION.md` for follow-up comparisons and recovery steps. Use a dedicated process and private Numba cache for legacy Librosa pitch checks when native errors recur.

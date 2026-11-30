@@ -1,5 +1,7 @@
 # Fase 04.1.2 — Densidade temporal e transição para 04.2
 
+A [retomada local](PHASE_04.1.2_FINALIZATION.md) registra os novos testes no WSL. As condições de acesso e memória abaixo descrevem a rodada original.
+
 A calibração retomou `6f35a6d22624f8470d6951ad9bec574e0274c38e`. O Windows mediu novamente os recortes de VIDEO_06, com a fonte conferida por SHA-256. A sessão recebeu `Wsl/E_ACCESSDENIED` e a execução externa foi automaticamente rejeitada. O código da revisão instalada sustentou a análise dos parâmetros. Os novos passes GPU seguem sem medição.
 
 ## Amostragem WeMM

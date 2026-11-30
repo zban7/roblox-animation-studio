@@ -90,3 +90,72 @@ O histórico do piloto registra a execução de 31 testes no Windows, incluindo 
 Para reprodução e aceite, revise localmente primeiro S045, S047 e S057, seguidos das sete fronteiras restantes do VIDEO_10. A escuta deve partir do WAV independente, registrar a evidência perceptiva antes de mostrar o vídeo e só depois cruzar os PTS. Em seguida, feche os recortes nativos de boca e olhos e o par de pose com texto e gráfico no VIDEO_13. A avaliação das outras 14 referências aguarda a decisão sobre os três pilotos.
 
 [Índice dos pilotos](PHASE_04.2.1_RESULTS_INDEX.md) · [Evidence Registry](STUDIO_DNA_EVIDENCE.md) · [Critérios reutilizáveis](STUDIO_DNA_ACCEPTANCE_FIXTURES.md)
+
+## Segunda revisão · Audio-first
+
+A rodada partiu de `ce813f3e`. Os seis documentos locais da rodada anterior continham o mesmo texto que o commit remoto, após leitura UTF-8 e normalização de fim de linha. As evidências anteriores e os kits foram preservados. A nova leitura direta cobriu 49 quadros no VIDEO_06, 194 no VIDEO_10 e 30 no VIDEO_13, incluindo vizinhos. São **273 quadros de conferência localizada**. Há sobreposição com as rodadas anteriores. A soma das rodadas não é cobertura semântica acumulada.
+
+### Registro auditivo anterior à imagem
+
+A escuta perceptiva ficou indisponível na sessão. Antes de abrir os quadros, o pacote privado preparou três mixes integrais, uma segunda passagem com oito recortes e uma folha de anotação. Os SHA-256 dos três WAVs conferiram com os registros anteriores. Os recortes foram copiados por intervalo de amostras PCM e relidos com igualdade byte a byte, na mesma taxa, largura e quantidade de canais. A playlist encadeia os três mixes antes dos recortes. As hipóteses visuais ficam fora da folha de escuta. O estado perceptivo foi registrado como **pendente** antes da análise visual.
+
+| Referência | Recortes preparados a partir do WAV | Observação técnica anterior à imagem | Estado perceptivo |
+| --- | --- | --- | --- |
+| VIDEO_06 | 16,34–17,20 s e 19,28–20,18 s | Maior subida de RMS local em 16,750 s (+14,88 dB) e 19,720 s (+3,82 dB), em janelas de 10 ms. | Diálogo, música, fonte dos efeitos, timbre, espacialidade e camadas aguardam escuta. |
+| VIDEO_10 | 8–8,8 s, 43,266667–46,333 s e três recortes com margem para S045, S047 e S057. A última margem também inclui S056. | Foram medidos os dez microsegmentos. S045 tem subida em 47,900 s (+4,95 dB), S047 em 48,570 s (+6,01 dB) e S056/S057 compartilham a mais forte na janela de busca, em 55,040 s (+3,33 dB). | As medidas apenas localizam pontos de escuta. A sequência de áudio do S057 tem a subida mais forte antes do quadro claro. Fonte e relação semântica aguardam escuta. |
+| VIDEO_13 | 6,25–7,25 s | Subida de RMS em 6,770 s (+9,54 dB) no WAV mono. | Timbre, camada e relação com gráfico, fala ou legenda aguardam escuta. |
+
+A folha registra início e fim no recorte, silêncio, fala, música, efeito, ambiente, ataque, duração, timbre, espacialidade, simultaneidade, observação, interpretação e confiança. Depois da anotação, o mapa converte o tempo local em PTS de origem. Até lá, os valores desta seção são medidas de amplitude do mix, sem identificação perceptiva de fontes.
+
+### VIDEO_10 · Classificação individual
+
+**EV-0421-AF10-01.** Foram comparados os quadros anterior, central e posterior de cada evento, com margem de até três quadros. A luma mediana foi medida no original. A continuidade de textura foi testada em proxy de 432 × 768 com SIFT, ajuste de similaridade e controles de exposição. O ajuste só passou com suporte geométrico distribuído e escala compatível. Um resultado sem registro robusto limita a classificação. As diferenças técnicas não identificam o gráfico nem o motivo de edição.
+
+| Segmento · quadro(s) · PTS inicial | Classe aceita | Evidência e hipótese concorrente | Maior subida técnica do mix em ±150 ms |
+| --- | --- | --- | --- |
+| S036 · 1109 · 36,966667 | Inconclusivo | Os dois vizinhos continuam diferentes, sem ajuste robusto. Corte curto e alteração persistente de composição seguem candidatos. | 36,850 s · +7,23 dB |
+| S045 · 1437 · 47,900000 | Inconclusivo | Mediana de luma 98→179→106. Há retorno de um quadro claro. O modelo de branco uniforme deixou erro RGB de 0,185. A leitura assistiva propõe uma forma luminosa, ainda sem confirmação de identidade ou camada. | 47,900 s · +4,95 dB |
+| S047 · 1458 · 48,600000 | Inconclusivo | Mediana 91→138→98. Retorno claro e erro RGB de 0,189 no modelo de branco uniforme. Flash localizado e inserção seguem candidatos. | 48,570 s · +6,01 dB |
+| S049 · 1486 · 49,533333 | Inconclusivo | Escurecimento 93→31→38. Há correlação de bordas com o quadro anterior e poucos pontos geométricos distribuídos. Transição luminosa é candidata, com mudança parcial de conteúdo ainda possível. | 49,450 s · +2,02 dB |
+| S056 · 1652–1653 · 55,066667 | Inconclusivo | Entrada em imagem mais escura sem ajuste disperso com 1651. Há apoio espacial entre 1652 e 1653, e a imagem escura reaparece após S057. A duração cadastrada de dois quadros inclui apenas a parte anterior à interrupção clara. | 55,040 s · +3,33 dB |
+| S057 · 1654 · 55,133333 | Inconclusivo | Pulso de luma 71→214→71. Há correspondências nos dois lados do quadro claro e retorno ao estado escuro. Flash localizado e compósito de um quadro são candidatos. O clareamento uniforme do quadro inteiro tem ajuste fraco. | 55,040 s · +3,33 dB |
+| S072 · 1924 · 64,133333 | Inconclusivo | Mediana 230→226→143 e registro espacial insuficiente. A queda posterior não distingue microcorte e transição. | 64,050 s · +5,43 dB |
+| S076 · 1990–1991 · 66,333333 | Inconclusivo | Mediana 74→143→144→201. Dois degraus de luma confirmados. Transição luminosa é candidata, sem continuidade de geometria confirmada entre os estados. | 66,320 s · +4,07 dB |
+| S078 · 2017 · 67,233333 | Inconclusivo | Correlação de bordas 0,798 na entrada e 0,016 na saída. O quadro pode reter estrutura anterior com mudança de luma, seguida de outra composição. | 67,310 s · +6,34 dB |
+| S082 · 2233–2234 · 74,433333 | Inconclusivo | Há geometria parcial e escala aparente na entrada e continuidade interna. A saída perde o apoio. Movimento e montagem seguem concorrentes. | 74,460 s · +7,19 dB |
+
+Em **S056–S057**, a sequência 1651–1656 tem luma mediana **164 → 69 → 71 → 214 → 71 → 79**. O ajuste tem 92 correspondências entre 1652 e 1653, e 65 entre 1653 e 1655 com cobertura de 10,2% e diferença de luma alinhada de 0,048. A diferença 1651→1655 é 0,253 e fica sem ajuste robusto. Isso confirma que a imagem escura de S056 atravessa visualmente a interrupção de S057. Refuta a leitura de S056 e S057 como dois planos breves independentes neste teste. A identidade editorial do quadro claro segue inconclusiva. Confiança alta no retorno e média na continuidade de conteúdo.
+
+### VIDEO_10 · Boca, tipografia e trecho rápido
+
+**EV-0421-AF10-02.** Em `[8;8,8)`, 21 dos 23 pares internos têm ajuste com apoio de pelo menos 8% da imagem, contra 17 dos 91 pares em `[43,266667;46,333)`. Essa comparação descreve suporte de estrutura. Atribuir abertura de boca, corpo ou câmera exige observar sua região. As caixas de OCR do primeiro trecho situam o texto reconhecido entre aproximadamente 55% e 65% da altura. Sem uma cadeia de palavra ou pose identificada com consistência, a variação da caixa fica aquém de medir escala tipográfica quadro a quadro. A âncora anterior sustenta variação de boca e de legenda em trilhas próprias. O mapa de fala tem um candidato começando em 8,340 s. A correspondência de fechamento, abertura, fonema e legenda permanece **inconclusiva**. No trecho rápido, baixa continuidade espacial, oclusão e troca de enquadramento continuam explicações concorrentes. Confiança alta nas medidas e baixa na atribuição artística nova.
+
+Uma máscara rosada no recorte nativo acima da faixa de OCR localizou o componente dominante com altura de 74 px no quadro 241 (8,033333 s), 24 px no 247 (8,233333 s), 84 px no 250 (8,333333 s), 14 px no 260 (8,666667 s) e 70 px no 263 (8,766667 s). A faixa de cor e a leitura assistiva tornam esse componente um candidato de detalhe oral fora da caixa da legenda. Ele pode trocar de identidade. O modelo chamou todas as amostras de boca aberta e deixou de separar essas mudanças. Altura do componente, formato da boca e estado fonético são observações distintas. No trecho rápido, o modelo reconheceu um marco apenas no fim e a trajetória que sugeriu fica inconclusiva. Os recortes nativos de referência são os quadros 240, 247, 249, 253, 260 e 263 para boca, e 1298, 1311, 1328, 1352, 1374 e 1389 para movimento.
+
+### VIDEO_06 · Reconstrução em tela
+
+**EV-0421-AF06-01.** Foram registrados os quadros 497–523 e 580–601, incluindo vizinhos. No primeiro trecho, a região clara cresce de 10,61% no quadro 504 para 25,69% no 517, em 16,800–17,233333 s, e cai a 12,49% no 523. O maior componente residual fica perto de `(0,724; 0,496)` no quadro 503 e de `(0,513; 0,448)` no quadro 514. Entre ambos há perda de registro e mudança do componente dominante. No segundo trecho, a região clara sobe de 9,38% no quadro 589 para 22,55% no 598. O componente dominante está perto de `(0,605; 0,531)` no quadro 590 e salta para `(0,223; 0,563)` no 594. O quadro 599 muda para a tela tripla e interrompe a observação. Esses pontos descrevem deslocamento do maior componente em tela, com possibilidade de troca de identidade.
+
+O primeiro crescimento tem recuo aparente antes do fim da janela. No segundo, há redução transitória no quadro 595, seguida de novo aumento até o 598. A troca de composição no 599 interrompe a medição antes de uma redução sustentada. Registros periféricos válidos em 16/27 e 13/22 quadros permitem examinar parte do movimento relativo, com lacunas nos picos e no corte. A reação facial e a origem próxima à cabeça têm suporte das observações históricas. A localização exata do emissor, oclusão por camada, profundidade e paralaxe permanecem inconclusivas. Os ataques de 16,750 s e 19,720 s são referências de escuta, com fonte pendente. Confiança alta na área bruta e média no resíduo registrado. [Trajetória por quadro, incluindo lacunas](PHASE_04.2.1_VFX_TRAJECTORIES.md)
+
+### VIDEO_13 · Pose, transformação e gráfico
+
+**EV-0421-AF13-01.** Entre os quadros 150 e 173, quatro amostras de pontos estimaram escalas aparentes de 1,1059 na periferia, 1,1099 no centro, 1,1069 na faixa superior e 1,1136 na inferior. Os ajustes usam 78 a 107 correspondências e têm cobertura geométrica de 9,9% a 33,5%. A diferença de luma cai de 0,132 para cerca de 0,033–0,036 após os ajustes. Como a estimativa aparece fora do centro e é coerente entre regiões, a hipótese de ampliação confinada à legenda ou ao dinheiro perde suporte.
+
+Na âncora histórica, a pose do personagem fica quase fixa enquanto texto e elemento monetário mudam. Nas amostras com OCR, a caixa reconhecida ocupa 26,5% da largura no quadro 150 e 16,8% no 168, enquanto a imagem apresenta ampliação no intervalo. O conteúdo reconhecido varia, então as caixas sustentam atividade da legenda e deixam aberta a escala de uma mesma palavra. A leitura assistiva dos quadros 150, 155, 162, 167, 171 e 173 recuperou a pose quase fixa, mas divergiu da âncora sobre o elemento verde. Ficam em revisão o rastreamento de articulações locais e a trajetória do dinheiro. Câmera, recorte digital e composição continuam hipóteses distintas com o mesmo resultado observável, e a pausa pode ser deliberada. O mapa técnico confirma o ataque de 6,770 s sem atribuir fonte. Confiança alta na escala de imagem, média na pose da âncora histórica e baixa em intenção, trajetória monetária e associação sonora.
+
+As sete leituras assistivas desta rodada usaram 34 ordinais dos originais, com folhas separadas para S045, S047, S056–S057, S076, boca, trecho rápido e hold. Os quadros prioritários foram conferidos em resolução nativa para a extração e amostragem. A entrada do modelo reduziu os recortes para montar as folhas. As respostas servem de hipótese de observação. As medidas independentes e as contraprovas acima determinam o que recebeu aceite.
+
+### Cobertura das 12 passagens e decisão desta rodada
+
+| Passagens | Aprofundamento e lacuna restante |
+| --- | --- |
+| 01 · Contexto, 02 · Narrativa | Continuidade dos beats nas âncoras. Motivos de repetição e intenção de pausa continuam interpretação. A reprodução semântica integral segue em aberto. |
+| 03 · Temporal, 11 · Edição | Dez microsegmentos conferidos por vizinhança, com relação S056–S057 explicitada. Classes editoriais permanecem inconclusivas. Trajetória por PTS de VIDEO_06 anexada. |
+| 04 · Corpo, 05 · Facial | Pose do VIDEO_13 e boca/legenda do VIDEO_10 sustentadas pela revisão histórica. Identidade de articulações, contatos finos e lip-sync permanecem em revisão. |
+| 06 · Câmera, 07 · Arte e modelagem, 08 · Luz | Escala aparente em regiões do VIDEO_13, contraste e luma dos dez segmentos do VIDEO_10 e registro periférico no VIDEO_06. Mecânica de câmera, geometria de cena, materiais e luz física seguem em aberto. |
+| 09 · VFX | Medidas quadro a quadro para VIDEO_06. Emissor, camada e dissipação do mesmo efeito em revisão. No VIDEO_10, o caso de compósito luminoso pede confirmação local. |
+| 10 · Som | Mixes e recortes prontos, medidas registradas antes da imagem. Escuta perceptiva, fontes, timbre, espacialidade e camadas continuam pendentes. |
+| 12 · Auditoria | Checkout comparado ao remoto e 273 quadros diretamente conferidos. O comando `python -B -m unittest references.multimodal.test_pipeline references.multimodal.test_hpe` executou 31 testes em 4,107 s com `OK` e código 0, ante 31 em 5,191 s na rodada anterior. |
+
+**Aceite parcial.** A prioridade seguinte é preencher e congelar a folha de escuta do Windows, antes de cruzar as anotações com os quadros. Em seguida, revisar os gráficos e a boca nos recortes de origem, e decidir a classe dos microsegmentos com a imagem e a escuta. As 14 referências seguintes permanecem no inventário.

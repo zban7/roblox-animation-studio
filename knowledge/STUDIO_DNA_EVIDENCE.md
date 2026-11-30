@@ -41,3 +41,15 @@ Registro v1, revisão técnica em 30/11/2026. As versões, os comprovantes priva
 | EV-0421-SA06 / SA10 / SA13 | 10/11 · Áudio por PTS | Ataques do WAV integral medidos separadamente de imagem. Fonte, sincronismo perceptivo e interpretação musical inconclusivos até escuta local. AP-0421-03. |
 
 [PTS, recortes, confiança e estados](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md) · [Fixtures de aceite](STUDIO_DNA_ACCEPTANCE_FIXTURES.md)
+
+## Audio-first · Evidência complementar
+
+| Evidência | Passagem e dimensão | Estado e aplicação |
+| --- | --- | --- |
+| EV-0421-AF06-01 | 04/05/06/09 · Alteração clara em tela | Crescimento e recuo aparente no primeiro trecho, crescimento até próximo da troca no segundo. As coordenadas descrevem o componente dominante de cada quadro. Emissor, identidade física, camada, paralaxe e dissipação permanecem em revisão. Confiança alta na área bruta. EX-0421-01. [Trajetória por quadro](PHASE_04.2.1_VFX_TRAJECTORIES.md) |
+| EV-0421-AF10-01 | 03/08/09/11 · Microsegmentos | Os dez foram comparados antes, durante e depois. O estado escuro de S056 mantém continuidade através da interrupção clara de S057. Três retornos claros confirmados, com classe editorial ainda inconclusiva. AP-0421-01. |
+| EV-0421-AF10-02 | 04/05/06/11 · Boca, câmera e tipografia | A primeira janela preserva mais suporte espacial que a segunda. O contraste entre regiões, o histórico de boca e o OCR orientam o recorte. Faltam evidências de fonema, articulação e mecânica de câmera. EX-0421-03, CAP-0421-02. |
+| EV-0421-AF13-01 | 04/05/06/09/11 · Hold e escala por regiões | Escala aparente de 1,106–1,114 em quatro seleções espaciais. A hipótese de ampliação restrita ao gráfico perde suporte. Mecanismo de câmera, trajetória do dinheiro e intenção da pausa inconclusivos. AP-0421-02, CAP-0421-02. |
+| EV-0421-AFA-01 | 10/11 · Preparação da escuta | Três WAVs verificados e oito recortes PCM validados antes da imagem. As subidas de RMS, incluindo 55,040 s para S056/S057, são observações técnicas confirmadas. Escuta perceptiva e fontes pendentes. AP-0421-03. |
+
+[Revisão audio-first](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md#segunda-revisão--audio-first)

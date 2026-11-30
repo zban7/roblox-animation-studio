@@ -26,3 +26,12 @@ Estes exemplos usam assets originais e parâmetros fixados no plano. Os controle
 | CAP-0421-02 · EV-0421-S06-03, EV-0421-S10-02 e EV-0421-S13-01 | Manter caixas e cues em trilhas de atuação, prop, câmera ou transformação de tela e overlay. | Em um teste de Three.js com translação do sujeito, emita os seus pontos no mundo e na tela. Em outra variante, conserve a pose e aplique zoom de câmera ou escala de composição. Em Remotion, altere a legenda de forma independente. O teste deve distinguir as variantes por trilha anotada e marcar ajuste degenerado ou região ocluída para revisão. |
 
 [Revisão de aceite](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md) · [Evidence Registry](STUDIO_DNA_EVIDENCE.md)
+
+## Complementos derivados da revisão audio-first
+
+| Critério existente | Controle adicional | Resultado exigido |
+| --- | --- | --- |
+| EX-0421-01 · Emissão | Sobrepor ao efeito original um objeto branco do cenário e um deslocamento aparente da vista, com emissor marcado na fixture. | Distinguir o ponto marcado do centro do maior componente da máscara. Registrar perda do rastreamento quando a correspondência desaparecer. Conferir quadros antes da emissão, durante a expansão e depois do recuo. |
+| AP-0421-01 · Continuidade | Introduzir um plano escuro e interrompê-lo por um único quadro claro com geometria parcial. Depois retomar o plano escuro. | Agrupar a continuidade entre os quadros escuros, preservar o ID da interrupção e distinguir a perda de apoio da transformação. Testar também um corte real que permaneça e um compósito que falhe no modelo de brilho uniforme. |
+| AP-0421-03 · Fonte sonora | Exportar WAVs com o mesmo ataque posto em trilha diferente, usando o vídeo da fixture apenas na segunda etapa. | Conservar amostras, trecho e mapeamento de PTS. Fixar a anotação da primeira escuta antes de revelar as imagens e trilhas. Exigir uma consistência auditiva ou trilha conhecida para atribuir fonte. |
+| CAP-0421-02 · Escala e pose | Usar um hold com dois takes de mesma projeção em Three.js e Remotion, um alterado na câmera e outro na composição. Acrescentar mudanças independentes de texto e prop. | Medir escala na periferia, centro, parte superior e inferior. Manter os dois mecanismos equivalentes na imagem sem classificação física automática. Use as trilhas anotadas para distinguir o mecanismo na fixture. |

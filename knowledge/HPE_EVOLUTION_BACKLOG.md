@@ -1,0 +1,14 @@
+# Fila permanente de evolução do HPE
+
+Use os controles históricos e as fixtures sintéticas em cada alteração. Registre a versão, o acordo com a referência anotada, a taxa de falsos positivos e omissões, o tempo e o consumo local antes de adotar um método. Atualize as evidências afetadas com as decisões e preserve os resultados concorrentes.
+
+| Prioridade · item | Evidência e impacto | Condição de adoção |
+| --- | --- | --- |
+| Alta · Revisão visual densa e independente | Os kits cobrem toda a timeline em medidas, com aceites visuais ainda restritos às âncoras históricas. O runtime WeMM do WSL ficou inacessível no perfil Windows gerenciado. | Provar um caminho local com quadros e áudio conhecidos. Medir recall por categoria, resposta condicionada ao contexto, quadros efetivamente codificados, limite de pixels e picos de RAM e VRAM. Validar diferenças em janelas de 1–3 s antes de rodar referências completas. |
+| Alta · Rosto, corpo e acessórios estilizados | EV-06-001 e a perda de suporte do segundo rosto após 19,6 s. Detectores humanos genéricos tiveram cobertura insuficiente em calibração. | Usar regiões rotuladas por PTS e comparar continuidade, IoU, oclusões e reinicialização. Incluir ação rápida, mudança de escala, perfis, mudança de pose e caracteres Roblox com rigs distintos. |
+| Alta · Fonte sonora e alinhamento por conteúdo | EV-0421-ALL-A01. Densidade de onsets pode reproduzir a associação aparente. O classificador de mix fornece classes sem atribuição ao emissor. | Revisão guiada no mix original, controle com onsets deslocados e stems sintéticos para validar recall de fontes. Aceitar classificação de som somente com contraexemplo, margem temporal e verificação de conteúdo. |
+| Média · Microsegmentos de montagem | EV-0421-10-T01. Dez segmentos candidatos têm menos de 100 ms. | Anotar os microsegmentos e comparar pares antes/depois e retorno de imagem. Testar cortes próximos reais, flash, fade, zoom digital e movimento de cena com o mesmo PTS e mesma resolução. |
+| Média · Movimento rápido e composição em camadas | EV-06-003 e suporte de ajuste parcial após a tela tripla. Velocidade, residual e paralaxe competem como explicação. | Adotar uma segunda representação somente após melhoria em uma fixture com fundo, ator, câmera e overlay independentes. Comparar DIS, Farnebäck e RAFT onde o ajuste fica sem suporte. |
+| Média · Planejamento e retomada por passagem | O kit entrega quadros adjacentes, sequências densas e mix independente. Revisão de cenas, encerramento de passagens e identificação de lacunas ainda são registros externos à medição HPE. | Registrar decisões incrementais com PTS e SHA-256. Testar retomada interrompida, invocações concorrentes, cobertura pela união de intervalos e recomputação restrita aos trechos afetados. |
+
+[Relatório do piloto](PHASE_04.2.1_PILOT_REPORT.md) · [Calibração do HPE](PHASE_04.1.2_FINALIZATION.md)

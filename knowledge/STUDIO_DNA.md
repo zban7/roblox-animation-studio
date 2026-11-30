@@ -29,6 +29,8 @@ Use o HPE offline como primeira passagem. Em VIDEO_06, 9 s concentraram a revis�
 
 Ao revisar divergências, retenha o acontecimento, o intervalo e os resultados concorrentes no Evidence Registry. Revise PTS, quadros vizinhos, movimento aparente, regiões anotadas e mix original conforme a dimensão. Registre fato, inferência, hipótese ou resultado inconclusivo com o motivo. Aplique ao Capability Registry somente mecanismos validados no contexto relevante. Valide profundidade, cobertura e custo antes de ampliar a cota ou a janela. O CLI de envio visual mantém seu escopo de 5–15 s. [Relatório HPE](PHASE_04.1.2_HPE.md)
 
+Na Fase 04.2.1, o kit offline comprovou o preparo integral dos três pilotos, incluindo áudio independente, checkpoints por cena e exportação de quadros nativos. Registre a execução técnica e o aceite por passagem com os próprios níveis de evidência. Use os casos contrários do piloto antes de generalizar movimento, expressividade ou sincronização por onset. A promoção dos candidatos ao Studio DNA exige confirmação de conteúdo nas lacunas registradas. [Relatório do piloto](PHASE_04.2.1_PILOT_REPORT.md) · [Fila do HPE](HPE_EVOLUTION_BACKLOG.md)
+
 ## Aprendizado após a produção
 
 Compare a intenção de direção com o render, marque erros por versão, reteste o conserto e decida se o aprendizado deve virar padrão, teste ou anotação contextual. A engine deve oferecer capacidades verificáveis em Blender, Three.js/R3F e Remotion, com reprodução determinística e revisão humana nos pontos subjetivos. O [roadmap](PRODUCTION_ROADMAP.md) governa a criação dos registros definitivos, skills e episódios.

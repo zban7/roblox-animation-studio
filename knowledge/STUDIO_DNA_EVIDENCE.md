@@ -13,3 +13,17 @@ Para os novos estudos, mantenha IDs e intervalos e registre os vínculos por dim
 | EV-06-003 · Antipadrão de análise · validado no recorte | VIDEO_06 [21,566667;22,666667), FFprobe, OpenCV proxys cinza e revisão dos quadros. | Fato, alta: o corte inicial de 21,566667 s é seguido por 29 candidatos acima de 0,15 durante o deslocamento visual. Classificar cada pico como corte inflaria a segmentação. O número depende da resolução e do limiar escolhidos. | Preservar a distinção entre candidato e corte revisado no Studio DNA. O teste de revisão deve conservar a fronteira inicial e evitar cortes extras no movimento contínuo. |
 
 [Calibração e proveniência](PHASE_04.1.2_HYBRID.md) · [Contratos do Studio DNA](STUDIO_DNA.md)
+
+## Fase 04.2.1
+
+Registro v1, revisão técnica em 30/11/2026. As versões, os comprovantes privados e os checkpoints permanecem associados por ID e SHA-256. A classificação validada abaixo se aplica à medição especificada. Os mecanismos de direção seguem o estado das âncoras visuais originais.
+
+| Evidência | Passagem e dimensão | Observação e estado | Aplicação e critério |
+| --- | --- | --- | --- |
+| EV-0421-ALL-T01 | 03/10/12 · Integridade, PTS e duração | Fato técnico validado. Decodificação integral em VIDEO_06 `[0;121,300)`, VIDEO_10 `[0;75,633333)` e VIDEO_13 `[0;66,375)`. Os mixes têm 121,343991, 75,650612 e 66,378792 s, respectivamente. | CAP-0421-01. Conferir amostras do WAV, equivalência de canais e contagem de quadros em mapas temporais independentes. |
+| EV-0421-06-T01 | 03/06/09 · Edição, composição e VFX | Fato técnico validado no controle `[14;23)`. Os seis cortes anteriores reapareceram nos PTS esperados, quadros 446, 498, 539, 574, 599 e 647. Observações visuais de EV-06-001–003 continuam delimitadas à calibração. | EX-0421-01/02 e AP-0421-01. Reproduzir reação, emissão e composição no relógio de cena em uma fixture original. Confirmar corte e movimento contínuo em quadros adjacentes. |
+| EV-0421-10-T01 | 03/04/05/06/11 · Fronteiras, movimento e atuação | Fato técnico validado. Dez segmentos candidatos com duração abaixo de 100 ms em `[0;75,633333)`. Causa em revisão. Em `[8;8,8)` o controle manteve a variação de boca e tipografia já registrada em EV-10-001 dentro do mesmo segmento candidato. | EX-0421-03 e AP-0421-01. Conferir em projeção móvel o conflito entre texto e rosto e o efeito de microcortes na continuidade. |
+| EV-0421-13-V01 | 04/05/09 · Atuação e composição | Fato técnico localizado. Em `[6,25;7,25)`, quadros 150–173, o maior par de diferença média na região nativa foi inferior a 2,5% da escala de luma. A distinção entre pose, texto e prop é sustentada pela revisão de EV-13-001. A intenção da pausa é inconclusiva. | AP-0421-02. Confirmar separação de trilhas em fixture com pausa intencional e tomada ativa. |
+| EV-0421-ALL-A01 | 10/11 · Som, edição e sincronização | Fato técnico exploratório em toda a faixa visual dos três pilotos. Com 511 rotações de onsets por referência, VIDEO_06 e VIDEO_10 ficaram dentro ou abaixo da faixa central de coincidências. VIDEO_13 superou o percentil 95, 38/39. Fonte e causa permanecem em revisão. | AP-0421-03. Testar controles de densidade temporal e exigir pareamento de conteúdo antes de atribuir som a ação ou corte. |
+
+[Perfis agregados, matriz e candidatos do piloto](PHASE_04.2.1_PILOT_REPORT.md)

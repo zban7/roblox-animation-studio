@@ -14,3 +14,5 @@ description: Coordinate evidence-grounded video and audio perception for Roblox 
 7. For reference studies, follow `knowledge/REFERENCE_STUDY_PROTOCOL.md`. Record coverage and gaps for each pass in Reference DNA and link Evidence Registry items to the study pass and dimension. Reuse evidence IDs for the same observation across passes.
 
 See `knowledge/PHASE_04.1.2_HPE.md` for measured results, `knowledge/PHASE_04.1.2_TEMPORAL_PERCEPTION.md` for WeMM calibration, and `knowledge/PHASE_04.1.2_FINALIZATION.md` for follow-up comparisons and recovery steps. Use a dedicated process and private Numba cache for legacy Librosa pitch checks when native errors recur.
+
+For an integral offline study, use `python -m references.multimodal.study` with the authorized manifest and existing HPE result. Preserve the full mix separately from the visual window. Use the exported PTS, boundary frames and native sequences for review. Independent review is required to promote candidate boundaries or assign sound sources. Track unresolved methods in `knowledge/HPE_EVOLUTION_BACKLOG.md`.

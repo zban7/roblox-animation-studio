@@ -51,6 +51,8 @@ O planejamento usa janelas de 3 s, com 1 s de sobreposição e alvos de 8, 12 ou
 
 `--audio` mede WAV PCM, onsets, bandas de energia e hipóteses de batida no mix. `--whisper-model` acrescenta palavras por timestamp usando pesos CTranslate2 já presentes. Uma proximidade entre onset e mudança visual é uma indicação para escuta. Confirme fontes sonoras no mix original e deixe a origem indeterminada quando faltar evidência.
 
+Para preparar uma revisão local do vídeo integral, execute `python -m references.multimodal.study MANIFESTO EVIDENCIA_HPE SAIDA_PRIVADA`. Use um diretório por versão e janela. O kit verifica o hash e o intervalo, mantém os ordinais e os PTS, exporta quadros adjacentes às fronteiras candidatas e escolhe sequências consecutivas de detalhe. `--historical INICIO FIM` inclui sequências ancoradas em revisões anteriores. Em paralelo à janela sonora do HPE, o kit preserva o mix completo com frequência e canais da faixa de origem e audita sua duração em amostras. Os arquivos ficam fora do checkout. A preparação do kit ainda requer revisão dos candidatos na fonte.
+
 [Relatório HPE](PHASE_04.1.2_HPE.md) · [Densidade temporal e WeMM](PHASE_04.1.2_TEMPORAL_PERCEPTION.md)
 
 Para reproduzir a medição legada de pitch após falha nativa do Numba, execute a análise Librosa em processo dedicado, com `NUMBA_CACHE_DIR` apontando para um diretório privado novo e `NUMBA_NUM_THREADS=1` definidos antes de importar a biblioteca. O HPE usa FFmpeg e NumPy para análise própria do mix. Confira a [retomada local](PHASE_04.1.2_FINALIZATION.md) para os resultados medidos e use o [protocolo de 12 passagens](REFERENCE_STUDY_PROTOCOL.md) ao revisar referências.

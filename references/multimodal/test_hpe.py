@@ -1,10 +1,12 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import cv2
 import numpy as np
 
-from . import audio, hpe, tracking, vision
+from . import audio, hpe, media, study, tracking, vision
 
 
 class VisualEvidenceTest(unittest.TestCase):
@@ -106,6 +108,37 @@ class VisualEvidenceTest(unittest.TestCase):
         self.assertIsNone(result["tempo_candidate"])
         self.assertEqual(result["acoustic_candidates"], [])
         self.assertEqual(result["energy_windows"][0]["relative_band_energy"], [None, None, None])
+
+    def test_study_keeps_original_ordinals_and_context_when_tracking_fails(self):
+        frames = [{"frame": 400 + index, "source_s": 14 + index / 2} for index in range(64)]
+        visual = {
+            "source_frames": frames,
+            "events": [{"kind": "cut", "frame": 436, "source_s": 32}],
+            "pairs": [{"source_s": 30, "motion": {"residual_p90_px_s": None}}],
+            "review_windows": [],
+        }
+        planned = study.review_plan(visual, 14, 46, [(32.5, 34)])
+        self.assertEqual(planned["context_windows"], [[14, 34], [26, 46]])
+        self.assertEqual(planned["scenes"][1]["boundary_frames"], [434, 435, 436, 437])
+        self.assertEqual(planned["consecutive_windows"][0]["frames"], [437, 438, 439])
+        self.assertIsNone(planned["published_semantic_coverage"])
+
+    def test_study_exports_native_ordinals_and_audio_beyond_video(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "longer-audio.mkv"
+            media.call("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=96x64:r=4:d=1",
+                       "-f", "lavfi", "-i", "sine=sample_rate=44100:duration=1.25",
+                       "-c:v", "ffv1", "-c:a", "pcm_s16le", source)
+            output = root / "native"
+            study.export_frames(source, [{"frame": 0}, {"frame": 2}, {"frame": 3}], output)
+            self.assertEqual(sorted(file.name for file in output.iterdir()),
+                             ["000000.jpg", "000002.jpg", "000003.jpg"])
+            frame = cv2.imread(str(output / "000002.jpg"))
+            self.assertEqual(frame.shape[:2], (64, 96))
+            audit = study.source_media(source, root)
+            self.assertEqual(audit["decoded_mix"]["samples_per_channel"], 55125)
+            self.assertEqual(audit["decoded_mix"]["duration_s"], 1.25)
 
 
 if __name__ == "__main__":

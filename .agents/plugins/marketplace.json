@@ -1,0 +1,20 @@
+{
+  "name": "studio-dna-local",
+  "interface": {
+    "displayName": "STUDIO DNA Local Plugins"
+  },
+  "plugins": [
+    {
+      "name": "studio-dna-codex-bridge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/studio-dna-bridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

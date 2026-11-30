@@ -11,7 +11,7 @@ O [Studio DNA](STUDIO_DNA.md) rege aprendizado e revisão de evidências. Na Fas
 | Pendência | Classificação | Condição de conclusão |
 | --- | --- | --- |
 | Inventário externo e permissões | Necessário para a cobertura integral da 04.2 | Conciliar os 17 itens previstos por ID, versão e autorização. O [inventário versionado](../references/INVENTORY.csv) registra INT-LOBBY-01. |
-| WeMM de 32/64 quadros e provas de áudio | Calibração complementar | Usar sessão com acesso ao WSL e medir encoder, qualidade e memória. |
+| WeMM denso em CUDA | Calibração complementar | Os passes de 32/64 quadros e a prova sonora de 0,5 s já rodaram em CPU no WSL. Uma repetição em CUDA depende da margem de VRAM medida. |
 | Comparações remotas em 20/30 s | Complementares | Confirmar autorizações específicas, cota Free e transporte antes de enviar. |
 | Geração de voz | Opcional para análise da Fase 04 | Preparar áudio fora do render no ambiente com acesso à API quando houver produção de voz autorizada e custo aprovado. |
 | Setup como padrão e cache durável no Codex Cloud | Não bloqueante para recuperação manual pelo checkout | Aprovar e publicar a configuração proposta, iniciar nova instância e confirmar o checkout, o bootstrap e a duração do cache. |
@@ -23,6 +23,6 @@ O [Studio DNA](STUDIO_DNA.md) rege aprendizado e revisão de evidências. Na Fas
 
 A fila remota preserva checkpoints, reconciliação e proteção de cotas. A prova Flash Lite a 8 FPS solicitados teve a melhor cobertura narrativa entre as variantes medidas. [Resiliência](PHASE_04.1.1_RESILIENCE.md) · [Prova sintética inline](PHASE_04.1.1_INLINE_VIDEO.md) · [Calibração Flash Lite](PHASE_04.1.1_CALIBRATION.md)
 
-O WeMM foi validado no Ubuntu 24.04 com CUDA Toolkit 13.5 e RTX 5060. No recorte de 9 s, recebeu 16 quadros, equivalentes a 1,78 FPS, e pareou três cortes na passagem audiovisual inicial. Continua complementar. A política da sessão impediu os novos passes CUDA. As comparações locais de 9/20/30 s e a matriz de densidade estão registradas. [Prova CUDA](PHASE_04.1.2_WEMM.md) · [Densidade temporal](PHASE_04.1.2_TEMPORAL_PERCEPTION.md)
+O WeMM foi validado no Ubuntu 24.04 com CUDA Toolkit 13.5 e RTX 5060. A passagem audiovisual CUDA de 16 quadros pareou três cortes do recorte de 9 s. A retomada confirmou o ambiente e mediu 16/32/64 quadros na CPU. A GPU estava com pouca VRAM livre. O WeMM continua complementar e o HPE sustenta a revisão por PTS. [Prova CUDA](PHASE_04.1.2_WEMM.md) · [Densidade temporal](PHASE_04.1.2_TEMPORAL_PERCEPTION.md) · [Retomada local](PHASE_04.1.2_FINALIZATION.md#wemm-em-cpu-no-wsl)
 
 O HPE tem comparação quantitativa em VIDEO_06 e provas de transferência delimitadas em VIDEO_10 e VIDEO_13. A retomada verificou os 29 testes do código publicado e documentou a calibração complementar. A 04.2 começa pela conciliação privada dos 17 IDs, versões e escopos. O protocolo de 12 passagens já vincula o estudo aos contratos de evidência. [Retomada local](PHASE_04.1.2_FINALIZATION.md) · [Protocolo](REFERENCE_STUDY_PROTOCOL.md) · [Roadmap](PRODUCTION_ROADMAP.md)

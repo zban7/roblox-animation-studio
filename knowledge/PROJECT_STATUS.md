@@ -41,9 +41,9 @@ A iniciativa de alta autonomia integra o mapa mestre, agentes personalizados do 
 - [Mapa mestre do STUDIO DNA](STUDIO_DNA_MASTER_MAP.md): módulos, dependências, fluxo de evidências e produção.
 - [Integração ChatGPT–Codex](CODEX_CHATGPT_INTEGRATION.md): topologia local-first, política de permissões, instalação e smoke tests.
 - Agentes personalizados em `../.codex/agents/`: explorador, analista de referências, engenheiro de animação, revisor de áudio, revisor de qualidade e curador de conhecimento.
-- Bridge inicial em `../integrations/studio-dna-mcp/`: servidor MCP STDIO sem dependências externas, limitado ao checkout e com rede desabilitada nas tarefas Codex.
+- Bridge MCP STDIO: arquitetura documentada, mas código ainda não implementado. A implementação deverá ser testada no Windows antes de qualquer instalação no ChatGPT Desktop.
 
-**Estado de ativação:** os arquivos e instruções estão versionados nesta iniciativa, mas o bridge ainda precisa ser executado e validado no Windows original e adicionado no ChatGPT Desktop. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
+**Estado de ativação:** mapa e agentes foram preparados em branch de trabalho. A ponte MCP ainda não existe como código; não configurar o ChatGPT Desktop até sua implementação e validação. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
 
 A fila `references/multimodal/queue.py` permanece exclusiva para pedidos multimodais, quotas, circuitos e reconciliação. O registro local do bridge guarda somente metadados de sessões Codex. Mídia, WAVs, manifests, transcrições, caches e checkpoints permanecem privados e fora do Git.
 

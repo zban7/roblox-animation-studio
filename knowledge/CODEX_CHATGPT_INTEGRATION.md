@@ -1,6 +1,6 @@
 # STUDIO DNA · Integração ChatGPT ↔ Codex
 
-> Arquitetura de integração local-first. Estado: primeira fundação em implementação; ativação depende de validação no Windows e no cliente ChatGPT Desktop.
+> Arquitetura de integração local-first. Estado: desenho técnico e critérios de aceitação publicados; o servidor bridge ainda não foi implementado.
 
 ## 1. Objetivo
 
@@ -90,7 +90,7 @@ O bridge não deve reutilizá-la nem alterar sua semântica. O histórico de ses
 - conversas/sessões de programação;
 - checkpoints e evidências de referência.
 
-## 7. Instalação local no ChatGPT Desktop
+## 7. Instalação futura no ChatGPT Desktop
 
 Pré-requisitos:
 1. Windows original com Python 3.12 disponível (`py -3.12`).
@@ -98,29 +98,22 @@ Pré-requisitos:
 3. Checkout do projeto validado e `AGENTS.md` presente.
 4. ChatGPT Desktop com a opção MCP local disponível.
 
-No ChatGPT Desktop:
+O procedimento abaixo é o alvo de configuração, não uma instalação utilizável ainda. O servidor `integrations/studio-dna-mcp/server.py` e seus testes ainda precisam ser implementados e revisados.
+
+No ChatGPT Desktop, depois da implementação e do smoke test local:
 1. Abra **Settings → MCP servers → Add server**.
 2. Selecione **STDIO**.
-3. Command: `py`
-4. Arguments:
-   - `-3.12`
-   - `<CAMINHO_ABSOLUTO_DO_REPOSITORIO>\integrations\studio-dna-mcp\server.py`
-5. Environment:
-   - `STUDIO_REPO_ROOT=<CAMINHO_ABSOLUTO_DO_REPOSITORIO>`
-6. Salve e reinicie a conexão/cliente.
-7. Abra uma conversa no Desktop e confirme que `studio_status` aparece entre as ferramentas.
+3. Configure o comando e os argumentos que forem documentados no README da bridge, após a validação no Windows.
+4. Salve e reinicie a conexão/cliente.
+5. Confirme que `studio_status` aparece entre as ferramentas.
 
 Não cole credenciais no campo de argumentos ou no repositório. Se a opção MCP local não aparecer no cliente, não exponha o App Server na rede como workaround. Continue usando Codex diretamente até confirmar uma rota suportada.
 
 ## 8. Smoke test de aceitação
 
-No checkout Windows, execute primeiro os testes sem iniciar o bridge:
+Os comandos de teste serão adicionados junto com a implementação. Não execute o caminho abaixo enquanto os arquivos não existirem.
 
-```powershell
-py -3.12 -m unittest discover -s integrations/studio-dna-mcp -p "test_*.py"
-```
-
-Depois de adicionar o servidor no ChatGPT Desktop:
+Depois de implementar e revisar a bridge e adicionar o servidor no ChatGPT Desktop:
 1. Chame `studio_status`; confirme caminho, branch, HEAD e status sem alterações.
 2. Chame `codex_start_task` com uma tarefa estritamente read-only: “Leia AGENTS.md e knowledge/PROJECT_STATUS.md e retorne um resumo; não edite arquivos.”
 3. Consulte `codex_task_status` até o turno terminar.

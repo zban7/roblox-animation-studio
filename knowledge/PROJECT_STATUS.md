@@ -32,3 +32,19 @@ O HPE tem comparação quantitativa em VIDEO_06 e provas de transferência delim
 A execução nativa Windows completou o HPE offline em VIDEO_06, VIDEO_10 e VIDEO_13, com 7.501 quadros e os três mixes integrais. Os perfis privados e checkpoints registram as 12 passagens por vídeo, os seis cortes reconciliados e a cobertura visual histórica reaproveitada. A prova portátil de visão acrescentou candidatos de contexto e deixou lacunas de atuação e efeitos nos controles. As novas fronteiras, interpretações visuais e fontes sonoras ainda exigem revisão na fonte. A cópia alternativa de VIDEO_04 segue pendente de confirmação por checksum do Drive. A expansão para as outras 14 referências aguarda aceite semântico. [Relatório do piloto](PHASE_04.2.1_PILOT_REPORT.md) · [Prova visual local](PHASE_04.2.1_LOCAL_VISION.md) · [Fila do HPE](HPE_EVOLUTION_BACKLOG.md) · [Checkpoint inicial](SESSION_CHECKPOINT.md)
 
 A etapa de aceite conferiu 275 quadros-alvo dos originais e acrescentou evidência sobre a composição tripla, três retornos de luma de um quadro e a escala aparente durante um hold. As classes editoriais dos microsegmentos e a escuta independente ainda precisam de revisão. [Revisão de aceite](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md)
+
+
+## Orquestração e mapa mestre · fundação inicial
+
+A iniciativa de alta autonomia integra o mapa mestre, agentes personalizados do Codex e uma ponte local MCP para o Codex App Server. O desenho respeita a arquitetura de produção existente e separa a fila de sessões Codex da fila de inferência multimodal.
+
+- [Mapa mestre do STUDIO DNA](STUDIO_DNA_MASTER_MAP.md): módulos, dependências, fluxo de evidências e produção.
+- [Integração ChatGPT–Codex](CODEX_CHATGPT_INTEGRATION.md): topologia local-first, política de permissões, instalação e smoke tests.
+- Agentes personalizados em `../.codex/agents/`: explorador, analista de referências, engenheiro de animação, revisor de áudio, revisor de qualidade e curador de conhecimento.
+- Bridge inicial em `../integrations/studio-dna-mcp/`: servidor MCP STDIO sem dependências externas, limitado ao checkout e com rede desabilitada nas tarefas Codex.
+
+**Estado de ativação:** os arquivos e instruções estão versionados nesta iniciativa, mas o bridge ainda precisa ser executado e validado no Windows original e adicionado no ChatGPT Desktop. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
+
+A fila `references/multimodal/queue.py` permanece exclusiva para pedidos multimodais, quotas, circuitos e reconciliação. O registro local do bridge guarda somente metadados de sessões Codex. Mídia, WAVs, manifests, transcrições, caches e checkpoints permanecem privados e fora do Git.
+
+A Fase 04.2.1 continua aberta; esta iniciativa não altera o aceite semântico nem autoriza a análise das outras 14 referências.

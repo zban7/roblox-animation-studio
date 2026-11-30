@@ -1,5 +1,7 @@
 # Fase 04.2.1 · Reference Intelligence
 
+[Índice dos resultados e inventário por ID](PHASE_04.2.1_RESULTS_INDEX.md)
+
 O piloto retomou do checkpoint `4332af86` no Windows original. O HPE offline decodificou **7.501 quadros**, com as três timelines completas. Foram preservados o mix integral de cada referência, as fronteiras e amostras por PTS, os checkpoints dos segmentos candidatos e os registros das 12 passagens de cada vídeo. As decisões artísticas verificadas vêm dos controles revistos na Fase 04.1.2. A execução integral produziu medições e candidatos novos, com revisão visual semântica e escuta dirigida ainda em aberto.
 
 ## Inventário

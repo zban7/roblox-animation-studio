@@ -27,6 +27,12 @@ def versions():
             for tool in ("ffmpeg", "ffprobe")}
 
 
+def read_mono_pcm(source, sample_rate, *, sample_format="f32le"):
+    """Decode local audio on the sample grid required by its analysis."""
+    return call("ffmpeg", "-nostdin", "-v", "error", "-i", source, "-ac", 1,
+                "-ar", sample_rate, "-f", sample_format, "-").stdout
+
+
 def timeline(source, cache, source_sha, tool_versions):
     path = cache / ("timeline-" + digest([source_sha, tool_versions]) + ".json")
     if path.exists():

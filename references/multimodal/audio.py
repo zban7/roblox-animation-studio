@@ -87,8 +87,7 @@ def features(signal, start):
 
 
 def measure(wav, start, whisper):
-    pcm = media.call("ffmpeg", "-nostdin", "-v", "error", "-i", wav, "-ac", 1, "-ar", SAMPLE_RATE,
-                     "-f", "f32le", "-").stdout
+    pcm = media.read_mono_pcm(wav, SAMPLE_RATE)
     signal = np.frombuffer(pcm, dtype="<f4")
     result = features(signal, start)
     result["ffmpeg_log"] = media.mix_diagnostics(wav)

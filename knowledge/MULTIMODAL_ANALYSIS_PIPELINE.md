@@ -22,6 +22,8 @@ Use o [coletor original](../references/analyze.py) para extrair quadros de revis
 
 Use `hpe` para medição offline por intervalo autorizado. O manifesto usa `source_sha256`, `start_s` e `end_s`. Reuse o cache privado e confira a versão e o escopo local de cada entrada.
 
+Em verificações por correlação com tokens sonoros, use `read_mono_pcm` com a taxa da calibração e preserve os PTS do vídeo. Na 04.3A, a entrada derivada a 48 kHz preservou o aceite do controle V01 e a refutação do V04 por uma defasagem de três quadros. As duas decisões labiais permaneceram confirmadas. A verificação usou os quadros dos controles congelados.
+
 ```json
 {
   "jobs": [{

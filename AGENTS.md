@@ -1,5 +1,11 @@
 # Instruções do projeto
 
+## Continuidade operacional
+
+Execute missões pela fila persistente do STUDIO Bridge sempre que a operação for compatível com suas permissões. Mantenha um objetivo principal associado ao roadmap, com pendências, dependências, limites e recibos registrados no STUDIO Memory. Uma aprovação de lote deve delimitar todos os objetivos elegíveis. O ciclo valida e registra cada conclusão antes de enfileirar a próxima tarefa autorizada. Uma etapa bloqueada suspende suas dependentes e libera as pendências independentes já autorizadas. Separe o estado do lote do estado da fase e do projeto.
+
+Mantenha Quality First, Token Efficiency, Execution Accelerator e o roteamento `adaptive-v1` onde aprovado. Use operações determinísticas para trabalho mecânico e Qwen com validação nas tarefas em que demonstrou competência. A autonomia não amplia permissões. Se o sandbox impedir uma operação, registre a limitação e mantenha a fase pendente quando o trabalho exigir novo escopo.
+
 ## Qualidade e eficiência do STUDIO
 
 Aplique a [política de eficiência de contexto](knowledge/CONTEXT_EFFICIENCY.md) em tarefas, agentes, skills e pipelines. Preserve a profundidade de raciocínio, os testes, as evidências e os critérios de aceite. Carregue fontes verificadas por necessidade e preserve os originais. Use o fluxo integral se faltar evidência ou houver regressão. Delegue operações somente com equivalência validada, mantendo o executor capaz e autorizado para decisões complexas.

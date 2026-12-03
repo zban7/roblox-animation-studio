@@ -1,5 +1,9 @@
 # Instruções do projeto
 
+## Qualidade e eficiência do STUDIO
+
+Aplique a [política de eficiência de contexto](knowledge/CONTEXT_EFFICIENCY.md) em tarefas, agentes, skills e pipelines. Preserve a profundidade de raciocínio, os testes, as evidências e os critérios de aceite. Carregue fontes verificadas por necessidade e preserve os originais. Use o fluxo integral se faltar evidência ou houver regressão. Delegue operações somente com equivalência validada, mantendo o executor capaz e autorizado para decisões complexas.
+
 ## Arquitetura obrigatória
 
 O NoCodeHack Roblox Engine é a fundação inicial da nossa engine. Preserve o motor original em `skills/roblox-engine/engine/` como baseline de comparação. Mantenha o checkout de referência, seus exemplos, seus validadores e os avisos de licença disponíveis durante a migração.

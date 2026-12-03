@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "studio-dna-codex-bridge",
+  "version": "0.1.0",
+  "description": "Local-first STUDIO DNA orchestration for ChatGPT Desktop and Codex App Server.",
+  "author": {
+    "name": "STUDIO DNA"
+  },
+  "repository": "https://github.com/zban7/roblox-animation-studio",
+  "license": "UNLICENSED",
+  "keywords": [
+    "studio-dna",
+    "codex",
+    "animation",
+    "orchestration",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "STUDIO DNA Bridge",
+        "shortDescription": "Coordinate local Codex work from ChatGPT Desktop.",
+        "longDescription": "Start, monitor, resume, and review Codex tasks in the configured STUDIO DNA repository. Codex uses a workspace sandbox, network disabled, and on-request approvals.",
+        "developerName": "STUDIO DNA",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Use STUDIO DNA Bridge to inspect the project and coordinate a safe Codex task."
+        ]
+      }
+    }
+  }
+}

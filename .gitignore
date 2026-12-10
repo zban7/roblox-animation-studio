@@ -9,3 +9,6 @@ studio/out/
 
 .env.*
 studio/public/generated/
+studio/public/models/private-test/
+studio/public/models/original/video17-device.glb
+studio/public/audio/video17-private-ambience.wav

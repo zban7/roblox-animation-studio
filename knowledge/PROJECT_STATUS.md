@@ -34,3 +34,20 @@ A execução nativa Windows completou o HPE offline em VIDEO_06, VIDEO_10 e VIDE
 A etapa de aceite conferiu 275 quadros-alvo dos originais e acrescentou evidência sobre a composição tripla, três retornos de luma de um quadro e a escala aparente durante um hold. As classes editoriais dos microsegmentos e a escuta independente ainda precisam de revisão. [Revisão de aceite](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md)
 
 A etapa audio-first preparou os WAVs e seus recortes sem perdas para escuta local. A nova comparação confirma que o estado escuro em S056 reaparece depois do pulso claro de S057 e que a escala aparente em VIDEO_13 aparece em quatro regiões da imagem. As trajetórias de VIDEO_06 registram quadros e lacunas de apoio da máscara. A escuta perceptiva e as classes editoriais continuam pendentes. [Revisão audio-first](PHASE_04.2.1_SEMANTIC_ACCEPTANCE.md#segunda-revisão--audio-first)
+
+## Orquestração e mapa mestre · fundação inicial
+
+A iniciativa de alta autonomia integra o mapa mestre, agentes personalizados do Codex e uma ponte local MCP para o Codex App Server. O desenho respeita a arquitetura de produção existente e separa a fila de sessões Codex da fila de inferência multimodal.
+
+- [Mapa mestre do STUDIO DNA](STUDIO_DNA_MASTER_MAP.md): módulos, dependências, fluxo de evidências e produção.
+- [Integração ChatGPT–Codex](CODEX_CHATGPT_INTEGRATION.md): topologia local-first, política de permissões, instalação e smoke tests.
+- Agentes personalizados em `../.codex/agents/`: explorador, analista de referências, engenheiro de animação, revisor de áudio, revisor de qualidade e curador de conhecimento.
+- Bridge MCP STDIO: schemas do Codex App Server 0.167.0 analisados; scaffolding do plugin local, launcher, setup e smoke test preparados. O runtime server.py e os testes ainda precisam ser implementados e validados no Windows.
+
+**Estado de ativação:** mapa, seis agentes e scaffolding do plugin estão em branch de trabalho. O runtime MCP ainda está pendente; não registrar/instalar o plugin nem executar setup até a implementação e os testes locais. A sessão web não possui acesso direto ao processo local. Não exponha o App Server em WebSocket nem use túnel como atalho.
+
+A fila `references/multimodal/queue.py` permanece exclusiva para pedidos multimodais, quotas, circuitos e reconciliação. O registro local do bridge guarda somente metadados de sessões Codex. Mídia, WAVs, manifests, transcrições, caches e checkpoints permanecem privados e fora do Git.
+
+A compatibilidade do App Server está em CODEX_APP_SERVER_0.167.0_COMPATIBILITY.md; a tarefa de implementação local está em CODEX_BRIDGE_IMPLEMENTATION_TASK.md.
+
+A Fase 04.2.1 continua aberta; esta iniciativa não altera o aceite semântico nem autoriza a análise das outras 14 referências.

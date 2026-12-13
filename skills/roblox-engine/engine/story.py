@@ -7,7 +7,7 @@ Each scene becomes scenes/sNN/short.json (cast looks merged in) built by build.p
 joined into <tier>.mp4 with one 16-frame sheet and REPORT lines collected in report.txt (copied to trace/)."""
 import json, os, subprocess, sys, time, shutil, zlib
 from pathlib import Path
-import look
+import look, felix
 
 E = Path(__file__).resolve().parent
 BL = os.environ.get('BLENDER', 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')   # BLENDER overrides (cloud_regress runs on Linux)
@@ -28,7 +28,7 @@ def main():
     for l in lr.lines(): print(l)
     print(f'LINT {"FAIL" if lr.errors else "OK"} | {len(lr.errors)} error(s), {len(lr.warnings)} warning(s)', flush=True)
     if lr.errors and '--no-lint' not in sys.argv: sys.exit('lint errors: fix them, or run with --no-lint to build anyway')
-    story = json.loads(sp.read_text(encoding='utf-8')); d = sp.parent
+    story = felix.defaults(json.loads(sp.read_text(encoding='utf-8'))); d = sp.parent
     tier = sys.argv[sys.argv.index('--tier') + 1] if '--tier' in sys.argv else 'draft'
     if tier != 'none' and not (shutil.which('ffmpeg') and shutil.which('ffprobe')):
         sys.exit('ffmpeg/ffprobe are not on PATH (https://ffmpeg.org/download.html) - the scene videos are joined after the render, so this fails now instead of after the render')
@@ -36,7 +36,7 @@ def main():
     looks = {c['name']: c for c in story['cast']}
     jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 3   # scenes build in parallel (24 cores)
     rng = frames_arg(sys.argv)
-    inherited = {key: story[key] for key in ('look', 'set', 'blood', 'bruises') if key in story}
+    inherited = {key: story[key] for key in ('look', 'set', 'blood', 'bruises', 'production', 'auto_faces', 'breathe') if key in story}
     scenes = look.contrast_moods([{**inherited, **scene} for scene in story['scenes']])
     seed = story.get('seed', zlib.crc32(story['title'].encode('utf-8')))
     work = []

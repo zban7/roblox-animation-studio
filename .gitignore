@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 nocodehack-engine/
 .env
+
+# Private local production material
+/attachments/
+/perfil-felix/
+/Perfil-Felix-*.zip

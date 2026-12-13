@@ -79,6 +79,12 @@ def make(name, at=(0, 0), yaw=0, shirt='#C4281C', pants='#0D69AC', skin='#F5CD30
     else:   # fit the built-in head just inside the face decal (radius faces.HEAD_R), or the decal hides inside it
         bpy.context.view_layer.update(); k = 2 * 0.59 * S / max(old.dimensions.x, old.dimensions.y)
         old.scale = (old.scale.x * k, old.scale.y * k, old.scale.z)
+    if bpy.context.scene.get('felix_v1'):
+        for polygon in old.data.polygons:
+            polygon.use_smooth = len(polygon.vertices) <= 4
+        for modifier in old.modifiers:
+            if modifier.type == 'BEVEL':
+                modifier.segments = max(12, modifier.segments)
     # face library replaces the single decal
     bpy.data.objects.remove(bpy.data.objects[name + ' face'], do_unlink=True)
     kinds = (face,) + tuple(k for k in faces.KINDS if k != face)

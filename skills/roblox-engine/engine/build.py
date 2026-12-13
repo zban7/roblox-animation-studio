@@ -10,6 +10,7 @@ from mathutils import Vector, Euler, Matrix, Quaternion
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import claude_still as cs, interact as ia, lookat as la, grab as gr, locomotion as lo
+import felix
 import rig, faces, poses, sets, look, camera, assets, space, staging, affordances, accessories
 import fight
 from fight import FIGHT_KEYS, story_beat as fight_beat
@@ -940,6 +941,8 @@ def build(spec, log):
     T0_ = time.time(); TT_ = {}   # stage timers -> log['timing'] (speed work, R147)
     ia.reset(); assets.reset(); HELD_PROPS.clear(); THROWS.clear(); rig.CAST.clear(); faces._LIB.clear(); sets.M.clear(); __import__('rooms').M.clear(); camera.LAST['cam'] = None; __import__('fight')._CATCH.clear()
     sc = bpy.context.scene
+    spec = felix.defaults(spec)
+    sc['felix_v1'] = spec.get('production') == 'felix-v1'
     fps = spec.get('fps', 24); sc.render.fps = fps
     if spec.get('frame'):   # B1 opt-in output size, e.g. [1920, 1080] (16:9); default 1080x1920. Cameras are measured at half size
         sc['frame'] = [int(v) for v in spec['frame']]; sc.render.resolution_x, sc.render.resolution_y = sc['frame'][0] // 2, sc['frame'][1] // 2
@@ -2848,6 +2851,8 @@ def build(spec, log):
     log.update({'pen_hits': pen['hits'], 'pen_worst_cm': round(100 * pen['worst'][0]['depth_m'], 1) if pen['worst'] else 0.0,
                 'pen_where': [(r['f'], r['limb'], r['prop']) for r in pen['worst'][:3]],
                 'jump_cuts': [c['cut'] for c in cuts if c['jump_cut']], 'visibility': vis, 'frames': n})
+    if sc['felix_v1']:
+        felix.finish(sc, hero, faces._LIB, spec.get('set', {}).get('seed', 0))
     return sc
 
 
@@ -2935,7 +2940,7 @@ if __name__ == '__main__':
             if tier in look.LOCAL:   # 540x960 -> 1080x1920: Lanczos as the farm does, or Real-ESRGAN x2 when asked and installed
                 src, vf = look.upscale(out, sdir / 'out' / f'{tier}_x2', look.frame_size(sc))
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(sc.render.fps), '-start_number', '0', '-i', str(src / '%04d.png'), *vf,
-                            '-c:v', 'libx264', '-crf', '16' if tier in look.LOCAL else '20', '-pix_fmt', 'yuv420p', str(mp4)])
+                            '-c:v', 'libx264', '-crf', '15' if sc.get('felix_v1') else ('16' if tier in look.LOCAL else '20'), '-pix_fmt', 'yuv420p', str(mp4)])
             if tier in look.LOCAL: log['assemble_s'] = round(time.time() - t_up, 1)
             step = max(1, len(fr) // 16)
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-vf', f"select='not(mod(n\\,{step}))',scale=180:-2,tile=8x2", '-frames:v', '1', str(sdir / f'{tier}_sheet.jpg')])

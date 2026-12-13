@@ -156,3 +156,20 @@ Apache 2.0 (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Use it, edit it, m
 Sounds and effects included here are CC0 (see the `LICENSES.md` files under `skills/roblox-engine/engine/assets/`).
 
 <p align="center"><sub>Made by <a href="https://www.youtube.com/@nocodehack">NoCodeHack</a></sub></p>
+
+## Preset de produção Felix v1
+
+Na raiz de um novo `story.json`, inclua `"production": "felix-v1"`. O mesmo campo funciona em `short.json` direto no Blender. A opção é independente de `format` e do preset de cenário. Histórias sem esse campo mantêm o fluxo anterior. O agente usa o perfil por padrão em novas histórias narrativas. Exemplos de execução a partir de `skills/roblox-engine/engine` com Blender configurado e FFmpeg disponível:
+
+```sh
+python story.py stories/episodio/story.json --tier none
+python story.py stories/episodio/story.json --tier final
+python tools/sound_mix.py stories/episodio/story.json --video stories/episodio/final.mp4 --out stories/episodio/master.mp4
+blender -b --factory-startup --python-exit-code 1 -P tools/test_felix.py
+```
+
+- O preset sugere quadro final de 1080 × 1920, 30 fps, atuação, expressões e respiração automáticas. Valores explícitos de quadro e fps prevalecem. Os modos de prévia continuam reduzidos.
+- O Blender suaviza cabeças R6, aumenta os segmentos do chanfro quando disponível, anima a escala vertical do decal na troca de rosto e posiciona partículas emissivas em 3D perto do protagonista no início da cena. A troca preserva a arte do decal. Não há interpolação de pixels entre texturas.
+- A montagem local usa H.264 CRF 15. O mixador mira −16 LUFS, estéreo a 48 kHz, AAC 256 kb/s e faststart. O alvo de pico anterior ao AAC é −2 dBTP. Verifique o master exportado.
+- A seleção de vozes, áudio externo, trilha, estilo de legendas, reflexos, luz, efeitos sincronizados e enquadramentos depende dos materiais e da direção de cada cena. O preset não inclui mídias nem instala bibliotecas de terceiros. O mixador padrão pode gerar sons de fala sintéticos. Para narração gravada, use a faixa aprovada no fluxo de edição e desative a fala sintética com `--no-voice`.
+- Versão 1.0.0. Para reproduzir esta configuração, use a revisão do Git que contém este preset. Uma atualização que substitua a pasta da engine pode remover a personalização.

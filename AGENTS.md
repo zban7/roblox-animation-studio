@@ -1,0 +1,5 @@
+# Produção de animações narrativas
+
+Para novos vídeos Roblox narrativos neste projeto, use por padrão o preset técnico Felix v1 do README. Inclua "production": "felix-v1" no story.json. Respeite alterações explícitas do episódio e preserve histórias antigas. Quando o perfil privado local perfil-felix/PERFIL.md e a referência perfil-felix/referencia.jpg estiverem disponíveis, consulte-os antes de planejar. Responda em português brasileiro. Não peça para repetir escolhas já registradas.
+
+Planeje uma ação visual por frase, expressões animadas com transições, câmera estável, luz, sombras, reflexos e efeitos sonoros sincronizados. Preserve a voz tratada e a qualidade do master completo. Verifique sincronismo, cortes, pés e clipping. Separe materiais de cada episódio em diretórios independentes e anuncie os caminhos antes da produção. Mantenha os projetos de origem intactos. Não publique materiais nem envie arquivos a terceiros sem autorização. Ao salvar padrões, separe orientações técnicas das referências privadas e registre o histórico.

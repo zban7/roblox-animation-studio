@@ -11,7 +11,7 @@ E = Path(__file__).resolve().parent.parent
 A = E / 'assets'
 
 # ---------------------------------------------------------------- keys the engine reads (build.py, fight.py, camera.py, story.py, tools/sound_mix.py)
-TOP = {'title', 'fps', 'mood', 'cast', 'scenes', 'seed', 'camera', 'look', 'set', 'auto_acting', 'strict_crowd', 'frame',
+TOP = {'production', 'title', 'fps', 'mood', 'cast', 'scenes', 'seed', 'camera', 'look', 'set', 'auto_acting', 'strict_crowd', 'frame',
        'format', 'header', 'captions', 'narrator', 'voices', 'cards', 'split', 'hud', 'blood', 'bruises'}   # frame: B1 [w, h]
 SCENE = {'set', 'seconds', 'cast', 'props', 'creatures', 'beats', 'shots', 'look', 'breathe', 'fps', 'camera', 'establish', 'inserts', 'reactions',
          'pitch', 'ecu', 'auto_acting', 'auto_faces', 'strict_crowd', 'music', 'title', 'crowd', 'blood', 'bruises', 'fights', 'falls'}
@@ -317,6 +317,12 @@ def lint(story_path):
         R.err('story', 'json', f'cannot read: {e} -> fix the JSON syntax (a missing comma or bracket near the position shown)'); return R
     if not isinstance(S, dict): R.err('story', 'json', 'the file must be one JSON object {...}'); return R
     unknown(R, 'story', S, TOP, 'top-level')
+    if 'production' in S:
+        if S['production'] != 'felix-v1':
+            R.err('story', 'production', 'expected felix-v1')
+        else:
+            S.setdefault('fps', 30)
+            S.setdefault('frame', [1080, 1920])
     for k in ('title', 'cast', 'scenes'):
         if k not in S: R.err('story', k, f'missing -> add "{k}"')
     if not isinstance(S.get('cast', []), list) or not isinstance(S.get('scenes', []), list):

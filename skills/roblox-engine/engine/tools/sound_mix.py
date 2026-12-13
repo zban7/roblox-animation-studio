@@ -275,11 +275,11 @@ def loudness(path):
 PRE = 'acompressor=threshold=0.1:ratio=3:attack=5:release=80,alimiter=limit=0.7:level=false'   # tame transients so loudnorm can reach -14
 
 
-def master_wav(stereo, out_wav):
+def master_wav(stereo, out_wav, target=-14):
     """loudnorm two-pass: -14 LUFS integrated, TP <= -1 dBTP."""
     tmp = out_wav + '.raw.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', 'pipe:0', tmp], input=stereo.tobytes(), check=True)
-    tgt = 'I=-14:TP=-2:LRA=11'   # TP -2 + limiter 0.8 leaves AAC headroom (homework -14.8 LUFS / -1.2 dBFS); TP -1 overshot and needed trims
+    tgt = f'I={target}:TP=-2:LRA=11'   # TP -2 + limiter 0.8 leaves AAC headroom (homework -14.8 LUFS / -1.2 dBFS); TP -1 overshot and needed trims
     j = subprocess.run(['ffmpeg', '-nostats', '-i', tmp, '-af', f'{PRE},loudnorm={tgt}:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = json.loads(j[j.rfind('{'):j.rfind('}') + 1])
     f = f"loudnorm={tgt}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
@@ -350,6 +350,10 @@ def run(story_path, video=None, out=None, mood=None, voice=True, music=True, see
     story = json.load(open(story_path, encoding='utf-8')); sdir = os.path.dirname(os.path.abspath(story_path))
     video = video or next((p for p in (os.path.join(sdir, n) for n in VIDEOS) if os.path.exists(p)), os.path.join(sdir, 'hq.mp4'))
     out = out or os.path.splitext(video)[0] + '_sound.mp4'
+    felix = story.get('production') == 'felix-v1'
+    audio = ['-c:a', 'aac', '-b:a', '256k' if felix else '192k']
+    if felix:
+        audio.extend(['-movflags', '+faststart'])
     ev, talks, total, m = extract_events(story, sdir, seed); m = mood or m
     if os.path.exists(video) and not out.endswith('.wav'):
         total = max(total, float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout))
@@ -358,7 +362,7 @@ def run(story_path, video=None, out=None, mood=None, voice=True, music=True, see
         for e in ev: print(f"  {e['t']:7.2f}  {e['kind']:<14} {e['who']}")
         for t in talks: print(f"  {t['t']:7.2f}  VOICE {t['who']} {t['dur']:.1f}s {t['text']}")
     wav = os.path.splitext(out)[0] + '.wav' if not out.endswith('.wav') else out
-    master_wav(mix(ev, talks, total, m, voice, music, seed, -8 if any(t.get('narr') for t in talks) else -6), wav)
+    master_wav(mix(ev, talks, total, m, voice, music, seed, -8 if any(t.get('narr') for t in talks) else -6), wav, target=-16 if felix else -14)
     if not out.endswith('.wav'):
         cmd = ['ffmpeg', '-v', 'error', '-y', '-i', os.path.abspath(video), '-i', os.path.abspath(wav)]; vf = []
         with tempfile.TemporaryDirectory() as td:
@@ -367,14 +371,14 @@ def run(story_path, video=None, out=None, mood=None, voice=True, music=True, see
                 ass(talks, os.path.join(td, 'c.ass'), story); vf = ['-vf', "ass=c.ass"]
             if g:   # split / freeze graph first, then the captions burn on its output
                 vf = ['-filter_complex', g + (';[v]ass=c.ass[w]' if vf else '')]; mp = '[w]' if vf[1].endswith('[w]') else '[v]'
-            cmd += vf + ['-map', mp, '-map', '1:a'] + (['-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p'] if vf else ['-c:v', 'copy'])
-            cmd += ['-c:a', 'aac', '-b:a', '192k', '-shortest'] + TAG + [os.path.abspath(out)]
+            cmd += vf + ['-map', mp, '-map', '1:a'] + (['-c:v', 'libx264', '-crf', '15' if felix else '18', '-preset', 'medium', '-pix_fmt', 'yuv420p'] if vf else ['-c:v', 'copy'])
+            cmd += audio + ['-shortest'] + TAG + [os.path.abspath(out)]
             subprocess.run(cmd, check=True, cwd=td)
         os.remove(wav)
     lufs, peak = loudness(out)
     if not out.endswith('.wav') and peak is not None and float(peak) > -1.0:   # AAC/resample overshoot past the -1.9 dB limiter
         g = -(float(peak) + 1.3); tmp2 = os.path.splitext(out)[0] + '_pk.mp4'   # (homework R151: -0.04 dBFS) -> trim the gain once
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', f'volume={g:.2f}dB', '-c:a', 'aac', '-b:a', '192k'] + TAG + [tmp2], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', f'volume={g:.2f}dB'] + audio + TAG + [tmp2], check=True)
         os.replace(tmp2, out); lufs, peak = loudness(out)
         if verbose: print(f'peak guard: {g:.2f} dB applied')
     if verbose: print(f'OUT {out}  integrated {lufs} LUFS, sample peak {peak} dBFS')
